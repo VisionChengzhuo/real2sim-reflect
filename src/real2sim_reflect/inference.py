@@ -7,13 +7,28 @@ import json
 import time
 import urllib.error
 import urllib.request
+from functools import lru_cache
+from pathlib import Path
 
 from PIL import Image
 
 from .io import check, encoded
 
 
-def messages(packet):
+def _png_url(data):
+    buffer = io.BytesIO()
+    with Image.open(io.BytesIO(data)) as im:
+        check(im.mode == "RGB" and im.size == (512, 512), "unexpected camera format")
+        im.save(buffer, format="PNG", compress_level=1)
+    return "data:image/png;base64," + base64.b64encode(buffer.getvalue()).decode()
+
+
+def frame_encoder():
+    """Use a fresh, two-view cache per episode. Keys are the complete source bytes."""
+    return lru_cache(maxsize=2)(_png_url)
+
+
+def messages(packet, *, encode_frame=_png_url):
     system, user = packet["messages"]
     chunks = user["content"].split("<image>")
     check(len(chunks) == 1 + len(packet["images"]), "image placeholders")
@@ -22,21 +37,17 @@ def messages(packet):
         if chunk:
             content.append({"type": "text", "text": chunk})
         if i < len(packet["images"]):
-            buffer = io.BytesIO()
-            with Image.open(packet["images"][i]) as im:
-                check(im.mode == "RGB" and im.size == (512, 512), "unexpected camera format")
-                im.save(buffer, format="PNG", compress_level=1)
-            url = "data:image/png;base64," + base64.b64encode(buffer.getvalue()).decode()
+            url = encode_frame(Path(packet["images"][i]).read_bytes())
             content.append({"type": "image_url", "image_url": {"url": url}})
     return [system, {"role": "user", "content": content}]
 
 
-def request_bytes(packet, model, *, temperature=0.0, seed=0):
+def request_bytes(packet, model, *, temperature=0.0, seed=0, encode_frame=_png_url):
     """Use identical bytes for transmission and offline request verification."""
     return encoded(
         dict(
             model=model,
-            messages=messages(packet),
+            messages=messages(packet, encode_frame=encode_frame),
             temperature=temperature,
             top_p=1.0,
             seed=seed,
@@ -47,8 +58,8 @@ def request_bytes(packet, model, *, temperature=0.0, seed=0):
     ).encode()
 
 
-def query(packet, model, port, *, temperature=0.0, seed=0):
-    data = request_bytes(packet, model, temperature=temperature, seed=seed)
+def query(packet, model, port, *, temperature=0.0, seed=0, encode_frame=_png_url):
+    data = request_bytes(packet, model, temperature=temperature, seed=seed, encode_frame=encode_frame)
     request = urllib.request.Request(
         f"http://127.0.0.1:{int(port)}/v1/chat/completions",
         data=data,

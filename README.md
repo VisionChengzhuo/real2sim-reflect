@@ -104,6 +104,8 @@ PYTHONPATH="$PWD/src:$PEAR_ROOT" python -m real2sim_reflect.report \
 
 `scores.json` 给出分组、预算、成对胜负与 SFT1 门槛。`cases.json` 用于复算与差异定位。见 [评测协议](docs/evaluation.md)。
 
+推理提速开关默认关闭。固定请求回放、场景复用限制与闭环验收见 [27B 推理速度实验](docs/throughput.md)。
+
 ## PEAR 与 verl
 
 先从独立训练域构造 PEAR EpisodeDataset 文件。每个任务保留一个开发初态，正式评测题单保持隔离。`bash scripts/rl.sh --config` 只组合官方 trainer 配置，不启动集群。`--train` 另需通过 SFT2 晋级检查和运行平台独立复核。配置与验证边界见 [环境依赖](docs/environments.md#强化学习)。

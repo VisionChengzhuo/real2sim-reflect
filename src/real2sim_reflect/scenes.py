@@ -202,7 +202,8 @@ class Intervention(Demonstration):
         return obs
 
 
-def environment(panel, row, root, physics):
+def environment(panel, row, root, physics, *, sequential=False):
+    check(not sequential or panel in {"regular", "pool"}, "scene reuse requires regular LIBERO")
     if panel == "dynamic":
         env = Intervention(row, root)
     else:
@@ -224,7 +225,15 @@ def environment(panel, row, root, physics):
                 check(not self.scene.check_success(), "initial state already solved")
                 return obs
 
-        env = Verified(row["suite"], row["task_id"], row["trial_id"], *extra)
+        cls = Verified
+        if sequential:
+            from .sequential import Sequential
+
+            class Resident(Sequential, Verified):
+                pass
+
+            cls = Resident
+        env = cls(row["suite"], row["task_id"], row["trial_id"], *extra)
         if panel == "plus":
             check(env.name == row["name"], "Plus variant changed")
         with env._permissive_torch_load():

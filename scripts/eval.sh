@@ -17,6 +17,8 @@ case "$panel" in
     export MUJOCO_GL=egl PYOPENGL_PLATFORM=egl EGL_PLATFORM=device GALLIUM_DRIVER=llvmpipe
     export LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS="${LP_NUM_THREADS:-1}"
     args=(-m real2sim_reflect.embodied --panel "$panel" --workers "${SIM_WORKERS:-4}")
+    if [[ "${REUSE_FRAMES:-0}" == 1 ]]; then args+=(--reuse-frames); fi
+    if [[ "${SEQUENTIAL_SCENE:-0}" == 1 ]]; then args+=(--sequential); fi
     ;;
   clevr) args=(-m real2sim_reflect.vqa) ;;
   *) echo 'Unknown panel' >&2; exit 2 ;;

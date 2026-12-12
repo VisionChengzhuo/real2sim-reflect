@@ -4,7 +4,7 @@ import json
 import pytest
 from PIL import Image
 
-from real2sim_reflect.inference import request_bytes
+from real2sim_reflect.inference import frame_encoder, request_bytes
 from real2sim_reflect.io import digest
 from real2sim_reflect.protocol import ARM, packet
 from real2sim_reflect.request_checks import verify_payloads
@@ -55,3 +55,22 @@ def test_replacing_frame_and_its_digest_does_not_change_sealed_request(tmp_path)
     step["frame_hashes"][0] = digest(f)
     with pytest.raises(ValueError, match="payload drift"):
         verify_payloads(tmp_path, trace, "student")
+
+
+def test_image_cache_is_bounded_and_sees_content_changes(tmp_path):
+    steps = trial(tmp_path)["steps"]
+    cache = frame_encoder()
+    for i, step in enumerate(steps):
+        msg = packet("Place the bowl.", steps[:i], step)
+        baseline = request_bytes(msg, "student")
+        assert request_bytes(msg, "student", encode_frame=cache) == baseline
+    assert cache.cache_info().hits == 4
+    assert cache.cache_info().misses == 6
+    assert cache.cache_info().currsize == 2
+    msg = packet("Place the bowl.", [], steps[-1])
+    before = request_bytes(msg, "student", encode_frame=cache)
+    Image.new("RGB", (512, 512), (1, 2, 3)).save(steps[-1]["images"][1], lossless=True)
+    after = request_bytes(msg, "student", encode_frame=cache)
+    assert after != before
+    assert after == request_bytes(msg, "student")
+    assert frame_encoder().cache_info().currsize == 0

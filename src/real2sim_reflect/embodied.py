@@ -13,7 +13,7 @@ from pear.agent_loop.episode import Episode
 from pear.agent_loop.protocol import JsonBlockProtocol
 
 from .benchmarks import LONG, SHORT, budget
-from .inference import query
+from .inference import frame_encoder, query
 from .io import check, digest, encoded, roster, write
 from .protocol import ARM, canonical, packet, parse
 from .scenes import environment, save_views
@@ -35,7 +35,7 @@ def run_case(job):
     limits = SHORT if args.panel in ("regular", "pool") and row["suite"] != "libero_10" else LONG
     steps = []
     start = time.monotonic()
-    env = environment(args.panel, row, root, limits[-1][1])
+    env = environment(args.panel, row, root, limits[-1][1], sequential=args.sequential)
     episode = Episode(
         env_args={k: row[k] for k in ("suite", "task_id", "trial_id", "category", "kind", "id") if k in row}
     )
@@ -46,6 +46,7 @@ def run_case(job):
 
 
 def execute(row, args, root, env, episode, limits, start, steps):
+    frame_options = {"encode_frame": frame_encoder()} if args.reuse_frames else {}
     result = env.rollout([], None)
     instruction = result["instruction"]
     reason = "decision_limit"
@@ -54,7 +55,7 @@ def execute(row, args, root, env, episode, limits, start, steps):
         if i == 0 and "first_frame" in row:
             check(step["frame_hashes"] == row["first_frame"], "first frames differ from frozen roster")
         prompt = packet(instruction, env.prefix + steps, step)
-        step.update(probe() if args.preflight else query(prompt, args.model, args.port))
+        step.update(probe() if args.preflight else query(prompt, args.model, args.port, **frame_options))
         if not args.preflight:
             with (root / "requests.jsonl").open("a") as f:
                 f.write(
@@ -133,11 +134,20 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--preflight", action="store_true")
+    parser.add_argument(
+        "--reuse-frames", action="store_true", help="cache the previous two PNG encodings by content"
+    )
+    parser.add_argument(
+        "--sequential",
+        action="store_true",
+        help="reuse a PEAR scene on an unbranched regular or pool episode",
+    )
     args = parser.parse_args()
     check(
         not os.getenv("CUDA_VISIBLE_DEVICES") and (args.preflight or args.port),
         "use CPU rendering and a local inference endpoint",
     )
+    check(not args.sequential or args.panel in {"regular", "pool"}, "unverified scene reuse for this panel")
     rows = roster(args.roster, args.shard)
     if args.preflight:
         groups = {}
