@@ -104,7 +104,7 @@ PYTHONPATH="$PWD/src:$PEAR_ROOT" python -m real2sim_reflect.report \
 
 `scores.json` 给出分组、预算、成对胜负与 SFT1 门槛。`cases.json` 用于复算与差异定位。见 [评测协议](docs/evaluation.md)。
 
-推理提速开关默认关闭。固定请求回放、场景复用限制与闭环验收见 [27B 推理速度实验](docs/throughput.md)。
+推理提速开关默认关闭。固定请求回放、场景复用限制、闭环验收和正式评测的吞吐复算见 [27B 推理速度实验](docs/throughput.md)。
 
 ## PEAR 与 verl
 
