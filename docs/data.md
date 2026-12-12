@@ -27,6 +27,19 @@ python -m real2sim_reflect.demonstrations \
 
 `PLANS_SHA` 取自搜索输出 `summary.json` 的 `sha256`。成功重放的 `proof.jsonl` 及 `summary.json` 中的 `proof_sha` 可作为导出输入。新增轨迹要求终局奖励、打开的末端指令、实测张开、无残余指接触，并拒绝物理告警。
 
+对已去除重复初态的训练演示，可给 `project` 增加 `--search contact`。它在第一次抓取前调整关键帧接近位置，也可在接近放置点的过程中张开夹爪。没有夹爪动作的推、拉演示仍会尝试不同的接近位置。可用 `--per-task 2 --tries 16` 限制初试规模，最大尝试次数为每个初态 48 次。所有尝试都从原始初态重置，交给同一 PEAR 控制器执行。
+
+成功且满足松爪条件的规划进入 `plans.jsonl`，仍需按上面的命令重新渲染和验收。若任务已经成功、全程未改变夹爪宽度、末态夹爪张开且仍有指部接触，搜索器会保留一份供诊断的备选轨迹。仅当该初态没有满足松爪条件的规划时，才会把备选写入独立的 `open_contacts.jsonl`。回执中的 `open_contact_sha` 对应这份文件。仅在 `open_contacts` 大于零时执行以下复验。
+
+```bash
+python -m real2sim_reflect.demonstrations --diagnostics-only \
+  --roster "$SEARCH_DIR/open_contacts.jsonl" --roster-sha "$OPEN_CONTACT_SHA" \
+  --protected "$PROTECTED" --protected-sha "$PROTECTED_SHA" \
+  --output "$CONTACT_REPLAY_DIR" --workers 4
+```
+
+诊断复验同样检查每次原生命令、状态、奖励和终局接触。输出的训练清单必须为空。常规导出拒绝诊断标记与训练候选混用。
+
 合并已有回执时，`curate` 先校验来源摘要并检查初态与重置态互斥。按任务轮转采样，确保覆盖所有 40 个任务。默认只选保守松爪判定通过的轨迹。可选的 `--allow-uncertain-for-coverage` 只为无法覆盖的任务各保留一条终态不确定的成功轨，总占比不能超过 10%，并在摘要按任务单列。末次非零夹爪命令与物理松爪判定须分开报告。
 
 ```bash

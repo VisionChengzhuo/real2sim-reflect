@@ -15,6 +15,7 @@ import numpy as np
 from pear.envs.libero.env import MotionController as MC
 from scipy.spatial.transform import Rotation
 
+from .contact import contact_settings, placement, terminal_reason
 from .demonstrations import terminal
 from .export import output_rows, read_jsonl
 from .io import check, digest, roster, write
@@ -83,7 +84,7 @@ def offsets(target, current, width):
 
 
 def attempt(env, demo, config):
-    advance, depth, lift, vertical, slots = config
+    advance, depth, lift, vertical, slots, *adjustments = config
     obs = env._reset_demo()
     scene = env.scene
     reset = vector_hash(scene.get_sim_state())
@@ -100,13 +101,20 @@ def attempt(env, demo, config):
         return None, "too_many_events"
     steps = []
     spent = 0
+    closed_before = False
     for index, grip in anchors:
         goal = poses[index].copy()
         goal[2] += depth if grip < 0 else lift if grip > 0 else 0
-        for close in [False, True] if grip else [False]:
+        if adjustments:
+            delta, combined = placement(grip, closed_before, adjustments)
+            goal[:3] += delta
+        else:
+            combined = False
+        closed_before |= grip < 0
+        for close in [False, True] if grip and not combined else [False]:
             current = MC._measured_quantities(scene, obs)
             pose = np.array([current[k] for k in ARM])
-            width = 0.0 if not close else (8.0 if grip > 0 else 0.0) - current["width"]
+            width = (8.0 if grip > 0 else 0.0) - current["width"] if close or combined else 0.0
             action = offsets(pose if close else goal, pose, width)
             if not any(action["arm"].values()) and not action["gripper"]["width"]:
                 continue
@@ -135,19 +143,12 @@ def attempt(env, demo, config):
                     return None, "unsolved"
                 if not 6 <= len(steps) <= 14:
                     return None, "length"
-                last = next(
-                    (
-                        s["action"]["gripper"]["width"]
-                        for s in reversed(steps)
-                        if s["action"]["gripper"]["width"]
-                    ),
-                    0,
-                )
-                if last < 0 or terminal(scene, obs)["no_release_terminal"]:
-                    return None, "uncertain_release"
+                classification = terminal_reason(steps, terminal(scene, obs))
+                if classification != "candidate" and not (adjustments and classification == "open_contact"):
+                    return None, classification
                 return dict(
                     steps=steps, reset=reset, expected_native=spent, configuration=config
-                ), "candidate"
+                ), classification
             if outcome not in ("reached", "stopped"):
                 return None, "stalled"
     return None, "incomplete"
@@ -170,7 +171,7 @@ SEARCH = (
 
 
 def process(job):
-    row, root, tries = job
+    row, root, tries, method = job
     random.seed(0)
     np.random.seed(0)
     env = Demonstration(row, root)
@@ -182,11 +183,18 @@ def process(job):
             demo = (record["obs/ee_pos"][:], record["obs/ee_ori"][:], record["actions"][:, -1])
         check(len(demo[0]) == len(demo[1]) == len(demo[2]), "unpaired poses")
         env._open_scene()
-        for setting in SEARCH[:tries]:
+        options = contact_settings(signals=demo[2]) if method == "contact" else SEARCH
+        open_contact = None
+        for setting in options[:tries]:
             plan, reason = attempt(env, demo, setting)
             results[reason] += 1
+            if reason == "open_contact":
+                open_contact = open_contact or plan
+                plan = None
             if plan:
                 break
+        if not plan and open_contact:
+            plan, reason = open_contact, "open_contact"
     finally:
         env._close_scene()
     key = row["id"]
@@ -195,6 +203,8 @@ def process(job):
             k: row[k] for k in ("id", "suite", "task_id", "source", "source_sha", "demo", "initial_sha")
         }
         payload.update(plan)
+        if reason == "open_contact":
+            payload["diagnostic_only"] = True
         write(root / f"{key}.json", payload)
         candidate = dict(
             payload, plan_sha=digest(root / f"{key}.json"), origin="keyframe_search", shard=row["task_id"]
@@ -212,13 +222,17 @@ def main():
     parser.add_argument("--roster-sha", required=True)
     parser.add_argument("--protected-sha", required=True)
     parser.add_argument("--workers", type=int, default=4)
-    parser.add_argument("--tries", type=int, default=len(SEARCH))
+    parser.add_argument("--search", choices=("standard", "contact"), default="standard")
+    parser.add_argument("--tries", type=int)
     parser.add_argument("--per-task", type=int, default=50)
     args = parser.parse_args()
     check(
         not os.getenv("CUDA_VISIBLE_DEVICES") and os.getenv("LIBGL_ALWAYS_SOFTWARE") == "1", "CPU Mesa only"
     )
-    check(1 <= args.tries <= len(SEARCH) and args.workers > 0 and args.per_task > 0, "invalid search size")
+    limit = len(SEARCH) if args.search == "standard" else len(contact_settings(()))
+    if args.tries is None:
+        args.tries = limit
+    check(1 <= args.tries <= limit and args.workers > 0 and args.per_task > 0, "invalid search size")
     check(
         digest(args.roster) == args.roster_sha and digest(args.protected) == args.protected_sha,
         "inputs changed",
@@ -241,15 +255,25 @@ def main():
     args.output.mkdir(exist_ok=False, parents=True)
     counts = Counter()
     candidates = []
+    contacts = []
     with mp.get_context("fork").Pool(min(len(selected), args.workers), maxtasksperchild=8) as pool:
-        for item, stats in pool.imap(process, [(row, args.output, args.tries) for row in selected]):
+        for item, stats in pool.imap(
+            process, [(row, args.output, args.tries, args.search) for row in selected]
+        ):
             counts.update(stats)
             if item and item["reset"] not in held:
-                candidates.append(item)
+                (contacts if item.get("diagnostic_only") else candidates).append(item)
     receipt = dict(
         tested=len(selected),
         candidates=len(candidates),
+        open_contacts=len(contacts),
+        open_contact_sha=output_rows(args.output / "open_contacts.jsonl", contacts),
+        contacts_by_task=Counter(q["suite"] + "-" + str(q["task_id"]) for q in contacts),
         training=False,
+        search=args.search,
+        try_limit=args.tries,
+        protected_sha=args.protected_sha,
+        by_suite_task=Counter((q["suite"] + "-" + str(q["task_id"])) for q in candidates),
         attempts=counts,
         by_task=Counter(q["task_id"] for q in candidates),
         source_sha=args.roster_sha,

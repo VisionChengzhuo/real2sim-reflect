@@ -110,7 +110,17 @@ def replay(row, folder, *, environment=Demonstration, family="hdf"):
             seed=7,
         ),
     )
-    accepted = not evidence["command_ends_closed"] and not evidence["no_release_terminal"]
+    if row.get("diagnostic_only"):
+        from .contact import terminal_reason
+
+        check(
+            terminal_reason(steps, evidence) == "open_contact", "contact classification changed on replay"
+        )
+    accepted = (
+        not row.get("diagnostic_only")
+        and not evidence["command_ends_closed"]
+        and not evidence["no_release_terminal"]
+    )
     meta = dict(
         suite=row["suite"],
         task=row["task_id"],
@@ -134,7 +144,7 @@ def replay(row, folder, *, environment=Demonstration, family="hdf"):
         ),
     )
     if not accepted:
-        return "uncertain_release", None
+        return ("open_contact" if row.get("diagnostic_only") else "uncertain_release"), None
     write(folder / "rows.json", rows)
     frames = [[path, h] for s in steps for path, h in zip(s["images"], s["frame_hashes"], strict=True)]
     proof = dict(
@@ -175,6 +185,11 @@ def main():
     parser.add_argument("--protected-sha", required=True)
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--limit", type=int)
+    parser.add_argument(
+        "--diagnostics-only",
+        action="store_true",
+        help="Replay only the separate open-contact manifest. Never export training rows.",
+    )
     args = parser.parse_args()
     check(
         not os.getenv("CUDA_VISIBLE_DEVICES") and os.getenv("LIBGL_ALWAYS_SOFTWARE") == "1", "CPU Mesa only"
@@ -186,6 +201,10 @@ def main():
     rows = roster(args.roster)
     check(args.workers > 0 and (args.limit is None or args.limit > 0), "positive counts")
     rows = rows[: args.limit]
+    check(
+        all(r.get("diagnostic_only", False) is args.diagnostics_only for r in rows),
+        "mixed diagnostic and trainable plans",
+    )
     held = {x["sha256"] for x in read_jsonl(args.protected)}
     check(held and len({x["initial_sha"] for x in rows}) == len(rows), "empty exclusion set or duplicates")
     check(not held.intersection(x[k] for x in rows for k in ("initial_sha", "reset")), "protected scene")
@@ -212,7 +231,10 @@ def main():
     )
     write(args.output / "summary.json", summary)
     print("REPLAY SUMMARY", summary, flush=True)
-    check(good, "zero accepted trajectories")
+    if args.diagnostics_only:
+        check(not good and all(k == "open_contact" for k, _ in results), "open-contact replay mismatch")
+    else:
+        check(good, "zero accepted trajectories")
 
 
 if __name__ == "__main__":
