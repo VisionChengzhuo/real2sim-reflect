@@ -1,0 +1,5 @@
+# Install in an independent EvalScope environment.
+evalscope==1.13.0
+openai==2.54.0
+Pillow==13.0.0
+transformers==5.21.0

@@ -1,0 +1,6 @@
+tools:
+  - class_name: real2sim_reflect.rl.ControlTool
+    config:
+      type: native
+      env_class: pear.envs.libero.env.LiberoEnv
+      log_dir: ${oc.env:PEAR_LOG_DIR}

@@ -1,0 +1,52 @@
+# 训练数据契约
+
+## 隔离与溯源
+
+所有 JSONL 文件采用 UTF-8，每行一个对象。`sha` 字段是 SHA-256 十六进制摘要，调用方应从已核对的清单读取。清单内的文件路径由私有数据准备流程填充。跨机器移动后，先重新生成路径与摘要。训练域、开发域和正式评测域在生成动作前先按数据来源、任务、初态、重置态和近重复关系划分。程序做精确散列复验，近重复剔除由上游数据盘点完成。
+
+- `protected.jsonl` 每行有一个 `sha256`，包括所有不得用于本轮补数的初态和重置态。对增量搜索还应加入现有训练集。
+- HDF5 训练候选清单包含 `id`、`suite`、`task_id`、`demo`、`source`、`source_sha` 和 `initial_sha`。初态散列按小端 float64 顺序计算。每个演示需要原生状态、末端位姿、动作、奖励和结束标记。
+- 原生 LIBERO 初态清单使用 `id`、`suite`、`task_id`、`trial_id`、`initial_sha` 和 `shard`。每个训练域场景只出现一次。
+- 所有证据先在持久化磁盘生成，明确区分候选计划、物理成功回执和最终训练行。只提交代码，不提交这些文件。
+
+## 动作生成与复验
+
+在普通 LIBERO 的 CPU Mesa 环境执行。`project` 读取演示并搜索 6–14 个决策的相对末端动作。保留接触边界，用轨迹偏差、旋转和抬升选择其余关键帧。规划成功只产生候选。第二次在独立场景重新执行，逐步核对物理步数、原生命令散列、状态与奖励。相机使用同步的镜像场景，渲染不能改变执行中的物理状态。
+
+```bash
+export CUDA_VISIBLE_DEVICES='' LIBGL_ALWAYS_SOFTWARE=1
+python -m real2sim_reflect.project \
+  --roster "$HDF_ROSTER" --roster-sha "$HDF_SHA" \
+  --protected "$PROTECTED" --protected-sha "$PROTECTED_SHA" \
+  --output "$SEARCH_DIR" --workers 4
+python -m real2sim_reflect.demonstrations \
+  --roster "$SEARCH_DIR/plans.jsonl" --roster-sha "$PLANS_SHA" \
+  --protected "$PROTECTED" --protected-sha "$PROTECTED_SHA" \
+  --output "$REPLAY_DIR" --workers 4
+```
+
+`PLANS_SHA` 取自搜索输出 `summary.json` 的 `sha256`。成功重放的 `proof.jsonl` 及 `summary.json` 中的 `proof_sha` 可作为导出输入。新增轨迹要求终局奖励、打开的末端指令、实测张开、无残余指接触，并拒绝物理告警。
+
+合并已有回执时，`curate` 先校验来源摘要并检查初态与重置态互斥。按任务轮转采样，确保覆盖所有 40 个任务。默认只选保守松爪判定通过的轨迹。可选的 `--allow-uncertain-for-coverage` 只为无法覆盖的任务各保留一条终态不确定的成功轨，总占比不能超过 10%，并在摘要按任务单列。末次非零夹爪命令与物理松爪判定须分开报告。
+
+```bash
+python -m real2sim_reflect.curate \
+  --proof "$ORIGINAL" "$ORIGINAL_SHA" --proof "$ADDITIONS" "$ADDITIONS_SHA" \
+  --rosters "$ROSTERS" --target 800 --output "$SELECTION_DIR"
+```
+
+## 训练行
+
+`export` 检查回执所指的 `result.json`、`trace.json`、`rows.json` 和每个视角文件。初态、结果、执行步、双视角图像和重建后的对话必须一致。终止前的非终局状态只能为 `reached` 或 `stopped`。一条行记录只含 `messages` 与 `images`，恰有 system、user、assistant 三个角色。所有机器人行用同一个系统提示。双视角顺序固定为正面、手腕。动作按 x、y、z、roll、pitch、yaw、width 排列，每项恰好一位小数。
+
+Full 另需 `CLEVR_ROOT/train/rows.jsonl`、`train/proof.jsonl` 及 `validation/proof.jsonl`。训练行提供 `id`、`family=vqa`、一张图片和三条消息。训练回执提供 `id`、`split=train`、相对图像路径 `image`、文件 `sha256` 和像素摘要 `pixels`。验证回执至少提供 `pixels`。问答为独立的图像短答任务。Full 中问答行占比限定在 10% 到 15%，使用相同的像素排除集。
+
+## 恢复与晋级
+
+`recovery.project` 的输入为经独立回放核验的指令、真实模型接管前缀、成功恢复后缀、终态判定和目标分词器的计数函数。它只输出后缀的单步监督样本。调用方必须用冻结的模型标识和原始请求记录证明前缀来自当前 27B 学生，单元测试和人工标注的开发样例不得进训练集。
+
+1. 失败轨不导出。恢复轨必须有成功终态、可信松爪、实际执行记录以及逐帧散列。
+2. 触发仅限移交或扰动、抓取失败或滑落、停滞或受阻、回退。其余步骤的反思为空。非空反思限 40–60 tokens 和 25 个单词，拒绝数字、厘米毫米单位、特权描述和控制标记。对位移及夹爪变化超过半厘米的分量做双向方向检查，匹配率至少 98%。
+3. 整轨和恢复段各自的反思比例均为 15%–30%。每次构造学生输入都只取允许的字段。首个恢复步保留最后 2–4 个先前决策的 7 维动作、状态、结果和每一步的两张历史帧。所有上下文、图片和模板文本的标签为 -100。
+4. 先用 `audit_sft --stage 2` 检查真实模板。SFT1 晋级要求常规成功率至少 30%、零成功任务占比严格低于 25%、JSON 合法率至少 99%。
+5. 进入 RL 前，同一题单的动态恢复率至少提高 15 个百分点，常规成功数不能下降。逐条核对反思，精度至少 80%，禁止含违规距离的输出。评审清单每行包含 `panel`、`case`、`trace_sha`、从零计数的 `turn` 与布尔字段 `correct`。缺项、重复、无反思或哈希不匹配时拒绝晋级。

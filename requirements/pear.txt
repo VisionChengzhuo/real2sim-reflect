@@ -1,0 +1,6 @@
+# Use PEAR's own dependency bootstrap and its matching verl checkout.
+# These constraints identify additional packages used by the training runtime.
+# PEAR revision d604856a1b16fdccd47e22a27d4dd935e3a62014
+ray==2.58.0
+vllm==0.28.0
+torch==2.13.0

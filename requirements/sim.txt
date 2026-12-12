@@ -1,0 +1,7 @@
+# Add to the matching PEAR LIBERO or LIBERO-Plus environment.
+# Do not load the two LIBERO forks in the same interpreter.
+numpy==2.2.6
+mujoco==2.3.7
+scipy==1.15.3
+h5py==3.16.0
+Pillow==12.3.0

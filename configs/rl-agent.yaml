@@ -1,0 +1,2 @@
+- name: reflect_control
+  _target_: real2sim_reflect.rl.ControlLoop
