@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .io import check, digest, encoded, read, write
 from .protocol import PROMPT, canonical, packet, public
+from .terminal import released
 
 
 def read_jsonl(path):
@@ -38,6 +39,21 @@ def successful(proof):
         6 <= len(steps) == result["length"] == proof["length"] <= 14 and len(images) == len(steps) * 2,
         "replay length",
     )
+    last_grip = next(
+        (s["action"]["gripper"]["width"] for s in reversed(steps) if s["action"]["gripper"]["width"]), 0
+    )
+    check(proof["command_ends_closed"] is (last_grip < 0), "closing command mismatch")
+    for k in (
+        "terminal_width",
+        "terminal_motor",
+        "finger_contacts",
+        "command_ends_closed",
+        "no_release_terminal",
+    ):
+        if k in result:
+            check(proof[k] == result[k], "end-state evidence changed")
+    if "terminal_cmd" in result:
+        check(result["terminal_cmd"] == proof["terminal_motor"], "terminal motor mismatch")
     rows = []
     last = proof["reset"]
     for i, step in enumerate(steps):
@@ -108,6 +124,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--vqa", type=Path)
     parser.add_argument("--count", type=int, default=0)
+    parser.add_argument("--require-release-limit", action="store_true")
     parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
     check(digest(args.proof) == args.proof_sha, "unapproved trajectory manifest")
@@ -125,6 +142,9 @@ def main():
     check(not held.intersection(x[k] for x in proofs for k in ("start", "reset")), "held-out state")
     closed = sum(p["command_ends_closed"] for p in proofs)
     check(10 * closed <= len(proofs), "terminal closed-command rate exceeds 10%")
+    uncertain = sum(not released(p) for p in proofs)
+    if args.require_release_limit:
+        check(10 * uncertain <= len(proofs), "physical release uncertainty exceeds 10%")
     action = []
     with ThreadPoolExecutor(args.workers) as pool:
         for i, rows in enumerate(pool.map(successful, proofs), 1):
@@ -137,6 +157,7 @@ def main():
         trajectories=len(proofs),
         actions=len(action),
         terminal_closed=closed,
+        uncertain_terminal=uncertain,
         failed=0,
         by_family=Counter(p["family"] for p in proofs),
         manifest=args.proof_sha,

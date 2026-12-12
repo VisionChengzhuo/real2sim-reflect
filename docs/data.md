@@ -35,6 +35,46 @@ python -m real2sim_reflect.curate \
   --rosters "$ROSTERS" --target 800 --output "$SELECTION_DIR"
 ```
 
+## 终态复验与来源配比
+
+终局任务成功和松爪证据分别计数。只有电机命令和实测宽度均超过浮点容差 `1e-6`、无指部接触、末次非零夹爪指令未闭合且没有未松爪标记时，才记为保守松爪。积分器在零点可能留下极小正残差。任何旧回执参与重选时都按同一容差重新计数。导出增加 `--require-release-limit` 可以拒绝末态不确定率超过 10% 的候选集。
+
+`refine` 在已验收的训练初态上尝试调整最后几步的松爪时机。先从原始初态重放未改动的前缀，校对每步物理结果，再调整动作。候选必须在另一个独立场景按原生命令重放成功，通过末态复验后才替换原回执。未解决的初态保留原回执及不确定标记。输出与原清单共享起点，不能直接拼接。重新规划的 Astra 来源在摘要中单列为 `astra_replanned`，保留原轨摘要和开始修改的步序。
+
+```bash
+python -m real2sim_reflect.refine \
+  --proof "$NATIVE_PROOF" --proof-sha "$NATIVE_SHA" \
+  --rosters "$ROSTERS" --output "$NATIVE_REVISED"
+
+python -m real2sim_reflect.refine \
+  --proof "$DEMO_PROOF" --proof-sha "$DEMO_SHA" \
+  --hdf "$HDF_ROSTER" --hdf-sha "$HDF_SHA" \
+  --rosters "$ROSTERS" --output "$DEMO_REVISED"
+
+python -m real2sim_reflect.curate --match-sft1 \
+  --proof "$NATIVE_REVISED/proof.jsonl" "$REVISED_NATIVE_SHA" \
+  --proof "$DEMO_REVISED/proof.jsonl" "$REVISED_DEMO_SHA" \
+  --rosters "$ROSTERS" --output "$MATCHED_DIR"
+```
+
+`--match-sft1` 保留 200 个既有 Astra 训练初态，从经严格复验的 HDF5 轨迹中按套件补齐 600 个初态。优先补训练样本较少的任务。任何套件配额不足、缺任务或不确定率超限均停止。输入为合并好的分来源回执，各清单内部及彼此之间必须去重。
+
+| 来源 | Spatial | Object | Goal | LIBERO-10 |
+| --- | ---: | ---: | ---: | ---: |
+| HDF5 | 132 | 131 | 132 | 205 |
+| Astra 含经复验的重规划 | 39 | 95 | 58 | 8 |
+
+## 预登记训练场景
+
+在完整的训练域原生清单中先排除 PEAR 开发集的每任务一个初态，再按固定散列顺序选样。以下示例只在 CPU 渲染记录起始状态和双视角首帧。正式采集前仍需核验 SFT1 晋级条件和推理权重。
+
+```bash
+python -m real2sim_reflect.starts \
+  --roster "$NATIVE_ROSTER" --roster-sha "$ROSTER_SHA" \
+  --protected "$PROTECTED" --protected-sha "$PROTECTED_SHA" \
+  --per-task 4 --shards 8 --output "$POOL_DIR"
+```
+
 ## 训练行
 
 `export` 检查回执所指的 `result.json`、`trace.json`、`rows.json` 和每个视角文件。初态、结果、执行步、双视角图像和重建后的对话必须一致。终止前的非终局状态只能为 `reached` 或 `stopped`。一条行记录只含 `messages` 与 `images`，恰有 system、user、assistant 三个角色。所有机器人行用同一个系统提示。双视角顺序固定为正面、手腕。动作按 x、y、z、roll、pitch、yaw、width 排列，每项恰好一位小数。

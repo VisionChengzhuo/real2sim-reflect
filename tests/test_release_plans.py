@@ -1,0 +1,104 @@
+import copy
+import json
+
+import pytest
+
+from real2sim_reflect.protocol import ARM, canonical
+from real2sim_reflect.release_plans import alternatives
+
+
+def trajectory(n):
+    return [
+        dict(
+            state={"gripper": {"width": 5.2}},
+            action={"arm": {k: float(i + 1) if k == "z" else 0.0 for k in ARM}, "gripper": {"width": 0.0}},
+        )
+        for i in range(n)
+    ]
+
+
+@pytest.mark.parametrize("size", [6, 7, 12, 13, 14])
+def test_release_edits_are_unique_and_bounded(size):
+    steps = trajectory(size)
+    saved = copy.deepcopy(steps)
+    seen = set()
+    for index, actions in alternatives(steps):
+        assert len(actions) in {size, size + 1} and len(actions) <= 14
+        assert index >= max(3, size - 3)
+        assert actions[:index] == [s["action"] for s in saved[:index]]
+        assert actions[-1]["gripper"]["width"] >= 0
+        assert [a["gripper"]["width"] for a in actions if a["gripper"]["width"]] != []
+        key = json.dumps([canonical(a) for a in actions])
+        assert key not in seen
+        seen.add(key)
+    assert seen and steps == saved
+
+
+def test_terminal_grasp_is_never_turned_into_release():
+    items = trajectory(8)
+    items[-1]["action"]["gripper"]["width"] = -3.1
+    assert list(alternatives(items)) == []
+    items = trajectory(12)
+    items[-2]["action"]["gripper"]["width"] = -2.0
+    assert all(k == 11 for k, _ in alternatives(items))
+
+
+def test_match_controls_for_both_source_and_suite_counts():
+    from collections import Counter
+
+    from real2sim_reflect.curate import HDF_QUOTA, NATIVE_QUOTA, matched
+
+    def row(suite, i, family):
+        uid = f"{family}-{suite}-{i}"
+        return dict(
+            trajectory=uid,
+            start=uid,
+            reset=uid,
+            success=True,
+            task=i % 10,
+            suite=suite,
+            family=family,
+            terminal_motor=1,
+            terminal_width=1,
+            finger_contacts=0,
+            command_ends_closed=False,
+        )
+
+    rows = [row(s, i, "astra") for s, n in NATIVE_QUOTA.items() for i in range(n)]
+    rows.extend(row(s, i, "hdf") for s, n in HDF_QUOTA.items() for i in range(n + 10))
+    chosen = matched(rows)
+    assert matched(list(reversed(rows))) == chosen
+    for group, counts in (("hdf", HDF_QUOTA), ("astra", NATIVE_QUOTA)):
+        assert Counter(r["suite"] for r in chosen if r["family"] == group) == counts
+    assert len({(r["suite"], r["task"]) for r in chosen}) == 40
+    with pytest.raises(ValueError, match="duplicate"):
+        matched(rows + [rows[0]])
+    with pytest.raises(ValueError, match="native counts"):
+        matched(rows[1:])
+    for r in rows[:81]:
+        r["finger_contacts"] = 1
+    with pytest.raises(ValueError, match="uncertain"):
+        matched(rows)
+
+
+@pytest.mark.parametrize("value", [0.0, 7.528699885739343e-16, -7e-16, float("nan"), float("inf")])
+def test_integrator_roundoff_cannot_prove_release(value):
+    from real2sim_reflect.terminal import open_and_clear
+
+    assert not open_and_clear(value, 4.0, 0)
+    assert not open_and_clear(1.0, value, 0)
+    assert not open_and_clear(1.0, 3.0, 1)
+    assert open_and_clear(0.25, 2.7, 0)
+
+
+def test_preserve_approach_and_add_hover_for_downward_place():
+    steps = trajectory(8)
+    steps[-1]["action"]["arm"]["z"] = -8.0
+    raw = copy.deepcopy(steps)
+    moves = list(alternatives(steps))
+    assert any(i == 7 and t[-1]["arm"]["z"] == 0.0 and t[-1]["gripper"]["width"] > 0 for i, t in moves)
+    assert raw == steps
+    steps[-1]["action"]["gripper"]["width"] = 2.8
+    assert any(
+        i == 6 and t[-1]["arm"]["z"] == -8.0 and t[-2]["arm"]["z"] > 7.0 for i, t in alternatives(steps)
+    )

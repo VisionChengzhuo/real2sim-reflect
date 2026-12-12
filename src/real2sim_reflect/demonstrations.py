@@ -16,6 +16,7 @@ from .export import output_rows, read_jsonl, successful
 from .io import check, digest, roster, write
 from .protocol import canonical, packet
 from .scenes import Demonstration, save_views, vector_hash
+from .terminal import open_and_clear
 
 
 def terminal(scene, obs):
@@ -40,12 +41,12 @@ def terminal(scene, obs):
         terminal_motor=motor,
         terminal_width=width,
         finger_contacts=contacts,
-        no_release_terminal=contacts > 0 or motor <= 0 or width <= 0,
+        no_release_terminal=not open_and_clear(motor, width, contacts),
     )
 
 
-def replay(row, folder):
-    env = Demonstration(row, folder)
+def replay(row, folder, *, environment=Demonstration, family="hdf"):
+    env = environment(row, folder)
     env.MAX_STEP_N_BY_SUITE = {**env.MAX_STEP_N_BY_SUITE, env.suite: 520}
     episode = Episode(env_args=dict(id=row["id"], suite=row["suite"], task_id=row["task_id"]))
     steps = []
@@ -140,11 +141,13 @@ def replay(row, folder):
         meta,
         images=frames,
         trajectory=row["id"],
-        family="hdf",
+        family=family,
         reset=row["reset"],
         result_sha=digest(folder / "result.json"),
         rows_sha=digest(folder / "rows.json"),
     )
+    if "trial_id" in row:
+        proof["trial"] = row["trial_id"]
     check(successful(proof) == rows, "failed export audit")
     return "accepted", proof
 

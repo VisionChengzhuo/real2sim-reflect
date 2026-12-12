@@ -7,17 +7,7 @@ from pathlib import Path
 from .export import output_rows, read_jsonl, successful
 from .io import check, digest, write
 from .report import SUITES
-
-
-def released(row):
-    """Conservative physical proxy, reported separately from the last commanded motion."""
-    return (
-        row["terminal_motor"] > 0
-        and row["terminal_width"] > 0
-        and row["finger_contacts"] == 0
-        and row["command_ends_closed"] is False
-        and not row.get("no_release_terminal", False)
-    )
+from .terminal import released
 
 
 def key(row):
@@ -48,7 +38,7 @@ def select(rows, count, *, allow_uncertain=False):
                     items,
                     key=lambda r: (
                         r["command_ends_closed"],
-                        r["terminal_motor"] <= 0,
+                        r["terminal_motor"] <= 1e-6,
                         r["finger_contacts"],
                         -r["terminal_width"],
                         r["start"],
@@ -64,11 +54,53 @@ def select(rows, count, *, allow_uncertain=False):
     return sorted(selected, key=lambda r: r["start"])
 
 
+# Preserve the original source and suite counts in a controlled SFT1 comparison.
+HDF_QUOTA = {"libero_spatial": 132, "libero_object": 131, "libero_goal": 132, "libero_10": 205}
+NATIVE_QUOTA = {"libero_spatial": 39, "libero_object": 95, "libero_goal": 58, "libero_10": 8}
+
+
+def matched(rows):
+    """Keep the native starts fixed and add clean replays for the least represented tasks."""
+    for field in ("trajectory", "start", "reset"):
+        check(len({r[field] for r in rows}) == len(rows), "duplicate " + field)
+    pool = defaultdict(list)
+    selected = []
+    tasks = {(s, t) for s in SUITES for t in range(10)}
+    for r in rows:
+        check(r["success"] is True and key(r) in tasks, "unverified input")
+        if r["family"] == "hdf":
+            if released(r):
+                pool[key(r)].append(r)
+        else:
+            check(r["family"] in ("astra", "astra_replanned"), "unknown source")
+            if r["family"] == "astra_replanned":
+                check(
+                    released(r) and len(r["parent"]) == 64 and 3 <= r["changed_from"] < r["length"],
+                    "unsupported edit",
+                )
+            selected.append(r)
+    check(Counter(r["suite"] for r in selected) == NATIVE_QUOTA, "native counts changed")
+    counts = Counter(map(key, selected))
+    for items in pool.values():
+        items.sort(key=lambda r: r["start"], reverse=True)
+    for suite, total in HDF_QUOTA.items():
+        for _ in range(total):
+            choices = [k for k in pool if k[0] == suite and pool[k]]
+            check(choices, "too few verified HDF replays")
+            take = min(choices, key=lambda k: (counts[k], pool[k][-1]["start"], k))
+            selected.append(pool[take].pop())
+            counts[take] += 1
+    check(set(counts) == tasks and len(selected) == 800, "missing training tasks")
+    check(sum(not released(r) for r in selected) <= 80, "uncertain terminals exceed 10%")
+    return sorted(selected, key=lambda r: r["start"])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--proof", nargs=2, metavar=("PATH", "SHA256"), action="append", required=True)
     parser.add_argument("--target", type=int, default=800)
     parser.add_argument("--allow-uncertain-for-coverage", action="store_true")
+    parser.add_argument("--match-sft1", action="store_true")
     parser.add_argument("--rosters", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -86,12 +118,17 @@ def main():
         protected and not protected.intersection(r[k] for r in rows for k in ("start", "reset")),
         "held-out scene",
     )
-    selected = select(rows, args.target, allow_uncertain=args.allow_uncertain_for_coverage)
+    if args.match_sft1:
+        check(args.target == 800 and not args.allow_uncertain_for_coverage, "conflicting selection flags")
+        selected = matched(rows)
+    else:
+        selected = select(rows, args.target, allow_uncertain=args.allow_uncertain_for_coverage)
     for r in selected:
         successful(r)
     args.output.mkdir(parents=True, exist_ok=False)
     summary = dict(
         available=len(rows),
+        matched_sft1=args.match_sft1,
         selected=len(selected),
         actions=sum(r["length"] for r in selected),
         available_strict=sum(released(r) for r in rows),
