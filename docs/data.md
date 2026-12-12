@@ -88,6 +88,40 @@ python -m real2sim_reflect.starts \
   --per-task 4 --shards 8 --output "$POOL_DIR"
 ```
 
+## 核对真实失败前缀
+
+只在 SFT1 达标并确认所选检查点与评测分数对应后采集。使用独立的训练起点清单 `pool.jsonl`。训练场景的首帧、初态和重置态与常规、动态、Plus 的评测面板分别比对。运行平台在加载模型时核对权重摘要，并保留对应服务的就绪、归属和完成记录。完成设备分配、资源保护和独立复核后，每个已分配的客户端在原 PEAR 环境执行一个分片。
+
+```bash
+ROSTERS="$POOL_DIR" bash scripts/eval.sh pool "$SHARD"
+```
+
+采集控制器需要独立记录以下字段并交付回执文件和其 SHA-256 摘要。摘要应来自已核验的采集记录。仅凭文件中的模型名无法证明服务的实际权重。
+
+| 回执字段 | 取值或依据 |
+| --- | --- |
+| `model`、`step` | SFT1 评测报告中成对出现的服务名和训练步数 |
+| `panel`、`preflight` | 固定为 `pool` 和布尔值 `false` |
+| `scores_sha` | 所选阶段的 `scores.json` 文件摘要 |
+| `checkpoint_sha` | 加载时已核对的 `checkpoint` 审计结果文件摘要 |
+| `roster_sha`、`protected_sha` | 训练起点清单和排除清单的文件摘要 |
+| `results` | JSON 对象，以全部采集场景 ID 为键，各自的 `result.json` 文件摘要为值 |
+
+在原客户端环境中执行以下 CPU 复验。保留模型请求时使用的图像路径和编码库版本。
+
+```bash
+CUDA_VISIBLE_DEVICES='' LIBGL_ALWAYS_SOFTWARE=1 \
+  python -m real2sim_reflect.takeover \
+    --baseline "$BASELINE_REPORT" --checkpoint "$CHECKPOINT_AUDIT" \
+    --receipt "$COLLECTION_RECEIPT" --receipt-sha "$COLLECTION_SHA" \
+    --roster "$POOL_DIR/pool.jsonl" --protected "$PROTECTED" \
+    --root "$RESULT_DIR/pool/$MODEL_NAME" --output "$TAKEOVER_DIR"
+```
+
+程序先按已冻结的请求顺序重建每一条图文请求，核对返回动作与 PEAR 的真实奖励、终止状态和分片计数。只有未成功、协议完整且出现可观察停滞或回退的轨迹才进入物理回放。切点最早在完成两个动作之后，最多取前四步的双视角帧。第一个恢复提示只可看到切点的当前观测和此前上下文。切点处原本失败的下一动作不进入提示或训练标签。
+
+`checks.jsonl` 给出所有场景的核验状态。`indices.jsonl` 只保存可接管位置及回放证明，供恢复采样时按原记录取回。它们均不得用作 SFT 输入。成功恢复后仍需重新回放整个后缀并按下述规则筛选。
+
 ## 训练行
 
 `export` 检查回执所指的 `result.json`、`trace.json`、`rows.json` 和每个视角文件。初态、结果、执行步、双视角图像和重建后的对话必须一致。终止前的非终局状态只能为 `reached` 或 `stopped`。一条行记录只含 `messages` 与 `images`，恰有 system、user、assistant 三个角色。所有机器人行用同一个系统提示。双视角顺序固定为正面、手腕。动作按 x、y、z、roll、pitch、yaw、width 排列，每项恰好一位小数。
