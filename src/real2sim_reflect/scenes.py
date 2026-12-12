@@ -203,7 +203,7 @@ class Intervention(Demonstration):
 
 
 def environment(panel, row, root, physics, *, sequential=False):
-    check(not sequential or panel in {"regular", "pool"}, "scene reuse requires regular LIBERO")
+    check(not sequential or panel in {"regular", "pool", "plus"}, "unsupported scene reuse")
     if panel == "dynamic":
         env = Intervention(row, root)
     else:
@@ -227,9 +227,11 @@ def environment(panel, row, root, physics, *, sequential=False):
 
         cls = Verified
         if sequential:
-            from .sequential import Sequential
+            from .sequential import Sequential, SequentialPlus
 
-            class Resident(Sequential, Verified):
+            adapter = SequentialPlus if panel == "plus" else Sequential
+
+            class Resident(adapter, Verified):
                 pass
 
             cls = Resident

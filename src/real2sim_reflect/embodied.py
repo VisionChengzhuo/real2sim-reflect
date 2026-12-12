@@ -140,14 +140,17 @@ def main():
     parser.add_argument(
         "--sequential",
         action="store_true",
-        help="reuse a PEAR scene on an unbranched regular or pool episode",
+        help="reuse a PEAR scene on an linear regular, Plus or pool episode",
     )
     args = parser.parse_args()
     check(
         not os.getenv("CUDA_VISIBLE_DEVICES") and (args.preflight or args.port),
         "use CPU rendering and a local inference endpoint",
     )
-    check(not args.sequential or args.panel in {"regular", "pool"}, "unverified scene reuse for this panel")
+    check(
+        not args.sequential or args.panel in {"regular", "pool", "plus"},
+        "unverified scene reuse for this panel",
+    )
     rows = roster(args.roster, args.shard)
     if args.preflight:
         groups = {}

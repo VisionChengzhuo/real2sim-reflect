@@ -72,3 +72,11 @@ class Sequential:
             self.MAX_STEP_N_BY_SUITE = limits
             if self._finished:
                 self._close_scene()
+
+
+class SequentialPlus(Sequential):
+    """Pass the absolute native step to PEAR's deterministic per-frame noise function."""
+
+    def _frame(self, observation, camera, step):
+        # rollout sees an empty prefix, so PEAR's step is relative to the current chunk.
+        return super()._frame(observation, camera, len(self._commands or ()) + step)

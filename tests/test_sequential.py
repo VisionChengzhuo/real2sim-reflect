@@ -97,3 +97,22 @@ def test_refuse_branch_and_close_on_error(change):
     with pytest.raises((ValueError, IndexError)):
         env.rollout(actions, {"branch": 1, "reset": None, "exception": -1}[change])
     assert env.close_count == 1 and env.scene is None and env.MAX_STEP_N_BY_SUITE == {"test": 3}
+
+
+def test_plus_noise_uses_absolute_native_step():
+    from real2sim_reflect.sequential import SequentialPlus
+
+    class Plus(FakePear):
+        def _frame(self, observation, camera, step):
+            return observation, camera, step
+
+    class ResidentPlus(SequentialPlus, Plus):
+        pass
+
+    env = ResidentPlus()
+    assert env._frame("initial", "agentview", 0) == ("initial", "agentview", 0)
+    env.rollout([], None)
+    env.rollout([], 2)
+    assert env._frame("next", "agentview", 1) == ("next", "agentview", 3)
+    assert env._frame("next", "wrist", 1) == ("next", "wrist", 3)
+    env._close_scene()
