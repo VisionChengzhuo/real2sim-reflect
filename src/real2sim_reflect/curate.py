@@ -6,6 +6,7 @@ from pathlib import Path
 
 from .export import output_rows, read_jsonl, successful
 from .io import check, digest, write
+from .partitions import verify_scenes
 from .report import SUITES
 from .terminal import released
 
@@ -102,22 +103,14 @@ def main():
     parser.add_argument("--allow-uncertain-for-coverage", action="store_true")
     parser.add_argument("--match-sft1", action="store_true")
     parser.add_argument("--rosters", type=Path, required=True)
+    parser.add_argument("--reserve", nargs=2, action="append", default=[], metavar=("ROSTER", "SHA256"))
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     rows = []
     for path, sha in args.proof:
         check(digest(path) == sha, "source manifest changed")
         rows.extend(read_jsonl(path))
-    protected = {
-        r[k]
-        for p in ("regular", "plus", "dynamic")
-        for r in read_jsonl(args.rosters / f"{p}.jsonl")
-        for k in ("initial_sha", "reset_sha")
-    }
-    check(
-        protected and not protected.intersection(r[k] for r in rows for k in ("start", "reset")),
-        "held-out scene",
-    )
+    separation = verify_scenes(rows, args.rosters, args.reserve)
     if args.match_sft1:
         check(args.target == 800 and not args.allow_uncertain_for_coverage, "conflicting selection flags")
         selected = matched(rows)
@@ -127,6 +120,7 @@ def main():
         successful(r)
     args.output.mkdir(parents=True, exist_ok=False)
     summary = dict(
+        separation=separation,
         available=len(rows),
         matched_sft1=args.match_sft1,
         selected=len(selected),

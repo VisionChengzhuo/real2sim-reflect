@@ -7,6 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from .io import check, digest, encoded, read, write
+from .partitions import verify_scenes
 from .protocol import PROMPT, canonical, packet, public
 from .terminal import released
 
@@ -121,6 +122,7 @@ def main():
     parser.add_argument("--proof", type=Path, required=True)
     parser.add_argument("--proof-sha", required=True)
     parser.add_argument("--rosters", type=Path, required=True)
+    parser.add_argument("--reserve", nargs=2, action="append", default=[], metavar=("ROSTER", "SHA256"))
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--vqa", type=Path)
     parser.add_argument("--count", type=int, default=0)
@@ -133,13 +135,7 @@ def main():
         len({x["trajectory"] for x in proofs}) == len({x["start"] for x in proofs}) == len(proofs) > 0,
         "duplicate trajectory",
     )
-    held = {
-        x[k]
-        for panel in ("regular", "dynamic", "plus")
-        for x in read_jsonl(args.rosters / f"{panel}.jsonl")
-        for k in ("initial_sha", "reset_sha")
-    }
-    check(not held.intersection(x[k] for x in proofs for k in ("start", "reset")), "held-out state")
+    separation = verify_scenes(proofs, args.rosters, args.reserve)
     closed = sum(p["command_ends_closed"] for p in proofs)
     check(10 * closed <= len(proofs), "terminal closed-command rate exceeds 10%")
     uncertain = sum(not released(p) for p in proofs)
@@ -154,6 +150,7 @@ def main():
     check(all(r["messages"][0]["content"] == PROMPT for r in action), "prompt inconsistency")
     args.output.mkdir(exist_ok=False, parents=True)
     summary = dict(
+        separation=separation,
         trajectories=len(proofs),
         actions=len(action),
         terminal_closed=closed,
