@@ -1,4 +1,5 @@
 # Install the CUDA-specific PyTorch wheels first.
+numpy
 torch==2.13.0
 torchvision==0.28.0
 ms-swift==4.6.2

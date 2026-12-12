@@ -68,6 +68,19 @@ STAGE=1 bash scripts/sft.sh
 
 SFT2 先读 `BASELINE_REPORT` 和 `BASELINE_NAME`，确认 SFT1 达标。接管只监督成功恢复后缀，首步带入接管前最后 2–4 步的完整状态、动作、结果及双视角历史帧。历史与图片不参与损失。非空反思与其余输出分别占本条样本一半的 token 权重，普通动作保持均匀权重。具体检查见 [恢复与晋级](docs/data.md#恢复与晋级)。
 
+## 验收一轮权重
+
+从 ms-swift 的训练状态读取轮次和优化器步数。给每个分支分别填写 `EPOCH` 和 `STEP`，`OUTPUT_DIR` 指向该分支的训练目录。以下检查适用于完整的 BF16 分片模型，需要 NumPy 和 CPU，无需加载 PyTorch 优化器状态。
+
+```bash
+CUDA_VISIBLE_DEVICES='' python -m real2sim_reflect.checkpoint \
+  --base "$MODEL" --checkpoint "$OUTPUT_DIR/checkpoint-$STEP" \
+  --epoch "$EPOCH" --step "$STEP" --workers 2 \
+  --output "$OUTPUT_DIR/verified-$STEP.json"
+```
+
+校验器核对分片索引、每个张量的边界、形状和有限值，并逐个比对 SHA-256。它要求视觉主干与基座逐字节相同，投影层和语言模型都发生过更新。基座可含训练时未加载的 `mtp.` 辅助头，推理检查点只包含实际训练的模型结构。将核验通过的分片和对应分词器、预处理配置一起用于评测，并保留完整断点以便接续训练。
+
 ## 双轨评测
 
 一次实验为两个模型各保留一份独立输出。使用同一套冻结的场景与题目。给本地推理服务设置 `MODEL_NAME` 和 `PORT`，每个服务只能看到一张已分配的卡。在服务环境启动 `bash scripts/serve.sh`。在对应的 CPU 环境运行客户端，按题单逐分片执行。
