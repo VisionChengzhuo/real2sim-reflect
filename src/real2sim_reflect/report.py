@@ -101,7 +101,7 @@ def audit_case(folder, row, panel, model, images=True):
             )
         else:
             check(i == len(steps) - 1 and not earned, "continued after invalid output")
-    limits = SHORT if panel == "regular" and row["suite"] != "libero_10" else LONG
+    limits = SHORT if panel in ("regular", "pool") and row["suite"] != "libero_10" else LONG
     check(result["budgets"] == [budget(steps, *limit) for limit in limits], "budget mismatch")
     check(result["budgets"][-1]["success"] is earned, "B4 score mismatch")
     result["reflection_turns"] = [i for i, step in enumerate(steps) if step.get("reflection")]

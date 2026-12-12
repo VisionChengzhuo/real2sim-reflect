@@ -31,8 +31,9 @@ def messages(packet):
     return [system, {"role": "user", "content": content}]
 
 
-def query(packet, model, port, *, temperature=0.0, seed=0):
-    data = encoded(
+def request_bytes(packet, model, *, temperature=0.0, seed=0):
+    """Use identical bytes for transmission and offline request verification."""
+    return encoded(
         dict(
             model=model,
             messages=messages(packet),
@@ -44,6 +45,10 @@ def query(packet, model, port, *, temperature=0.0, seed=0):
             chat_template_kwargs={"enable_thinking": False},
         )
     ).encode()
+
+
+def query(packet, model, port, *, temperature=0.0, seed=0):
+    data = request_bytes(packet, model, temperature=temperature, seed=seed)
     request = urllib.request.Request(
         f"http://127.0.0.1:{int(port)}/v1/chat/completions",
         data=data,

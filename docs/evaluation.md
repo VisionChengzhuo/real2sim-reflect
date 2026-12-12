@@ -33,3 +33,16 @@ done
 | LIBERO-10、Plus、动态 | 10 / 350 | 16 / 550 | 24 / 800 | 32 / 1050 |
 
 每格依次为决策步和物理步上限。B1–B3 从同一条 B4 轨迹按两种步数截断计分，不能把跨越步数上限的终局算作成功。墙钟时间包含渲染、排队和生成。并发运行期间各局时间存在重叠。每个分片使用新目录，保留分片清单、请求时间窗、轨迹和最终结果。汇总将预检记录、缺漏和输入漂移视为错误。
+
+## 离线还原模型请求
+
+在原客户端环境和保留原文件路径的运行目录内，按面板复核。使用该环境可保持图像编码库及其参数一致。将 `CASES_SHA` 设为先前验收的 `cases.json` 摘要。依次取 `regular`、`dynamic` 和 `plus` 作为 `PANEL`。
+
+```bash
+CUDA_VISIBLE_DEVICES='' python -m real2sim_reflect.request_checks \
+  --root "$RESULT_DIR" --rosters "$ROSTERS" --panel "$PANEL" \
+  --cases "$REPORT_DIR/cases.json" --cases-sha "$CASES_SHA" \
+  --output "$REPORT_DIR/$PANEL-requests.json" --workers 4
+```
+
+该步骤逐局校验原回执和奖励，用对应双视角帧、历史动作、状态与反馈重建消息，再逐字节还原 HTTP 请求并比对请求摘要。验证只读图片与已有结果，不调用推理服务。它可以发现图像顺序、压缩方式、模板、模型标签和采样参数的漂移。权重本身的身份另由部署方记录并核对。
