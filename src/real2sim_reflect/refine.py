@@ -16,6 +16,7 @@ from .curate import released
 from .demonstrations import replay, terminal
 from .export import checked, output_rows, read_jsonl, successful
 from .io import check, digest, encoded, roster, write
+from .native_views import reset_images
 from .partitions import verify_scenes
 from .release_plans import alternatives, split_placement
 from .scenes import Demonstration, vector_hash
@@ -40,6 +41,13 @@ class Native(Demonstration):
         check(vector_hash(self.scene.get_sim_state()) == self.row["reset"], "native reset drift")
         check(not self.scene.check_success(), "initial success")
         return obs
+
+    def _views(self):
+        if not self.executed:
+            # PEAR renders the last stabilization step. Resetting a second renderer
+            # to the same coordinates can produce a different camera observation.
+            return reset_images(self.obs, self.CAMERAS, self.OBSERVATION_KEY_BY_CAMERA, self.FRAME_SIZE)
+        return super()._views()
 
     def rollout(self, history, action):
         if action is None:
