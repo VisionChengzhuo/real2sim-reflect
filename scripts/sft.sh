@@ -44,6 +44,8 @@ if [[ -n "${RESUME_FROM:-}" ]]; then
   [[ -s "$RESUME_FROM/trainer_state.json" && -s "$RESUME_FROM/latest" ]]
   extra+=(--resume_from_checkpoint "$RESUME_FROM")
 fi
+save_limit=${SAVE_TOTAL_LIMIT:-2}
+[[ "$save_limit" =~ ^[1-9][0-9]*$ ]] || { echo "SAVE_TOTAL_LIMIT must be a positive integer" >&2; exit 2; }
 if [[ -n "${SAVE_STEPS:-}" ]]; then
   [[ "$SAVE_STEPS" =~ ^[1-9][0-9]*$ ]]
   extra+=(--save_strategy steps --save_steps "$SAVE_STEPS")
@@ -68,7 +70,7 @@ args=(sft \
   --loss_scale last_round --enable_thinking false --preserve_thinking false \
   --packing false --dataloader_num_workers 0 --dataset_num_proc 1 --split_dataset_ratio 0 \
   --seed 0 --data_seed 0 --logging_steps 1 --eval_strategy no --save_only_model false \
-  --save_total_limit 2 --add_version false --report_to none "${extra[@]}")
+  --save_total_limit "$save_limit" --add_version false --report_to none "${extra[@]}")
 if ((print_only)); then
   printf '%q ' "${cli[@]}" "${args[@]}"
   printf '\n'
