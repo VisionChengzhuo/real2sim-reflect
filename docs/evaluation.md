@@ -46,3 +46,17 @@ CUDA_VISIBLE_DEVICES='' python -m real2sim_reflect.request_checks \
 ```
 
 该步骤逐局校验原回执和奖励，用对应双视角帧、历史动作、状态与反馈重建消息，再逐字节还原 HTTP 请求并比对请求摘要。验证只读图片与已有结果，不调用推理服务。它可以发现图像顺序、压缩方式、模板、模型标签和采样参数的漂移。权重本身的身份另由部署方记录并核对。
+
+## 重复运行的逐步差异
+
+同一模型服务标签在两个输出目录中各跑完同一机器人面板后，先核对两次的检查点摘要和服务参数，再用 CPU 逐案重建请求。
+
+```bash
+CUDA_VISIBLE_DEVICES="" python -m real2sim_reflect.repeatability \
+  --runs "$FIRST_RUN" "$SECOND_RUN" --roster "$ROSTERS/regular.jsonl" \
+  --panel regular --model "$MODEL_NAME" --workers 2 --output "$REPORT/repeat.json"
+```
+
+每次运行都必须有完整的面板、相同的冻结题单和原始图像。工具复算 PEAR 奖励、每个请求的历史、帧与字节摘要。每局按两次运行共有的步数对齐，从第 0 步开始依次比较相机、状态、请求、回复正文、停止原因及合法性、动作与执行。结果给出首个可观测分歧、动作首次变化位置、成败变化与已复核的请求数，不保存画面和对话。路径、到达时间和延迟不参与内容比较。
+
+`same_request_reply_change` 统计首次分歧为回复正文且请求摘要一致的局数。它无法单独判定具体算子、精度或并发是否为原因。服务标签本身无法证明权重相同。该输出用于诊断，不参与晋级计分。
