@@ -60,6 +60,70 @@ def contact_settings(signals):
     return tuple(settings)
 
 
+def phase_settings():
+    """Bound the search by preserving one paired offset per controller configuration."""
+    zero = (0.0, 0.0, 0.0)
+    settings = []
+    for variant, (advance, early, lift, vertical) in enumerate(
+        (
+            (6, 4, 1.2, 1.6),
+            (0, 8, 0.0, 1.0),
+            (9, 1, 3.6, 2.0),
+        )
+    ):
+        for i, first in enumerate(OFFSETS):
+            later = (first, zero, OFFSETS[(i + 3) % len(OFFSETS)])[variant]
+            settings.append((advance, 0.0, lift, vertical, 14, first, later, early))
+    return tuple(settings)
+
+
+def phase_events(signals, heights, advance, early):
+    """Move a release earlier without changing the order of the gripper events."""
+    import math
+
+    check(len(heights) == len(signals) + 1 and advance >= 0 and early >= 0, "invalid phase timing")
+    changes = []
+    opened = True
+    for i, signal in enumerate(signals):
+        check(math.isfinite(signal), "non-finite grip")
+        if abs(signal) < 0.5 or opened == (signal < 0):
+            continue
+        opened = not opened
+        changes.append((i, 1 if opened else -1))
+    events = {}
+    previous = 0
+    for j, (frame, grip) in enumerate(changes):
+        if grip < 0:
+            upper = changes[j + 1][0] - 1 if j + 1 < len(changes) else len(signals)
+            first = max(frame, previous + 1)
+            last = min(upper, frame + advance)
+            if first > last:
+                return None
+            index = min(range(first, last + 1), key=lambda i: heights[i])
+        else:
+            index = max(previous + 1, frame - early)
+            if index > frame:
+                return None
+        events[index] = grip
+        previous = index
+    return events
+
+
+def phase_placements(anchors, first, later):
+    """Apply offsets only on approach, resetting after each combined release."""
+    approaching = True
+    remaining = sum(grip < 0 for _, grip in anchors)
+    bias = first
+    for _, grip in anchors:
+        check(grip in (-1, 0, 1), "invalid grip")
+        check(not grip or (grip < 0) == approaching, "invalid grasp order")
+        yield (bias if approaching and remaining else (0.0, 0.0, 0.0)), grip > 0
+        if grip:
+            remaining -= int(grip < 0)
+            approaching = grip > 0
+            bias = later
+
+
 def terminal_reason(steps, evidence):
     """Keep open-finger pushes and hooks under a separate non-training receipt."""
     import math

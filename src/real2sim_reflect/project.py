@@ -15,7 +15,14 @@ import numpy as np
 from pear.envs.libero.env import MotionController as MC
 from scipy.spatial.transform import Rotation
 
-from .contact import contact_settings, placement, terminal_reason
+from .contact import (
+    contact_settings,
+    phase_events,
+    phase_placements,
+    phase_settings,
+    placement,
+    terminal_reason,
+)
 from .demonstrations import terminal
 from .export import output_rows, read_jsonl
 from .io import check, digest, roster, write
@@ -23,12 +30,14 @@ from .protocol import ARM
 from .scenes import Demonstration, vector_hash
 
 
-def reduce_path(positions, rotations, signals, slots, advance, vertical):
+def reduce_path(positions, rotations, signals, slots, advance, vertical, *, early=None):
     """Keep contact boundaries. Spend remaining decisions on high-error bends and lifts."""
     n = len(positions) - 1
-    events = {}
+    events = {} if early is None else phase_events(signals, positions[:, 2], advance, early)
+    if events is None:
+        return []
     opening = True
-    for i, signal in enumerate(signals):
+    for i, signal in enumerate(signals if early is None else ()):
         if abs(signal) < 0.5 or opening == (signal < 0):
             continue
         opening = signal < 0
@@ -46,7 +55,9 @@ def reduce_path(positions, rotations, signals, slots, advance, vertical):
     if events and events[max(events)] > 0 and n - max(events) < 25:
         endpoints.discard(n)
         endpoints.update(events)
-    while len(endpoints) - 1 + len(events) < slots:
+    # A simultaneous release uses the pose step itself. Keep separate pinch actions.
+    extra = len(events) if early is None else sum(g < 0 for g in events.values())
+    while len(endpoints) - 1 + extra < slots:
         order = sorted(endpoints)
         choices = []
         for left, right in zip(order[:-1], order[1:], strict=True):
@@ -69,7 +80,7 @@ def reduce_path(positions, rotations, signals, slots, advance, vertical):
         if not choices:
             break
         endpoints.add(max(choices)[1])
-    if len(endpoints) - 1 + len(events) > slots:
+    if len(endpoints) - 1 + extra > slots:
         return []
     return [(i, events.get(i, 0)) for i in sorted(endpoints - {0})]
 
@@ -83,7 +94,7 @@ def offsets(target, current, width):
     )
 
 
-def attempt(env, demo, config):
+def attempt(env, demo, config, *, phased=False):
     advance, depth, lift, vertical, slots, *adjustments = config
     obs = env._reset_demo()
     scene = env.scene
@@ -96,17 +107,19 @@ def attempt(env, demo, config):
     poses = np.column_stack(
         [(pos - origin) @ basis * 100, [MC._matrix_to_rpy(basis.T @ r) for r in rotations.as_matrix()]]
     )
-    anchors = reduce_path(pos, rotations, signals, slots, advance, vertical)
+    early = adjustments[2] if phased else None
+    anchors = reduce_path(pos, rotations, signals, slots, advance, vertical, early=early)
     if not anchors:
         return None, "too_many_events"
     steps = []
     spent = 0
+    variants = phase_placements(anchors, *adjustments[:2]) if phased else None
     closed_before = False
     for index, grip in anchors:
         goal = poses[index].copy()
         goal[2] += depth if grip < 0 else lift if grip > 0 else 0
         if adjustments:
-            delta, combined = placement(grip, closed_before, adjustments)
+            delta, combined = next(variants) if phased else placement(grip, closed_before, adjustments)
             goal[:3] += delta
         else:
             combined = False
@@ -170,6 +183,12 @@ SEARCH = (
 )
 
 
+def search_settings(method, signals):
+    if method == "phases":
+        return phase_settings()
+    return contact_settings(signals) if method == "contact" else SEARCH
+
+
 def process(job):
     row, root, tries, method = job
     random.seed(0)
@@ -183,10 +202,10 @@ def process(job):
             demo = (record["obs/ee_pos"][:], record["obs/ee_ori"][:], record["actions"][:, -1])
         check(len(demo[0]) == len(demo[1]) == len(demo[2]), "unpaired poses")
         env._open_scene()
-        options = contact_settings(signals=demo[2]) if method == "contact" else SEARCH
+        options = search_settings(method, demo[2])
         open_contact = None
         for setting in options[:tries]:
-            plan, reason = attempt(env, demo, setting)
+            plan, reason = attempt(env, demo, setting, phased=(method == "phases"))
             results[reason] += 1
             if reason == "open_contact":
                 open_contact = open_contact or plan
@@ -222,14 +241,14 @@ def main():
     parser.add_argument("--roster-sha", required=True)
     parser.add_argument("--protected-sha", required=True)
     parser.add_argument("--workers", type=int, default=4)
-    parser.add_argument("--search", choices=("standard", "contact"), default="standard")
+    parser.add_argument("--search", choices=("standard", "contact", "phases"), default="standard")
     parser.add_argument("--tries", type=int)
     parser.add_argument("--per-task", type=int, default=50)
     args = parser.parse_args()
     check(
         not os.getenv("CUDA_VISIBLE_DEVICES") and os.getenv("LIBGL_ALWAYS_SOFTWARE") == "1", "CPU Mesa only"
     )
-    limit = len(SEARCH) if args.search == "standard" else len(contact_settings(()))
+    limit = len(search_settings(args.search, ()))
     if args.tries is None:
         args.tries = limit
     check(1 <= args.tries <= limit and args.workers > 0 and args.per_task > 0, "invalid search size")
