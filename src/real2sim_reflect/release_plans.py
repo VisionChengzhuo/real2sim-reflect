@@ -107,3 +107,58 @@ def split_placement(steps):
                     continue
                 seen.add(signature)
                 yield first, sequence
+
+
+def withdraw(steps):
+    """Try opening during a short upward retreat, after an unchanged grasp."""
+    n = len(steps)
+    if not 6 <= n <= 14:
+        return
+    actions = [s["action"] for s in steps]
+    close = next((i for i in reversed(range(n)) if actions[i]["gripper"]["width"] < 0), None)
+    if close is None or close == n - 1 or any(a["gripper"]["width"] != 0 for a in actions[close + 1 : -1]):
+        return
+
+    # Infer the carry target from the observed approach. An interrupted descent
+    # may have moved only a fraction of the preceding command.
+    destination = steps[-1]["state"]["arm"]
+    final = actions[-1]["arm"]
+    seen = set()
+    for first in (n - 1, n - 2):
+        if first < 3 or first <= close or not 6 <= first + 2 <= 14:
+            continue
+        state = steps[first]["state"]
+        width = state["gripper"]["width"]
+        if not 0 <= width < 8:
+            continue
+        delta = {
+            axis: round(destination[axis] - state["arm"][axis] + final[axis], 1) for axis in ("x", "y", "z")
+        }
+        # Avoid mixing the tool's rotations with the straight retreat.
+        if any(a["arm"][axis] for axis in ARM[3:] for a in actions[first:]):
+            continue
+        opening = max(0.1, round(8.0 - width, 1))
+        for height in (4.0, 6.0, 8.0, 2.0, 10.0, 0.0):
+            for retract, fraction in ((2.5, 1.0), (4.5, 1.0), (2.5, 0.9), (4.5, 0.8)):
+                carry = dict.fromkeys(ARM, 0.0)
+                carry.update(
+                    x=round(fraction * delta["x"], 1),
+                    y=round(fraction * delta["y"], 1),
+                    z=round(delta["z"] + height, 1),
+                )
+                if not any(carry.values()):
+                    continue
+                retreat = dict.fromkeys(ARM, 0.0)
+                retreat.update(
+                    x=round(delta["x"] - carry["x"], 1),
+                    y=round(delta["y"] - carry["y"], 1),
+                    z=retract,
+                )
+                proposal = actions[:first] + [
+                    dict(arm=carry, gripper=dict(width=0.0)),
+                    dict(arm=retreat, gripper=dict(width=opening)),
+                ]
+                signature = encoded(proposal)
+                if signature not in seen:
+                    seen.add(signature)
+                    yield first, proposal

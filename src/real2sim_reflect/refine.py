@@ -18,8 +18,10 @@ from .export import checked, output_rows, read_jsonl, successful
 from .io import check, digest, encoded, roster, write
 from .native_views import reset_images
 from .partitions import verify_scenes
-from .release_plans import alternatives, split_placement
+from .release_plans import alternatives, split_placement, withdraw
 from .scenes import Demonstration, vector_hash
+
+SEARCHES = {"original": alternatives, "split": split_placement, "withdraw": withdraw}
 
 
 class Native(Demonstration):
@@ -174,7 +176,7 @@ def worker(job):
     tries = 0
     plan = None
     try:
-        propose = split_placement if search == "split" else alternatives
+        propose = SEARCHES[search]
         for first, actions in propose(previous):
             tries += 1
             plan = attempt(env, previous, first, actions)
@@ -205,7 +207,7 @@ def main():
     parser.add_argument("--hdf", type=Path)
     parser.add_argument("--hdf-sha")
     parser.add_argument("--suite", action="append")
-    parser.add_argument("--release-search", choices=("original", "split"), default="original")
+    parser.add_argument("--release-search", choices=tuple(SEARCHES), default="original")
     parser.add_argument("--reserve", nargs=2, action="append", default=[], metavar=("ROSTER", "SHA256"))
     args = parser.parse_args()
     check(

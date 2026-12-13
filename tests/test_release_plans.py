@@ -4,7 +4,7 @@ import json
 import pytest
 
 from real2sim_reflect.protocol import ARM, canonical
-from real2sim_reflect.release_plans import alternatives, split_placement
+from real2sim_reflect.release_plans import alternatives, split_placement, withdraw
 
 
 def trajectory(n):
@@ -137,3 +137,62 @@ def test_split_rejects_terminal_grasp_no_grasp_and_already_open():
     assert {i for i, _ in split_placement(steps)} == {9}
     steps[-1]["state"]["gripper"]["width"] = 8.0
     assert not list(split_placement(steps))
+
+
+def carry_example(n):
+    steps = trajectory(n)
+    for step in steps:
+        step["state"]["arm"] = dict.fromkeys(ARM, 0.0)
+    steps[-3]["action"]["gripper"]["width"] = -7.5
+    steps[-2]["action"]["arm"].update(x=12.0, y=-3.3, z=-5.0)
+    steps[-1]["state"]["arm"].update(x=9.5, y=-2.0, z=-3.0)
+    steps[-1]["action"]["arm"].update(x=0.6, y=-1.3, z=-0.5)
+    return steps
+
+
+@pytest.mark.parametrize("size", [6, 7, 12, 13, 14])
+def test_withdraw_uses_observed_position_and_preserves_grasp(size):
+    steps = carry_example(size)
+    prior = copy.deepcopy(steps)
+    options = list(withdraw(steps))
+    assert options == list(withdraw(steps)) and prior == steps
+    assert 0 < len(options) <= 48
+    signatures = set()
+    for first, actions in options:
+        assert 6 <= len(actions) == first + 2 <= 14
+        assert actions[:first] == [s["action"] for s in steps[:first]]
+        assert first > size - 3
+        carry, retreat = actions[-2:]
+        assert any(carry["arm"].values()) and carry["gripper"]["width"] == 0
+        assert retreat["gripper"]["width"] == 2.8 and retreat["arm"]["z"] > 0
+        for axis in ("x", "y"):
+            start = steps[first]["state"]["arm"][axis]
+            end = steps[-1]["state"]["arm"][axis] + steps[-1]["action"]["arm"][axis]
+            assert start + carry["arm"][axis] + retreat["arm"][axis] == pytest.approx(end)
+        signatures.add(tuple(map(canonical, actions)))
+    assert len(signatures) == len(options)
+    assert any(first == size - 2 and seq[-2]["arm"]["z"] == 0.5 for first, seq in options)
+
+
+@pytest.mark.parametrize("size", [0, 3, 5, 15])
+def test_withdraw_rejects_out_of_range_sources(size):
+    assert not list(withdraw(trajectory(size)))
+
+
+def test_withdraw_keeps_rotation_opening_and_terminal_grasp_intact():
+    steps = carry_example(8)
+    steps[-1]["action"]["arm"]["yaw"] = 0.1
+    assert not list(withdraw(steps))
+    steps[-1]["action"]["arm"]["yaw"] = 0.0
+    steps[-1]["action"]["gripper"]["width"] = -2.0
+    assert not list(withdraw(steps))
+    steps[-1]["action"]["gripper"]["width"] = 0.0
+    steps[-2]["action"]["gripper"]["width"] = 2.0
+    assert not list(withdraw(steps))
+    steps[-2]["action"]["gripper"]["width"] = 0.0
+    steps[-3]["action"]["gripper"]["width"] = 0.0
+    assert not list(withdraw(steps))
+    steps[-3]["action"]["gripper"]["width"] = -2.0
+    for step in steps[-2:]:
+        step["state"]["gripper"]["width"] = 8.0
+    assert not list(withdraw(steps))
