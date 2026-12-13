@@ -4,7 +4,7 @@ import json
 import pytest
 
 from real2sim_reflect.protocol import ARM, canonical
-from real2sim_reflect.release_plans import alternatives
+from real2sim_reflect.release_plans import alternatives, split_placement
 
 
 def trajectory(n):
@@ -102,3 +102,38 @@ def test_preserve_approach_and_add_hover_for_downward_place():
     assert any(
         i == 6 and t[-1]["arm"]["z"] == -8.0 and t[-2]["arm"]["z"] > 7.0 for i, t in alternatives(steps)
     )
+
+
+@pytest.mark.parametrize("n", [6, 8, 13, 14])
+def test_split_preserves_prefix_and_opens_only_at_destination(n):
+    steps = trajectory(n)
+    steps[-3]["action"]["gripper"]["width"] = -7.0
+    steps[-1]["action"]["arm"].update(x=0.8, z=-5.0)
+    original = copy.deepcopy(steps)
+    seen = {tuple(canonical(a) for a in seq) for _, seq in alternatives(steps)}
+    proposals = list(split_placement(steps))
+    assert 0 < len(proposals) <= 50 and steps == original
+    for first, seq in proposals:
+        assert 6 <= len(seq) <= 14 and first == len(seq) - 2 and first > n - 3
+        assert seq[:first] == [s["action"] for s in original[:first]]
+        assert seq[-2]["gripper"]["width"] == 0 and any(seq[-2]["arm"].values())
+        assert seq[-1]["gripper"]["width"] == 2.8 and not any(seq[-1]["arm"].values())
+        signature = tuple(canonical(a) for a in seq)
+        assert signature not in seen
+        seen.add(signature)
+    assert list(split_placement(steps)) == proposals
+
+
+def test_split_rejects_terminal_grasp_no_grasp_and_already_open():
+    steps = trajectory(10)
+    assert not list(split_placement(steps))
+    steps[-1]["action"]["gripper"]["width"] = -1.0
+    assert not list(split_placement(steps))
+    steps[-1]["action"]["gripper"]["width"] = 0.0
+    steps[-3]["action"]["gripper"]["width"] = -4.0
+    steps[-2]["action"]["gripper"]["width"] = 4.0
+    assert not list(split_placement(steps))
+    steps[-2]["action"]["gripper"]["width"] = -3.0
+    assert {i for i, _ in split_placement(steps)} == {9}
+    steps[-1]["state"]["gripper"]["width"] = 8.0
+    assert not list(split_placement(steps))

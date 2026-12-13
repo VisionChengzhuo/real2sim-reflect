@@ -64,3 +64,46 @@ def alternatives(steps):
                 continue
             seen.add(key)
             yield index, sequence
+
+
+def split_placement(steps):
+    """Separate transport from opening, preserving the grasp and its measured prefix."""
+    actions = [s["action"] for s in steps]
+    n = len(actions)
+    if not 6 <= n <= 14:
+        return
+    last_close = next((i for i in reversed(range(n)) if actions[i]["gripper"]["width"] < 0), None)
+    if last_close is None or last_close == n - 1:
+        return
+    seen = {encoded(actions), *(encoded(seq) for _, seq in alternatives(steps))}
+    # Try the original last move, then the last two moves together when a
+    # descent may have made contact before the final command.
+    for first in (n - 1, n - 2):
+        if first < 3 or first <= last_close or first + 2 > 14:
+            continue
+        if any(a["gripper"]["width"] != 0 for a in actions[last_close + 1 : -1]):
+            return
+        width = steps[first]["state"]["gripper"]["width"]
+        if not 0 <= width < 8:
+            continue
+        opening = max(0.1, round(8.0 - width, 1))
+        delta = {key: round(sum(a["arm"][key] for a in actions[first:]), 1) for key in ARM}
+        for raise_by in (2.0, 3.5, 5.0, 1.0, 6.5):
+            for dx, dy in ((0.0, 0.0), (0.8, 0.0), (-0.8, 0.0), (0.0, 0.8), (0.0, -0.8)):
+                carry = dict(
+                    delta,
+                    x=round(delta["x"] + dx, 1),
+                    y=round(delta["y"] + dy, 1),
+                    z=round(delta["z"] + raise_by, 1),
+                )
+                if not any(carry.values()):
+                    continue
+                sequence = actions[:first] + [
+                    dict(arm=carry, gripper=dict(width=0.0)),
+                    dict(arm=dict.fromkeys(ARM, 0.0), gripper=dict(width=opening)),
+                ]
+                signature = encoded(sequence)
+                if signature in seen:
+                    continue
+                seen.add(signature)
+                yield first, sequence

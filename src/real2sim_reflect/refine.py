@@ -16,7 +16,8 @@ from .curate import released
 from .demonstrations import replay, terminal
 from .export import checked, output_rows, read_jsonl, successful
 from .io import check, digest, encoded, roster, write
-from .release_plans import alternatives
+from .partitions import verify_scenes
+from .release_plans import alternatives, split_placement
 from .scenes import Demonstration, vector_hash
 
 
@@ -111,7 +112,15 @@ def attempt(env, previous, first, actions):
                 scene.check_success() and outcome == "done" and sum(rewards) > 0 and 6 <= len(steps) <= 14
             ):
                 return None
-            if terminal(scene, obs)["no_release_terminal"]:
+            last = next(
+                (
+                    s["action"]["gripper"]["width"]
+                    for s in reversed(steps)
+                    if s["action"]["gripper"]["width"]
+                ),
+                0,
+            )
+            if last < 0 or terminal(scene, obs)["no_release_terminal"]:
                 return None
             return dict(steps=steps, expected_native=spent, changed_from=first)
         if outcome not in {"reached", "stopped"} or spent >= cap:
@@ -120,7 +129,7 @@ def attempt(env, previous, first, actions):
 
 
 def worker(job):
-    proof, root, reference = job
+    proof, root, reference, search = job
     random.seed(0)
     np.random.seed(0)
     successful(proof)
@@ -157,7 +166,8 @@ def worker(job):
     tries = 0
     plan = None
     try:
-        for first, actions in alternatives(previous):
+        propose = split_placement if search == "split" else alternatives
+        for first, actions in propose(previous):
             tries += 1
             plan = attempt(env, previous, first, actions)
             if plan:
@@ -187,6 +197,8 @@ def main():
     parser.add_argument("--hdf", type=Path)
     parser.add_argument("--hdf-sha")
     parser.add_argument("--suite", action="append")
+    parser.add_argument("--release-search", choices=("original", "split"), default="original")
+    parser.add_argument("--reserve", nargs=2, action="append", default=[], metavar=("ROSTER", "SHA256"))
     args = parser.parse_args()
     check(
         not os.getenv("CUDA_VISIBLE_DEVICES") and os.getenv("LIBGL_ALWAYS_SOFTWARE") == "1", "CPU Mesa only"
@@ -197,13 +209,7 @@ def main():
         len({p["start"] for p in proofs}) == len({p["trajectory"] for p in proofs}) == len(proofs),
         "duplicate proof",
     )
-    held = {
-        r[k]
-        for panel in ("regular", "dynamic", "plus")
-        for r in read_jsonl(args.rosters / f"{panel}.jsonl")
-        for k in ("initial_sha", "reset_sha")
-    }
-    check(not held.intersection(v[k] for v in proofs for k in ("start", "reset")), "held-out input")
+    separation = verify_scenes(proofs, args.rosters, args.reserve)
     family = "hdf" if args.hdf else "astra"
     candidates = [
         p
@@ -229,7 +235,9 @@ def main():
     args.output.mkdir(parents=True, exist_ok=False)
     with mp.get_context("fork").Pool(min(len(rows), args.workers), maxtasksperchild=4) as pool:
         results = pool.map(
-            worker, [(r, args.output, references.get(r["trajectory"])) for r in rows], chunksize=1
+            worker,
+            [(r, args.output, references.get(r["trajectory"]), args.release_search) for r in rows],
+            chunksize=1,
         )
     fixes = {q["start"]: q for q in results if q is not None}
     revised = [fixes.get(p["start"], p) for p in proofs]
@@ -239,11 +247,14 @@ def main():
                 p["trace_sha"] == q["parent"] and p["reset"] == q["reset"] and released(q),
                 "wrong replacement",
             )
+    check(verify_scenes(revised, args.rosters, args.reserve) == separation, "changed scene partition")
     manifest = output_rows(args.output / "proof.jsonl", revised)
     write(
         args.output / "summary.json",
         dict(
             source=args.proof_sha,
+            search=args.release_search,
+            separation=separation,
             hdf=args.hdf_sha,
             proof_sha=manifest,
             candidates=len(candidates),
