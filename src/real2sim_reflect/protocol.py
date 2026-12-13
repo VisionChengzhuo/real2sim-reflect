@@ -59,9 +59,14 @@ def _unique(pairs):
     return obj
 
 
-def parse(raw):
+def parse(raw, *, allow_integer=False):
+    # Collection can preserve the value of an integer literal without
+    # rounding it. Official evaluation still requires one decimal place.
+    def integer(token):
+        return _number(token + ".0" if allow_integer else token)
+
     obj = json.loads(
-        raw, parse_float=_number, parse_int=_number, parse_constant=_number, object_pairs_hook=_unique
+        raw, parse_float=_number, parse_int=integer, parse_constant=_number, object_pairs_hook=_unique
     )
     check(type(obj) is dict and list(obj) == ["reflection", "action"], "response schema")
     reflection(obj["reflection"])

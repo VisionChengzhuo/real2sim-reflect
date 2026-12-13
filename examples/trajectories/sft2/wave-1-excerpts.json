@@ -1,0 +1,906 @@
+{
+  "trajectories": [
+    {
+      "sample": "sft2-tier0-01",
+      "kind": "anchor",
+      "phase": "tier0",
+      "status": "terminal",
+      "success": true,
+      "steps": [
+        {
+          "state": {
+            "arm": {
+              "x": 61.6,
+              "y": 0.7,
+              "z": 12.6,
+              "roll": 3.14,
+              "pitch": 0.01,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 7.6
+            }
+          },
+          "action": {
+            "arm": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -10.1,
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 0.0
+            }
+          },
+          "outcome": "reached"
+        },
+        {
+          "state": {
+            "arm": {
+              "x": 61.6,
+              "y": 0.7,
+              "z": 2.5,
+              "roll": 3.14,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 7.8
+            }
+          },
+          "action": {
+            "arm": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": -7.8
+            }
+          },
+          "outcome": "reached"
+        },
+        {
+          "state": {
+            "arm": {
+              "x": 61.6,
+              "y": 0.7,
+              "z": 2.6,
+              "roll": 3.14,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 0.4
+            }
+          },
+          "action": {
+            "arm": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 10.0,
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 7.5
+            }
+          },
+          "outcome": "reached"
+        },
+        {
+          "state": {
+            "arm": {
+              "x": 61.6,
+              "y": 0.7,
+              "z": 12.5,
+              "roll": 3.14,
+              "pitch": 0.01,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 7.6
+            }
+          },
+          "action": {
+            "arm": {
+              "x": 4.0,
+              "y": 0.0,
+              "z": -10.0,
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 0.0
+            }
+          },
+          "outcome": "reached"
+        },
+        {
+          "state": {
+            "arm": {
+              "x": 65.6,
+              "y": 0.7,
+              "z": 2.6,
+              "roll": 3.14,
+              "pitch": 0.01,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 7.8
+            }
+          },
+          "action": {
+            "arm": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": -7.8
+            }
+          },
+          "outcome": "reached"
+        },
+        {
+          "state": {
+            "arm": {
+              "x": 65.6,
+              "y": 0.7,
+              "z": 2.6,
+              "roll": 3.14,
+              "pitch": 0.01,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 0.4
+            }
+          },
+          "action": {
+            "arm": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 10.0,
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 0.0
+            }
+          },
+          "outcome": "reached"
+        },
+        {
+          "state": {
+            "arm": {
+              "x": 65.6,
+              "y": 0.7,
+              "z": 12.5,
+              "roll": 3.14,
+              "pitch": 0.01,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 0.2
+            }
+          },
+          "action": {
+            "arm": {
+              "x": 3.0,
+              "y": 0.0,
+              "z": -10.0,
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 7.6
+            }
+          },
+          "outcome": "stopped"
+        },
+        {
+          "state": {
+            "arm": {
+              "x": 68.9,
+              "y": 0.7,
+              "z": 3.8,
+              "roll": 3.14,
+              "pitch": 0.02,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 3.9
+            }
+          },
+          "action": {
+            "arm": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": -7.8
+            }
+          },
+          "outcome": "stopped"
+        },
+        {
+          "state": {
+            "arm": {
+              "x": 69.1,
+              "y": 0.6,
+              "z": 4.7,
+              "roll": 3.14,
+              "pitch": 0.02,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 0.6
+            }
+          },
+          "action": {
+            "arm": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 10.0,
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 0.0
+            }
+          },
+          "outcome": "reached"
+        },
+        {
+          "state": {
+            "arm": {
+              "x": 69.1,
+              "y": 0.6,
+              "z": 14.6,
+              "roll": 3.14,
+              "pitch": 0.02,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 0.2
+            }
+          },
+          "action": {
+            "arm": {
+              "x": 3.0,
+              "y": 0.0,
+              "z": -11.0,
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 7.6
+            }
+          },
+          "outcome": "reached"
+        },
+        {
+          "state": {
+            "arm": {
+              "x": 72.1,
+              "y": 0.5,
+              "z": 3.7,
+              "roll": 3.14,
+              "pitch": 0.02,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 7.6
+            }
+          },
+          "action": {
+            "arm": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": -7.6
+            }
+          },
+          "outcome": "reached"
+        },
+        {
+          "state": {
+            "arm": {
+              "x": 72.2,
+              "y": 0.5,
+              "z": 3.8,
+              "roll": 3.14,
+              "pitch": 0.02,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 2.0
+            }
+          },
+          "action": {
+            "arm": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 10.0,
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 0.0
+            }
+          },
+          "outcome": "reached"
+        },
+        {
+          "state": {
+            "arm": {
+              "x": 72.3,
+              "y": 0.5,
+              "z": 13.7,
+              "roll": 3.14,
+              "pitch": 0.01,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 0.4
+            }
+          },
+          "action": {
+            "arm": {
+              "x": -1.0,
+              "y": 18.0,
+              "z": 0.0,
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 0.0
+            }
+          },
+          "outcome": "reached"
+        },
+        {
+          "state": {
+            "arm": {
+              "x": 71.3,
+              "y": 18.5,
+              "z": 13.7,
+              "roll": 3.14,
+              "pitch": 0.02,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 0.4
+            }
+          },
+          "action": {
+            "arm": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -9.0,
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 0.0
+            }
+          },
+          "outcome": "reached"
+        },
+        {
+          "state": {
+            "arm": {
+              "x": 71.3,
+              "y": 18.5,
+              "z": 4.8,
+              "roll": 3.14,
+              "pitch": 0.02,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 0.4
+            }
+          },
+          "action": {
+            "arm": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 7.5
+            }
+          },
+          "outcome": "done"
+        }
+      ]
+    },
+    {
+      "sample": "sft2-tier0-02",
+      "kind": "anchor",
+      "phase": "tier0",
+      "status": "terminal",
+      "success": true,
+      "steps": [
+        {
+          "state": {
+            "arm": {
+              "x": 61.8,
+              "y": -10.9,
+              "z": 0.9,
+              "roll": -3.14,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 7.8
+            }
+          },
+          "action": {
+            "arm": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": -7.8
+            }
+          },
+          "outcome": "reached"
+        },
+        {
+          "state": {
+            "arm": {
+              "x": 61.8,
+              "y": -11.0,
+              "z": 0.9,
+              "roll": -3.14,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 0.5
+            }
+          },
+          "action": {
+            "arm": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 16.0,
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 0.0
+            }
+          },
+          "outcome": "reached"
+        },
+        {
+          "state": {
+            "arm": {
+              "x": 61.8,
+              "y": -11.0,
+              "z": 16.9,
+              "roll": -3.14,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 0.1
+            }
+          },
+          "action": {
+            "arm": {
+              "x": 4.5,
+              "y": 0.0,
+              "z": -16.0,
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 7.7
+            }
+          },
+          "outcome": "stopped"
+        },
+        {
+          "state": {
+            "arm": {
+              "x": 66.7,
+              "y": -11.1,
+              "z": 4.2,
+              "roll": 3.14,
+              "pitch": -0.01,
+              "yaw": -0.02
+            },
+            "gripper": {
+              "width": 7.7
+            }
+          },
+          "action": {
+            "arm": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -3.3,
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 0.0
+            }
+          },
+          "outcome": "stopped"
+        },
+        {
+          "state": {
+            "arm": {
+              "x": 67.0,
+              "y": -11.2,
+              "z": 4.3,
+              "roll": 3.13,
+              "pitch": -0.01,
+              "yaw": -0.03
+            },
+            "gripper": {
+              "width": 7.8
+            }
+          },
+          "action": {
+            "arm": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": -7.8
+            }
+          },
+          "outcome": "reached"
+        },
+        {
+          "state": {
+            "arm": {
+              "x": 67.1,
+              "y": -11.2,
+              "z": 4.5,
+              "roll": 3.13,
+              "pitch": -0.01,
+              "yaw": -0.03
+            },
+            "gripper": {
+              "width": 0.4
+            }
+          },
+          "action": {
+            "arm": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -3.5,
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 7.4
+            }
+          },
+          "outcome": "stopped"
+        },
+        {
+          "state": {
+            "arm": {
+              "x": 67.6,
+              "y": -11.3,
+              "z": 4.7,
+              "roll": 3.13,
+              "pitch": -0.01,
+              "yaw": -0.05
+            },
+            "gripper": {
+              "width": 7.6
+            }
+          },
+          "action": {
+            "arm": {
+              "x": -0.6,
+              "y": 0.0,
+              "z": -3.8,
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 0.0
+            }
+          },
+          "outcome": "stopped"
+        },
+        {
+          "state": {
+            "arm": {
+              "x": 67.5,
+              "y": -11.2,
+              "z": 4.2,
+              "roll": 3.12,
+              "pitch": -0.01,
+              "yaw": -0.06
+            },
+            "gripper": {
+              "width": 7.8
+            }
+          },
+          "action": {
+            "arm": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": -7.8
+            }
+          },
+          "outcome": "reached"
+        },
+        {
+          "state": {
+            "arm": {
+              "x": 67.5,
+              "y": -11.2,
+              "z": 4.4,
+              "roll": 3.12,
+              "pitch": -0.01,
+              "yaw": -0.06
+            },
+            "gripper": {
+              "width": 0.4
+            }
+          },
+          "action": {
+            "arm": {
+              "x": -4.5,
+              "y": 0.0,
+              "z": 0.0,
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 7.4
+            }
+          },
+          "outcome": "reached"
+        },
+        {
+          "state": {
+            "arm": {
+              "x": 63.0,
+              "y": -11.2,
+              "z": 4.4,
+              "roll": 3.12,
+              "pitch": 0.0,
+              "yaw": -0.06
+            },
+            "gripper": {
+              "width": 7.6
+            }
+          },
+          "action": {
+            "arm": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -3.5,
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 0.0
+            }
+          },
+          "outcome": "reached"
+        },
+        {
+          "state": {
+            "arm": {
+              "x": 63.0,
+              "y": -11.2,
+              "z": 1.0,
+              "roll": 3.12,
+              "pitch": -0.01,
+              "yaw": -0.06
+            },
+            "gripper": {
+              "width": 7.8
+            }
+          },
+          "action": {
+            "arm": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": -7.8
+            }
+          },
+          "outcome": "reached"
+        },
+        {
+          "state": {
+            "arm": {
+              "x": 63.0,
+              "y": -11.2,
+              "z": 1.0,
+              "roll": 3.12,
+              "pitch": -0.01,
+              "yaw": -0.06
+            },
+            "gripper": {
+              "width": 4.2
+            }
+          },
+          "action": {
+            "arm": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 22.0,
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 0.0
+            }
+          },
+          "outcome": "reached"
+        },
+        {
+          "state": {
+            "arm": {
+              "x": 63.0,
+              "y": -11.2,
+              "z": 23.0,
+              "roll": 3.12,
+              "pitch": 0.0,
+              "yaw": -0.06
+            },
+            "gripper": {
+              "width": 4.2
+            }
+          },
+          "action": {
+            "arm": {
+              "x": -6.0,
+              "y": 37.0,
+              "z": 0.0,
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 0.0
+            }
+          },
+          "outcome": "reached"
+        },
+        {
+          "state": {
+            "arm": {
+              "x": 57.0,
+              "y": 25.7,
+              "z": 23.0,
+              "roll": 3.12,
+              "pitch": 0.0,
+              "yaw": -0.06
+            },
+            "gripper": {
+              "width": 4.2
+            }
+          },
+          "action": {
+            "arm": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -8.0,
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 0.0
+            }
+          },
+          "outcome": "reached"
+        },
+        {
+          "state": {
+            "arm": {
+              "x": 57.0,
+              "y": 25.7,
+              "z": 15.1,
+              "roll": 3.12,
+              "pitch": 0.0,
+              "yaw": -0.06
+            },
+            "gripper": {
+              "width": 4.2
+            }
+          },
+          "action": {
+            "arm": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 3.6
+            }
+          },
+          "outcome": "done"
+        }
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "sample": "sft2-diagnostic-01",
+      "status": "excluded_no_native_actions",
+      "phase_status": "student_protocol_failure",
+      "request_count": 0
+    },
+    {
+      "sample": "sft2-diagnostic-02",
+      "status": "student_skill_invalid",
+      "phase_status": "student_skill_invalid",
+      "request_count": 64
+    }
+  ]
+}

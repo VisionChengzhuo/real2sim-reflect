@@ -112,6 +112,8 @@ PYTHONPATH="$PWD/src:$PEAR_ROOT" python -m real2sim_reflect.report \
 
 先从独立训练域构造 PEAR EpisodeDataset 文件。每个任务保留一个开发初态，正式评测题单保持隔离。`bash scripts/rl.sh --config` 只组合官方 trainer 配置，不启动集群。`--train` 另需通过 SFT2 晋级检查和运行平台独立复核。配置与验证边界见 [环境依赖](docs/environments.md#强化学习)。
 
-## 版本控制边界
+## 示例与代码同步
 
-只提交代码、模板、依赖约束、文档和合成单元测试。权重、图像、题单、轨迹、评测、日志、机器清单与凭据留在运行环境。任何新实验保留源提交、权重与输入清单摘要、环境版本和逐案证据。
+[SFT1 和 SFT2 轨迹示例](examples/trajectories/README.md)提供脱敏后的真实数据摘录。[第二轮飞轮](docs/flywheel.md)说明采集和监督行投影入口。
+
+跟随验证结果按[公开同步流程](docs/public-sync.md)更新代码和示例。完整权重、图像、题单、原始轨迹、评测回执、日志、机器清单与凭据留在运行环境。
