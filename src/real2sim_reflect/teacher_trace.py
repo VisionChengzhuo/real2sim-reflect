@@ -10,7 +10,7 @@ from .protocol import public
 from .teacher_skill import Lesson, check_takeover, count_tokens, fingerprint
 
 
-def replay_attempt(attempt, record):
+def _observe(rows, record, end):
     """Read the camera comparisons in the same order that a live observer would."""
     comparisons = iter(record["comparisons"])
     scores = {}
@@ -24,11 +24,23 @@ def replay_attempt(attempt, record):
         return scores[i, j]
 
     context = RollingContext(compare)
-    rows = attempt["steps"]
-    for i, row in enumerate(rows):
+    for i, row in enumerate(rows[:end]):
         seen = i + 1
         obs = rows[seen]["state"] if seen < len(rows) else record["terminal"]
         context.push(row, obs)
+    return context, comparisons
+
+
+def replay_prefix(attempt, record, after):
+    """At this boundary, use only past actions and the current observed state."""
+    rows = attempt["steps"]
+    check(type(after) is int and 0 < after < len(rows), "no next request here")
+    return _observe(rows, record, after)[0]
+
+
+def replay_attempt(attempt, record):
+    rows = attempt["steps"]
+    context, comparisons = _observe(rows, record, len(rows))
     summary = context.finish(attempt["status"])
     check(next(comparisons, None) is None, "unused camera evidence")
     for key in ("executed", "events", "retained", "omitted"):

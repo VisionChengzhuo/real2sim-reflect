@@ -51,7 +51,7 @@ class FixedLength:
 
 def test_gallery():
     paths = sorted(GALLERY.glob("*.json"))
-    assert len(paths) == 8
+    assert len(paths) == 12
     for path in paths:
         entry = read(path)
         assert entry["sample"] == path.stem
@@ -300,3 +300,8 @@ def test_guide_agrees_with_replay_files():
     assert case("right-rim")["lesson"]["object"] == "盘边黑碗"
     assert "柜" not in case("right-rim")["memory"]
     assert "离桌" in case()["lesson"]["verify"]
+
+    assert case("empty-stove")["lesson"]["object"] == "盘边黑碗"
+    assert "灶" not in case("empty-stove")["memory"]
+    assert "离桌" in case("onto-cabinet")["lesson"]["verify"]
+    assert "离柜面" in case("off-cabinet")["lesson"]["verify"]

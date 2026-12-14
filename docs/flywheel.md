@@ -1,6 +1,6 @@
 # 第二轮数据飞轮
 
-[教师接管后的八份 Skill](../examples/trajectories/sft2/teacher-skills/README.md)对照学生失败、接管时的短反思和终局之后提炼的经验。要核对旧版重试时学生实际读到了什么，参见[学生重试记录与反例](../examples/trajectories/sft2/recovery/README.md)。下文的 288 步预算和正文长度校验属于第一波实现。
+[教师接管后的十二份 Skill](../examples/trajectories/sft2/teacher-skills/README.md)对照学生失败、接管时的短反思和终局之后提炼的经验。要核对旧版重试时学生实际读到了什么，参见[学生重试记录与反例](../examples/trajectories/sft2/recovery/README.md)。下文的 288 步预算和正文长度校验属于第一波实现。
 
 第二轮以 SFT1 NoVQA 550 步检查点为学生。采集从独立的训练域锚点开始，常规锚点与扰动锚点都要先精确复放。采集与 SFT2 训练发布分别验收。
 

@@ -1,0 +1,198 @@
+{
+  "sample": "cabinet-clearance",
+  "scope": "review_only",
+  "training_published": false,
+  "injected_in_source": false,
+  "task": "pick up the black bowl next to the cookie box and place it on the plate",
+  "what_to_notice": "连续下探停住，先解除低位受阻",
+  "rejected_student_memory": "[已沉淀 Skill 记忆]\n[场景/对象] 黑色碗...\n[失败教训] 需要准确定位黑色碗的位置,避免误抓其他物体\n[可执行Skill] 从饼干盒右侧找到黑色碗,用夹子夹起后放在白色盘子上",
+  "rejected_because": "原建议只提到在饼干盒旁找碗，没说手在低位受阻时如何脱离。",
+  "lesson": {
+    "object": "饼干盒旁黑碗",
+    "when": "在碗后低位下探受阻",
+    "instead": "直抬避开柜体再前移对准",
+    "verify": "夹沿提离桌面再搬"
+  },
+  "memory": "[已沉淀 Skill 记忆]\n[场景/对象] 饼干盒旁黑碗\n[失败教训] 在碗后低位下探受阻\n[可执行Skill] 直抬避开柜体再前移对准,夹沿提离桌面再搬。",
+  "tokens": 57,
+  "focus": 0,
+  "critical": [0],
+  "action_review": "R0 只抬升。R1 前移并调整姿态，R2 下探。R3 夹住碗沿，R4 提离桌面，R5 才移向盘子。前三步虽都返回 stopped，位姿变化显示已经脱困。",
+  "follow_through": {
+    "close": 3,
+    "lift": 4,
+    "carry": 5,
+    "lower": 6
+  },
+  "checks": {
+    "train_only": true,
+    "terminal_replayed": true,
+    "review_pass": true,
+    "batch_pass": true,
+    "risk_clear": true,
+    "perturbed": false
+  },
+  "verified_steps": [
+    {"state":{"arm":{"x":68.0,"y":-8.4,"z":5.5,"roll":2.79,"pitch":-0.45,"yaw":0.39},"gripper":{"width":8.0}},"action":{"arm":{"x":0.0,"y":0.0,"z":10.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":0.0}},"reflection":"夹爪在黑碗后方低位，下探时碰到障碍而提前停止，导致无法夹住碗沿。立即抬升。","outcome":"stopped"},
+    {"state":{"arm":{"x":73.7,"y":-3.3,"z":21.2,"roll":2.93,"pitch":-0.01,"yaw":0.34},"gripper":{"width":8.0}},"action":{"arm":{"x":3.8,"y":0.2,"z":0.0,"roll":0.2,"pitch":0.0,"yaw":-0.3},"gripper":{"width":0.0}},"reflection":"","outcome":"stopped"},
+    {"state":{"arm":{"x":77.9,"y":-3.2,"z":21.3,"roll":3.14,"pitch":0.07,"yaw":0.03},"gripper":{"width":8.0}},"action":{"arm":{"x":-0.6,"y":-0.6,"z":-18.5,"roll":0.0,"pitch":-0.1,"yaw":0.0},"gripper":{"width":0.0}},"reflection":"","outcome":"stopped"},
+    {"state":{"arm":{"x":77.0,"y":-3.7,"z":2.7,"roll":3.13,"pitch":-0.06,"yaw":0.03},"gripper":{"width":8.0}},"action":{"arm":{"x":0.0,"y":0.0,"z":0.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":-8.0}},"reflection":"","outcome":"reached"},
+    {"state":{"arm":{"x":77.0,"y":-3.7,"z":2.7,"roll":3.13,"pitch":-0.07,"yaw":0.03},"gripper":{"width":0.8}},"action":{"arm":{"x":0.0,"y":0.0,"z":12.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":0.0}},"reflection":"","outcome":"reached"},
+    {"state":{"arm":{"x":77.0,"y":-3.7,"z":14.6,"roll":3.13,"pitch":-0.08,"yaw":0.03},"gripper":{"width":0.4}},"action":{"arm":{"x":-5.5,"y":28.7,"z":0.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":0.0}},"reflection":"","outcome":"reached"},
+    {"state":{"arm":{"x":71.5,"y":24.9,"z":14.7,"roll":3.13,"pitch":-0.07,"yaw":0.03},"gripper":{"width":0.4}},"action":{"arm":{"x":-0.1,"y":0.1,"z":-10.1,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":0.0}},"reflection":"","outcome":"done"}
+  ],
+  "compression": {
+    "tier0": {
+      "terminal": {
+        "arm": {
+          "x": 67.6,
+          "y": -6.5,
+          "z": 3.1,
+          "roll": 2.8,
+          "pitch": -0.54,
+          "yaw": 0.48
+        },
+        "gripper": {
+          "width": 0.3
+        }
+      },
+      "comparisons": [
+        [5,8,[[0.4392,7.6667],[1.2697,6.0]]],
+        [6,9,[[0.2857,3.6667],[0.9526,5.0]]],
+        [7,10,[[0.4239,8.3333],[1.2508,6.0]]],
+        [8,11,[[0.4099,7.6667],[1.2429,6.3333]]]
+      ],
+      "executed": 21,
+      "events": [
+        {"after":11,"start":5,"period":3,"omitted":[8,9]}
+      ],
+      "retained": [0,1,2,3,4,5,6,7,10,11,12,13,14,15,16,17,18,19,20],
+      "omitted": 2
+    },
+    "hint": {
+      "terminal": {
+        "arm": {
+          "x": 67.4,
+          "y": 13.1,
+          "z": 3.8,
+          "roll": 2.61,
+          "pitch": -0.61,
+          "yaw": 0.48
+        },
+        "gripper": {
+          "width": 7.8
+        }
+      },
+      "comparisons": [],
+      "executed": 19,
+      "events": [],
+      "retained": [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],
+      "omitted": 0
+    },
+    "skill": {
+      "terminal": {
+        "arm": {
+          "x": 67.6,
+          "y": -5.9,
+          "z": 10.5,
+          "roll": 2.68,
+          "pitch": -0.7,
+          "yaw": 0.47
+        },
+        "gripper": {
+          "width": 0.2
+        }
+      },
+      "comparisons": [
+        [7,10,[[1.2632,11.3333],[5.8898,46.3333]]],
+        [8,11,[[0.9691,8.3333],[5.2544,39.0]]],
+        [9,12,[[0.8172,8.3333],[4.0456,23.0]]]
+      ],
+      "executed": 21,
+      "events": [],
+      "retained": [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],
+      "omitted": 0
+    }
+  },
+  "observed_failures": {
+    "tier0": {
+      "status": "recovery_native_budget",
+      "steps": [
+        {"state":{"arm":{"x":68.0,"y":-8.4,"z":5.5,"roll":2.79,"pitch":-0.45,"yaw":0.39},"gripper":{"width":8.0}},"action":{"arm":{"x":0.0,"y":0.0,"z":-3.5,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":0.0}},"reflection":"","outcome":"stopped"},
+        {"state":{"arm":{"x":67.5,"y":-6.9,"z":2.0,"roll":2.86,"pitch":-0.57,"yaw":0.49},"gripper":{"width":8.0}},"action":{"arm":{"x":0.0,"y":0.0,"z":0.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":-8.0}},"reflection":"","outcome":"stopped"},
+        {"state":{"arm":{"x":67.6,"y":-6.7,"z":2.1,"roll":2.89,"pitch":-0.58,"yaw":0.5},"gripper":{"width":0.4}},"action":{"arm":{"x":0.0,"y":0.0,"z":12.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":0.0}},"reflection":"","outcome":"stopped"},
+        {"state":{"arm":{"x":67.6,"y":-6.7,"z":14.1,"roll":2.84,"pitch":-0.57,"yaw":0.49},"gripper":{"width":0.1}},"action":{"arm":{"x":0.0,"y":0.0,"z":-12.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":7.9}},"reflection":"","outcome":"stopped"},
+        {"state":{"arm":{"x":67.6,"y":-6.6,"z":2.1,"roll":2.81,"pitch":-0.56,"yaw":0.49},"gripper":{"width":7.8}},"action":{"arm":{"x":0.0,"y":0.0,"z":0.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":-7.8}},"reflection":"","outcome":"reached"},
+        {"state":{"arm":{"x":67.6,"y":-6.6,"z":2.1,"roll":2.8,"pitch":-0.56,"yaw":0.49},"gripper":{"width":0.4}},"action":{"arm":{"x":0.0,"y":0.0,"z":10.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":0.0}},"reflection":"","outcome":"reached"},
+        {"state":{"arm":{"x":67.6,"y":-6.7,"z":12.0,"roll":2.8,"pitch":-0.55,"yaw":0.49},"gripper":{"width":0.2}},"action":{"arm":{"x":0.0,"y":0.0,"z":-10.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":7.8}},"reflection":"","outcome":"reached"},
+        {"state":{"arm":{"x":67.6,"y":-6.6,"z":2.1,"roll":2.81,"pitch":-0.55,"yaw":0.49},"gripper":{"width":7.6}},"action":{"arm":{"x":0.0,"y":0.0,"z":0.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":-7.6}},"reflection":"","outcome":"reached"},
+        {"state":{"arm":{"x":67.6,"y":-6.6,"z":2.1,"roll":2.8,"pitch":-0.55,"yaw":0.49},"gripper":{"width":0.4}},"action":{"arm":{"x":0.0,"y":0.0,"z":10.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":0.0}},"reflection":"","outcome":"reached"},
+        {"state":{"arm":{"x":67.6,"y":-6.6,"z":12.0,"roll":2.8,"pitch":-0.54,"yaw":0.48},"gripper":{"width":0.2}},"action":{"arm":{"x":0.0,"y":0.0,"z":-10.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":7.8}},"reflection":"","outcome":"reached"},
+        {"state":{"arm":{"x":67.6,"y":-6.6,"z":2.0,"roll":2.81,"pitch":-0.55,"yaw":0.49},"gripper":{"width":7.6}},"action":{"arm":{"x":0.0,"y":0.0,"z":0.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":-7.6}},"reflection":"","outcome":"reached"},
+        {"state":{"arm":{"x":67.6,"y":-6.6,"z":2.0,"roll":2.8,"pitch":-0.55,"yaw":0.49},"gripper":{"width":0.4}},"action":{"arm":{"x":0.0,"y":0.0,"z":12.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":0.0}},"reflection":"","outcome":"reached"},
+        {"state":{"arm":{"x":67.6,"y":-6.6,"z":14.0,"roll":2.8,"pitch":-0.54,"yaw":0.48},"gripper":{"width":0.2}},"action":{"arm":{"x":0.0,"y":0.0,"z":-12.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":7.8}},"reflection":"","outcome":"reached"},
+        {"state":{"arm":{"x":67.6,"y":-6.6,"z":2.0,"roll":2.81,"pitch":-0.55,"yaw":0.49},"gripper":{"width":7.7}},"action":{"arm":{"x":0.0,"y":0.0,"z":0.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":-7.7}},"reflection":"","outcome":"reached"},
+        {"state":{"arm":{"x":67.6,"y":-6.6,"z":2.0,"roll":2.8,"pitch":-0.55,"yaw":0.48},"gripper":{"width":0.4}},"action":{"arm":{"x":0.0,"y":0.0,"z":10.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":0.0}},"reflection":"","outcome":"reached"},
+        {"state":{"arm":{"x":67.6,"y":-6.6,"z":11.9,"roll":2.8,"pitch":-0.54,"yaw":0.48},"gripper":{"width":0.2}},"action":{"arm":{"x":0.0,"y":0.0,"z":-9.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":7.8}},"reflection":"","outcome":"reached"},
+        {"state":{"arm":{"x":67.6,"y":-6.6,"z":3.0,"roll":2.81,"pitch":-0.54,"yaw":0.48},"gripper":{"width":7.6}},"action":{"arm":{"x":0.0,"y":0.0,"z":-1.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":-7.6}},"reflection":"","outcome":"reached"},
+        {"state":{"arm":{"x":67.6,"y":-6.6,"z":2.0,"roll":2.8,"pitch":-0.54,"yaw":0.48},"gripper":{"width":0.4}},"action":{"arm":{"x":0.0,"y":0.0,"z":12.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":0.0}},"reflection":"","outcome":"reached"},
+        {"state":{"arm":{"x":67.6,"y":-6.6,"z":13.9,"roll":2.8,"pitch":-0.53,"yaw":0.48},"gripper":{"width":0.2}},"action":{"arm":{"x":0.0,"y":0.0,"z":-11.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":7.8}},"reflection":"","outcome":"reached"},
+        {"state":{"arm":{"x":67.6,"y":-6.6,"z":2.9,"roll":2.81,"pitch":-0.54,"yaw":0.48},"gripper":{"width":7.6}},"action":{"arm":{"x":0.0,"y":0.0,"z":-1.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":-7.6}},"reflection":"","outcome":"reached"},
+        {"state":{"arm":{"x":67.6,"y":-6.6,"z":1.9,"roll":2.8,"pitch":-0.54,"yaw":0.48},"gripper":{"width":0.4}},"action":{"arm":{"x":0.0,"y":0.0,"z":10.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":0.0}},"reflection":"","outcome":"budget"}
+      ],
+      "success": false
+    },
+    "hint": {
+      "status": "recovery_native_budget",
+      "steps": [
+        {"state":{"arm":{"x":68.0,"y":-8.4,"z":5.5,"roll":2.79,"pitch":-0.45,"yaw":0.39},"gripper":{"width":8.0}},"action":{"arm":{"x":0.0,"y":0.0,"z":-3.5,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":0.0}},"reflection":"","outcome":"stopped"},
+        {"state":{"arm":{"x":67.5,"y":-6.9,"z":2.0,"roll":2.86,"pitch":-0.57,"yaw":0.49},"gripper":{"width":8.0}},"action":{"arm":{"x":0.0,"y":0.0,"z":0.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":-8.0}},"reflection":"","outcome":"stopped"},
+        {"state":{"arm":{"x":67.6,"y":-6.7,"z":2.1,"roll":2.89,"pitch":-0.58,"yaw":0.5},"gripper":{"width":0.4}},"action":{"arm":{"x":0.0,"y":0.0,"z":12.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":0.0}},"reflection":"","outcome":"stopped"},
+        {"state":{"arm":{"x":67.6,"y":-6.7,"z":14.1,"roll":2.84,"pitch":-0.57,"yaw":0.49},"gripper":{"width":0.1}},"action":{"arm":{"x":3.0,"y":0.0,"z":-12.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":7.9}},"reflection":"","outcome":"stopped"},
+        {"state":{"arm":{"x":66.2,"y":-5.4,"z":1.2,"roll":2.74,"pitch":-0.7,"yaw":0.54},"gripper":{"width":7.2}},"action":{"arm":{"x":0.0,"y":0.0,"z":0.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":-7.2}},"reflection":"","outcome":"reached"},
+        {"state":{"arm":{"x":66.2,"y":-5.4,"z":1.2,"roll":2.74,"pitch":-0.7,"yaw":0.54},"gripper":{"width":0.4}},"action":{"arm":{"x":0.0,"y":0.0,"z":10.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":0.0}},"reflection":"","outcome":"stopped"},
+        {"state":{"arm":{"x":66.5,"y":-5.4,"z":11.7,"roll":2.75,"pitch":-0.69,"yaw":0.53},"gripper":{"width":0.1}},"action":{"arm":{"x":3.0,"y":0.0,"z":-9.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":7.9}},"reflection":"","outcome":"reached"},
+        {"state":{"arm":{"x":69.5,"y":-5.2,"z":2.7,"roll":2.75,"pitch":-0.69,"yaw":0.53},"gripper":{"width":7.8}},"action":{"arm":{"x":0.0,"y":0.0,"z":-1.5,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":0.0}},"reflection":"","outcome":"reached"},
+        {"state":{"arm":{"x":69.6,"y":-5.1,"z":1.4,"roll":2.75,"pitch":-0.69,"yaw":0.53},"gripper":{"width":7.8}},"action":{"arm":{"x":0.0,"y":0.0,"z":0.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":-7.8}},"reflection":"","outcome":"reached"},
+        {"state":{"arm":{"x":69.5,"y":-5.1,"z":1.4,"roll":2.75,"pitch":-0.69,"yaw":0.53},"gripper":{"width":0.4}},"action":{"arm":{"x":0.0,"y":0.0,"z":12.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":0.0}},"reflection":"","outcome":"reached"},
+        {"state":{"arm":{"x":69.6,"y":-5.1,"z":13.3,"roll":2.75,"pitch":-0.69,"yaw":0.53},"gripper":{"width":0.1}},"action":{"arm":{"x":3.0,"y":0.0,"z":-11.5,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":7.8}},"reflection":"","outcome":"reached"},
+        {"state":{"arm":{"x":72.4,"y":-5.2,"z":1.7,"roll":2.75,"pitch":-0.69,"yaw":0.53},"gripper":{"width":7.8}},"action":{"arm":{"x":0.0,"y":0.0,"z":0.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":-7.8}},"reflection":"","outcome":"stopped"},
+        {"state":{"arm":{"x":72.5,"y":-4.7,"z":1.7,"roll":2.74,"pitch":-0.69,"yaw":0.53},"gripper":{"width":0.9}},"action":{"arm":{"x":0.0,"y":0.0,"z":10.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":0.0}},"reflection":"","outcome":"reached"},
+        {"state":{"arm":{"x":72.5,"y":-4.7,"z":11.7,"roll":2.74,"pitch":-0.68,"yaw":0.53},"gripper":{"width":0.4}},"action":{"arm":{"x":-1.0,"y":18.0,"z":0.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":0.0}},"reflection":"","outcome":"stopped"},
+        {"state":{"arm":{"x":71.5,"y":14.0,"z":11.8,"roll":2.61,"pitch":-0.61,"yaw":0.48},"gripper":{"width":0.4}},"action":{"arm":{"x":0.0,"y":0.0,"z":-8.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":0.0}},"reflection":"","outcome":"reached"},
+        {"state":{"arm":{"x":71.5,"y":14.0,"z":3.9,"roll":2.61,"pitch":-0.61,"yaw":0.48},"gripper":{"width":0.5}},"action":{"arm":{"x":0.0,"y":0.0,"z":0.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":7.4}},"reflection":"","outcome":"reached"},
+        {"state":{"arm":{"x":71.5,"y":14.1,"z":3.8,"roll":2.61,"pitch":-0.61,"yaw":0.48},"gripper":{"width":7.6}},"action":{"arm":{"x":0.0,"y":0.0,"z":10.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":0.0}},"reflection":"","outcome":"reached"},
+        {"state":{"arm":{"x":71.5,"y":14.0,"z":13.8,"roll":2.61,"pitch":-0.61,"yaw":0.48},"gripper":{"width":7.8}},"action":{"arm":{"x":-4.0,"y":-1.0,"z":-10.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":0.0}},"reflection":"","outcome":"reached"},
+        {"state":{"arm":{"x":67.4,"y":13.1,"z":3.8,"roll":2.61,"pitch":-0.62,"yaw":0.48},"gripper":{"width":7.9}},"action":{"arm":{"x":0.0,"y":0.0,"z":0.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":-7.9}},"reflection":"","outcome":"budget"}
+      ],
+      "success": false
+    },
+    "skill": {
+      "status": "recovery_native_budget",
+      "steps": [
+        {"state":{"arm":{"x":68.0,"y":-8.4,"z":5.5,"roll":2.79,"pitch":-0.45,"yaw":0.39},"gripper":{"width":8.0}},"action":{"arm":{"x":1.0,"y":0.0,"z":-3.5,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":0.0}},"reflection":"","outcome":"stopped"},
+        {"state":{"arm":{"x":67.5,"y":-6.9,"z":1.8,"roll":2.65,"pitch":-0.69,"yaw":0.47},"gripper":{"width":8.0}},"action":{"arm":{"x":0.0,"y":0.0,"z":0.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":-8.0}},"reflection":"","outcome":"reached"},
+        {"state":{"arm":{"x":67.5,"y":-6.9,"z":1.8,"roll":2.65,"pitch":-0.69,"yaw":0.47},"gripper":{"width":0.4}},"action":{"arm":{"x":0.0,"y":0.0,"z":12.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":0.0}},"reflection":"","outcome":"stopped"},
+        {"state":{"arm":{"x":67.5,"y":-6.5,"z":13.7,"roll":2.65,"pitch":-0.69,"yaw":0.46},"gripper":{"width":0.1}},"action":{"arm":{"x":0.0,"y":0.0,"z":-11.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":7.9}},"reflection":"","outcome":"reached"},
+        {"state":{"arm":{"x":67.4,"y":-6.7,"z":2.6,"roll":2.65,"pitch":-0.69,"yaw":0.47},"gripper":{"width":7.8}},"action":{"arm":{"x":0.0,"y":0.0,"z":-1.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":-7.8}},"reflection":"","outcome":"reached"},
+        {"state":{"arm":{"x":67.4,"y":-6.7,"z":1.6,"roll":2.65,"pitch":-0.69,"yaw":0.47},"gripper":{"width":0.4}},"action":{"arm":{"x":0.0,"y":0.0,"z":10.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":0.0}},"reflection":"","outcome":"stopped"},
+        {"state":{"arm":{"x":67.7,"y":-6.7,"z":12.1,"roll":2.66,"pitch":-0.68,"yaw":0.46},"gripper":{"width":0.1}},"action":{"arm":{"x":0.0,"y":0.0,"z":-10.5,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":7.8}},"reflection":"","outcome":"reached"},
+        {"state":{"arm":{"x":67.7,"y":-6.9,"z":1.8,"roll":2.66,"pitch":-0.68,"yaw":0.46},"gripper":{"width":7.7}},"action":{"arm":{"x":0.0,"y":0.0,"z":-0.8,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":-7.7}},"reflection":"","outcome":"stopped"},
+        {"state":{"arm":{"x":67.9,"y":-6.7,"z":1.6,"roll":2.67,"pitch":-0.68,"yaw":0.46},"gripper":{"width":0.4}},"action":{"arm":{"x":0.0,"y":0.0,"z":10.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":0.0}},"reflection":"","outcome":"reached"},
+        {"state":{"arm":{"x":67.8,"y":-6.4,"z":11.4,"roll":2.66,"pitch":-0.68,"yaw":0.46},"gripper":{"width":0.1}},"action":{"arm":{"x":0.0,"y":0.0,"z":-9.8,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":7.8}},"reflection":"","outcome":"reached"},
+        {"state":{"arm":{"x":67.8,"y":-6.6,"z":1.8,"roll":2.67,"pitch":-0.68,"yaw":0.46},"gripper":{"width":7.7}},"action":{"arm":{"x":0.0,"y":0.0,"z":-0.8,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":-7.7}},"reflection":"","outcome":"stopped"},
+        {"state":{"arm":{"x":67.9,"y":-6.4,"z":1.6,"roll":2.67,"pitch":-0.67,"yaw":0.45},"gripper":{"width":0.4}},"action":{"arm":{"x":0.0,"y":0.0,"z":10.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":0.0}},"reflection":"","outcome":"reached"},
+        {"state":{"arm":{"x":67.9,"y":-6.2,"z":11.4,"roll":2.67,"pitch":-0.67,"yaw":0.45},"gripper":{"width":0.1}},"action":{"arm":{"x":0.0,"y":0.0,"z":-9.8,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":7.8}},"reflection":"","outcome":"reached"},
+        {"state":{"arm":{"x":67.9,"y":-6.4,"z":1.8,"roll":2.67,"pitch":-0.67,"yaw":0.45},"gripper":{"width":7.7}},"action":{"arm":{"x":0.0,"y":0.0,"z":-0.8,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":-7.7}},"reflection":"","outcome":"stopped"},
+        {"state":{"arm":{"x":68.0,"y":-6.2,"z":1.5,"roll":2.68,"pitch":-0.67,"yaw":0.45},"gripper":{"width":0.4}},"action":{"arm":{"x":0.0,"y":0.0,"z":10.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":0.0}},"reflection":"","outcome":"reached"},
+        {"state":{"arm":{"x":68.0,"y":-6.2,"z":11.6,"roll":2.68,"pitch":-0.67,"yaw":0.45},"gripper":{"width":0.1}},"action":{"arm":{"x":0.0,"y":0.0,"z":-9.8,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":7.8}},"reflection":"","outcome":"stopped"},
+        {"state":{"arm":{"x":67.8,"y":-6.2,"z":1.6,"roll":2.67,"pitch":-0.68,"yaw":0.46},"gripper":{"width":7.6}},"action":{"arm":{"x":0.0,"y":0.0,"z":-0.8,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":-7.6}},"reflection":"","outcome":"stopped"},
+        {"state":{"arm":{"x":67.8,"y":-6.2,"z":1.5,"roll":2.68,"pitch":-0.68,"yaw":0.46},"gripper":{"width":0.4}},"action":{"arm":{"x":0.0,"y":0.0,"z":10.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":0.0}},"reflection":"","outcome":"stopped"},
+        {"state":{"arm":{"x":67.8,"y":-5.9,"z":11.3,"roll":2.68,"pitch":-0.68,"yaw":0.46},"gripper":{"width":0.1}},"action":{"arm":{"x":0.0,"y":0.0,"z":-9.8,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":7.8}},"reflection":"","outcome":"stopped"},
+        {"state":{"arm":{"x":67.6,"y":-5.9,"z":1.6,"roll":2.67,"pitch":-0.7,"yaw":0.47},"gripper":{"width":7.6}},"action":{"arm":{"x":0.0,"y":0.0,"z":-0.8,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":-7.6}},"reflection":"","outcome":"stopped"},
+        {"state":{"arm":{"x":67.6,"y":-5.7,"z":1.5,"roll":2.67,"pitch":-0.7,"yaw":0.46},"gripper":{"width":0.4}},"action":{"arm":{"x":0.0,"y":0.0,"z":10.0,"roll":0.0,"pitch":0.0,"yaw":0.0},"gripper":{"width":0.0}},"reflection":"","outcome":"budget"}
+      ],
+      "success": false
+    }
+  }
+}
