@@ -1,0 +1,40 @@
+{
+  "sample": "invalid-memory_length",
+  "scope": "diagnostic_excerpt",
+  "training_published": false,
+  "native_success": false,
+  "attempts": [
+    {
+      "stage": "tier0",
+      "result": "recovery_native_budget",
+      "executed": 23,
+      "first_input_tokens": 3335,
+      "first_decision": {"step": 0, "state": {"arm": {"x": 65.6, "y": -12.4, "z": 17.8, "roll": -3.14, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.2}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": -10.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.6}}, "outcome": "reached", "reflection": ""}
+    },
+    {
+      "stage": "hint",
+      "result": "recovery_native_budget",
+      "executed": 23,
+      "first_input_tokens": 3358,
+      "first_decision": {"step": 0, "state": {"arm": {"x": 65.6, "y": -12.4, "z": 17.8, "roll": -3.14, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.2}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": -10.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.6}}, "outcome": "reached", "reflection": ""}
+    }
+  ],
+  "hint_user_suffix": "Recovery suggestion: The yellow-and-white mug belongs on the left plate, not on the table beside it.",
+  "task": "put the white mug on the right plate and put the yellow and white mug on the left plate",
+  "compression": {
+    "derived_from": "hint",
+    "last_executed": [
+      {"action": {"arm": {"x": 0.0, "y": -17.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "reached"},
+      {"action": {"arm": {"x": 0.0, "y": 17.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "reached"},
+      {"action": {"arm": {"x": 0.0, "y": 0.0, "z": 10.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "reached"},
+      {"action": {"arm": {"x": -10.0, "y": 1.0, "z": -10.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "budget"}
+    ],
+    "failed_end_state": {"arm": {"x": 55.3, "y": 22.5, "z": 6.0, "roll": 3.14, "pitch": 0.01, "yaw": 0.0}, "gripper": {"width": 8.0}},
+    "failed_views_matched": 2,
+    "validation": ["memory_length", "memory_length"],
+    "student_user_suffix": null,
+    "injected_on_decisions": 0
+  },
+  "successful_stage": null,
+  "quality_review": "invalid_memory"
+}

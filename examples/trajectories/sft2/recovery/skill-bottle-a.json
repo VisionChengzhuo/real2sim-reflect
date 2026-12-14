@@ -1,0 +1,70 @@
+{
+  "sample": "skill-bottle-a",
+  "scope": "diagnostic_excerpt",
+  "training_published": false,
+  "native_success": true,
+  "attempts": [
+    {
+      "stage": "tier0",
+      "result": "recovery_native_budget",
+      "executed": 11,
+      "first_input_tokens": 3375,
+      "first_decision": {"step": 0, "state": {"arm": {"x": 34.0, "y": -3.4, "z": 14.4, "roll": 3.13, "pitch": -0.39, "yaw": 0.01}, "gripper": {"width": 0.1}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": -11.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.8}}, "outcome": "stopped", "reflection": ""}
+    },
+    {
+      "stage": "hint",
+      "result": "recovery_native_budget",
+      "executed": 13,
+      "first_input_tokens": 3403,
+      "first_decision": {"step": 0, "state": {"arm": {"x": 34.0, "y": -3.4, "z": 14.4, "roll": 3.13, "pitch": -0.39, "yaw": 0.01}, "gripper": {"width": 0.1}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": -11.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.8}}, "outcome": "stopped", "reflection": ""}
+    },
+    {
+      "stage": "skill",
+      "result": "terminal",
+      "executed": 9,
+      "first_input_tokens": 3430
+    }
+  ],
+  "hint_user_suffix": "Recovery suggestion: The wine bottle belongs upright on top of the dark cabinet on the right, not on the table beside the bowl.",
+  "task": "put the wine bottle on top of the cabinet",
+  "compression": {
+    "derived_from": "hint",
+    "last_executed": [
+      {"action": {"arm": {"x": 0.0, "y": 0.0, "z": 28.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "stopped"},
+      {"action": {"arm": {"x": 0.0, "y": 0.0, "z": -12.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.8}}, "outcome": "stopped"},
+      {"action": {"arm": {"x": 0.0, "y": 0.0, "z": -6.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "stopped"},
+      {"action": {"arm": {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": -7.9}}, "outcome": "budget"}
+    ],
+    "failed_end_state": {"arm": {"x": 36.6, "y": -5.3, "z": 10.0, "roll": 3.13, "pitch": -0.21, "yaw": 0.06}, "gripper": {"width": 4.1}},
+    "failed_views_matched": 2,
+    "validation": ["ok"],
+    "before_budget": {
+      "object": "厨房中的酒瓶",
+      "lesson": "需要正确抓取酒瓶",
+      "strategy": "将酒瓶举到柜顶并放置好，注意保持平衡和稳定。"
+    },
+    "verified_memory_tokens": 50,
+    "injected_text_tokens": 50,
+    "student_user_suffix": "Recovery memory: [已沉淀 Skill 记忆]\n[场景/对象] 厨房中的酒瓶\n[失败教训] 需要正确抓取酒瓶\n[可执行Skill] 将酒瓶举到柜顶并放置好,注意保持平衡和稳定。",
+    "injected_on_decisions": 9
+  },
+  "successful_stage": "skill",
+  "anchor_history": [
+    {"step": -4, "state": {"arm": {"x": 40.7, "y": -4.4, "z": 2.7, "roll": -3.05, "pitch": -0.23, "yaw": 0.0}, "gripper": {"width": 0.4}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 28.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "stopped"},
+    {"step": -3, "state": {"arm": {"x": 37.1, "y": -3.8, "z": 7.3, "roll": -3.11, "pitch": -0.32, "yaw": 0.0}, "gripper": {"width": 0.1}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": -4.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.8}}, "outcome": "stopped"},
+    {"step": -2, "state": {"arm": {"x": 37.0, "y": -3.8, "z": 3.3, "roll": -3.11, "pitch": -0.3, "yaw": 0.0}, "gripper": {"width": 7.6}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": -7.6}}, "outcome": "reached"},
+    {"step": -1, "state": {"arm": {"x": 37.0, "y": -3.8, "z": 3.2, "roll": -3.11, "pitch": -0.31, "yaw": 0.0}, "gripper": {"width": 0.4}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 29.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "stopped"}
+  ],
+  "steps": [
+    {"step": 0, "state": {"arm": {"x": 34.0, "y": -3.4, "z": 14.4, "roll": 3.13, "pitch": -0.39, "yaw": 0.01}, "gripper": {"width": 0.1}}, "action": {"arm": {"x": 3.0, "y": 0.0, "z": -11.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.8}}, "outcome": "stopped", "reflection": ""},
+    {"step": 1, "state": {"arm": {"x": 40.5, "y": -3.1, "z": 9.8, "roll": 3.11, "pitch": -0.3, "yaw": 0.0}, "gripper": {"width": 7.8}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": -5.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "stopped", "reflection": ""},
+    {"step": 2, "state": {"arm": {"x": 40.4, "y": -3.0, "z": 4.9, "roll": 3.08, "pitch": -0.25, "yaw": -0.01}, "gripper": {"width": 7.9}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": -7.9}}, "outcome": "stopped", "reflection": ""},
+    {"step": 3, "state": {"arm": {"x": 40.3, "y": -3.2, "z": 4.9, "roll": -3.12, "pitch": -0.27, "yaw": -0.01}, "gripper": {"width": 0.4}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 28.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "reached", "reflection": ""},
+    {"step": 4, "state": {"arm": {"x": 40.4, "y": -3.2, "z": 32.8, "roll": -3.12, "pitch": -0.27, "yaw": -0.01}, "gripper": {"width": 0.1}}, "action": {"arm": {"x": 3.0, "y": 0.0, "z": -29.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.8}}, "outcome": "stopped", "reflection": ""},
+    {"step": 5, "state": {"arm": {"x": 43.3, "y": -3.2, "z": 3.8, "roll": 3.12, "pitch": -0.25, "yaw": -0.01}, "gripper": {"width": 7.9}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": -7.9}}, "outcome": "stopped", "reflection": ""},
+    {"step": 6, "state": {"arm": {"x": 43.3, "y": -3.5, "z": 3.9, "roll": -3.1, "pitch": -0.26, "yaw": -0.01}, "gripper": {"width": 3.1}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 29.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "reached", "reflection": ""},
+    {"step": 7, "state": {"arm": {"x": 43.3, "y": -3.5, "z": 32.8, "roll": -3.1, "pitch": -0.25, "yaw": -0.01}, "gripper": {"width": 2.2}}, "action": {"arm": {"x": 18.0, "y": -24.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "reached", "reflection": ""},
+    {"step": 8, "state": {"arm": {"x": 61.3, "y": -27.5, "z": 32.8, "roll": -3.1, "pitch": -0.25, "yaw": -0.01}, "gripper": {"width": 2.2}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": -10.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "done", "reflection": ""}
+  ],
+  "quality_review": "native_only"
+}

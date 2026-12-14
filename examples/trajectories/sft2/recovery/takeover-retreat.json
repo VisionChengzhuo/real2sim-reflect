@@ -1,0 +1,71 @@
+{
+  "sample": "takeover-retreat",
+  "scope": "diagnostic_excerpt",
+  "training_published": false,
+  "native_success": true,
+  "attempts": [
+    {
+      "stage": "tier0",
+      "result": "recovery_native_budget",
+      "executed": 16,
+      "first_input_tokens": 3378,
+      "first_decision": {"step": 0, "state": {"arm": {"x": 28.9, "y": -7.1, "z": 2.5, "roll": 3.1, "pitch": -0.14, "yaw": 0.0}, "gripper": {"width": 0.4}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 12.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "stopped", "reflection": ""}
+    },
+    {
+      "stage": "hint",
+      "result": "recovery_native_budget",
+      "executed": 21,
+      "first_input_tokens": 3410,
+      "first_decision": {"step": 0, "state": {"arm": {"x": 28.9, "y": -7.1, "z": 2.5, "roll": 3.1, "pitch": -0.14, "yaw": 0.0}, "gripper": {"width": 0.4}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 12.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "stopped", "reflection": ""}
+    },
+    {
+      "stage": "skill",
+      "result": "recovery_native_budget",
+      "executed": 21,
+      "first_input_tokens": 3443,
+      "first_decision": {"step": 0, "state": {"arm": {"x": 28.9, "y": -7.1, "z": 2.5, "roll": 3.1, "pitch": -0.14, "yaw": 0.0}, "gripper": {"width": 0.4}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 12.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "stopped", "reflection": ""}
+    }
+  ],
+  "hint_user_suffix": "Recovery suggestion: The gripper is too far left of the black bowl on the stove; its fingers belong on opposite sides of the bowl’s rim.",
+  "task": "pick up the black bowl on the stove and place it on the plate",
+  "compression": {
+    "derived_from": "hint",
+    "last_executed": [
+      {"action": {"arm": {"x": 0.0, "y": 0.0, "z": -12.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "reached"},
+      {"action": {"arm": {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": -7.9}}, "outcome": "reached"},
+      {"action": {"arm": {"x": 0.0, "y": 0.0, "z": 10.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "reached"},
+      {"action": {"arm": {"x": 18.0, "y": -1.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "budget"}
+    ],
+    "failed_end_state": {"arm": {"x": 68.3, "y": 24.9, "z": 13.5, "roll": 3.14, "pitch": -0.14, "yaw": -0.03}, "gripper": {"width": 0.5}},
+    "failed_views_matched": 2,
+    "validation": ["ok"],
+    "before_budget": {
+      "object": "黑色碗在炉子上，需要将其移到盘子上。",
+      "lesson": "初始抓取时未考虑碗的位置和深度，导致抓取失败。",
+      "strategy": "先精确移动到碗的位置，确保深度合适，再抓取并移动。"
+    },
+    "verified_memory_tokens": 60,
+    "injected_text_tokens": 60,
+    "student_user_suffix": "Recovery memory: [已沉淀 Skill 记忆]\n[场景/对象] 黑色碗在...\n[失败教训] 初始抓取时未考虑碗的位置和深度,导致抓取失败。\n[可执行Skill] 先精确移动到碗的位置,确保深度合适,再抓取并移动。",
+    "injected_on_decisions": 21
+  },
+  "successful_stage": "takeover",
+  "quality_review": "held",
+  "anchor_history": [
+    {"step": -4, "state": {"arm": {"x": 30.7, "y": -6.8, "z": 4.0, "roll": 3.11, "pitch": -0.02, "yaw": -0.02}, "gripper": {"width": 0.4}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 12.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "stopped"},
+    {"step": -3, "state": {"arm": {"x": 27.7, "y": -6.7, "z": 7.9, "roll": 3.1, "pitch": -0.12, "yaw": -0.02}, "gripper": {"width": 0.1}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": -4.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.7}}, "outcome": "stopped"},
+    {"step": -2, "state": {"arm": {"x": 31.4, "y": -6.6, "z": 4.5, "roll": 3.1, "pitch": -0.09, "yaw": -0.02}, "gripper": {"width": 7.6}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": -1.5, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "stopped"},
+    {"step": -1, "state": {"arm": {"x": 28.8, "y": -7.2, "z": 2.5, "roll": 3.1, "pitch": -0.14, "yaw": 0.01}, "gripper": {"width": 7.5}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": -7.5}}, "outcome": "reached"}
+  ],
+  "steps": [
+    {"step": 0, "state": {"arm": {"x": 28.9, "y": -7.1, "z": 2.5, "roll": 3.1, "pitch": -0.14, "yaw": 0.0}, "gripper": {"width": 0.4}}, "action": {"arm": {"x": 12.9, "y": -3.5, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.7}}, "outcome": "stopped", "reflection": "此前黑碗碗沿不在两指之间，导致夹空，当前夹爪已闭合且仍明显偏后、偏左。立即前移、右移、张开夹爪。"},
+    {"step": 1, "state": {"arm": {"x": 29.2, "y": -10.5, "z": 2.6, "roll": 3.11, "pitch": -0.14, "yaw": 0.02}, "gripper": {"width": 3.4}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 10.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "stopped", "reflection": "夹爪在黑碗左后方低位抵住障碍，导致接近提前停止，无法对准碗沿。立即抬升。"},
+    {"step": 2, "state": {"arm": {"x": 29.6, "y": -10.7, "z": 12.8, "roll": 3.11, "pitch": -0.13, "yaw": 0.02}, "gripper": {"width": 7.9}}, "action": {"arm": {"x": 12.2, "y": 0.6, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "reached", "reflection": ""},
+    {"step": 3, "state": {"arm": {"x": 41.7, "y": -10.0, "z": 12.9, "roll": 3.11, "pitch": -0.13, "yaw": 0.02}, "gripper": {"width": 7.9}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": -9.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "stopped", "reflection": ""},
+    {"step": 4, "state": {"arm": {"x": 41.6, "y": -10.1, "z": 3.8, "roll": -3.14, "pitch": -0.16, "yaw": 0.02}, "gripper": {"width": 8.0}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": -7.7}}, "outcome": "stopped", "reflection": ""},
+    {"step": 5, "state": {"arm": {"x": 41.4, "y": -10.3, "z": 3.8, "roll": -3.09, "pitch": -0.22, "yaw": 0.02}, "gripper": {"width": 1.1}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 4.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "reached", "reflection": ""},
+    {"step": 6, "state": {"arm": {"x": 41.4, "y": -10.4, "z": 7.8, "roll": -3.07, "pitch": -0.23, "yaw": 0.02}, "gripper": {"width": 0.6}}, "action": {"arm": {"x": 30.7, "y": 36.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "reached", "reflection": ""},
+    {"step": 7, "state": {"arm": {"x": 72.2, "y": 25.6, "z": 7.9, "roll": -3.07, "pitch": -0.21, "yaw": 0.02}, "gripper": {"width": 0.4}}, "action": {"arm": {"x": 0.1, "y": -0.6, "z": -4.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "reached", "reflection": ""},
+    {"step": 8, "state": {"arm": {"x": 72.2, "y": 25.0, "z": 4.0, "roll": -3.07, "pitch": -0.21, "yaw": 0.02}, "gripper": {"width": 0.4}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": -1.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "done", "reflection": ""}
+  ]
+}

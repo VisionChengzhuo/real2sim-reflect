@@ -1,0 +1,69 @@
+{
+  "sample": "takeover-lift",
+  "scope": "diagnostic_excerpt",
+  "training_published": false,
+  "native_success": true,
+  "attempts": [
+    {
+      "stage": "tier0",
+      "result": "recovery_native_budget",
+      "executed": 19,
+      "first_input_tokens": 3384,
+      "first_decision": {"step": 0, "state": {"arm": {"x": 76.2, "y": -10.8, "z": 6.0, "roll": 3.13, "pitch": -0.05, "yaw": 0.0}, "gripper": {"width": 7.8}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": -7.8}}, "outcome": "reached", "reflection": ""}
+    },
+    {
+      "stage": "hint",
+      "result": "recovery_native_budget",
+      "executed": 20,
+      "first_input_tokens": 3410,
+      "first_decision": {"step": 0, "state": {"arm": {"x": 76.2, "y": -10.8, "z": 6.0, "roll": 3.13, "pitch": -0.05, "yaw": 0.0}, "gripper": {"width": 7.8}}, "action": {"arm": {"x": -4.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "reached", "reflection": ""}
+    },
+    {
+      "stage": "skill",
+      "result": "recovery_native_budget",
+      "executed": 18,
+      "first_input_tokens": 3435,
+      "first_decision": {"step": 0, "state": {"arm": {"x": 76.2, "y": -10.8, "z": 6.0, "roll": 3.13, "pitch": -0.05, "yaw": 0.0}, "gripper": {"width": 7.8}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": -7.8}}, "outcome": "reached", "reflection": ""}
+    }
+  ],
+  "hint_user_suffix": "Recovery suggestion: The red tomato sauce can is behind and slightly left of the gripper, not centered between its fingers.",
+  "task": "pick up the tomato sauce and place it in the basket",
+  "compression": {
+    "derived_from": "hint",
+    "last_executed": [
+      {"action": {"arm": {"x": -4.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "reached"},
+      {"action": {"arm": {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": -7.9}}, "outcome": "reached"},
+      {"action": {"arm": {"x": 0.0, "y": 0.0, "z": 18.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "reached"},
+      {"action": {"arm": {"x": 4.0, "y": 0.0, "z": -18.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.7}}, "outcome": "budget"}
+    ],
+    "failed_end_state": {"arm": {"x": 76.4, "y": -10.9, "z": 15.3, "roll": 3.13, "pitch": -0.04, "yaw": 0.0}, "gripper": {"width": 5.9}},
+    "failed_views_matched": 2,
+    "validation": ["memory_length", "ok"],
+    "before_budget": {
+      "object": "番茄酱瓶",
+      "lesson": "未确认瓶内液体量",
+      "strategy": "先倾斜瓶身观察液面再抓取。"
+    },
+    "verified_memory_tokens": 46,
+    "injected_text_tokens": 46,
+    "student_user_suffix": "Recovery memory: [已沉淀 Skill 记忆]\n[场景/对象] 番茄酱瓶\n[失败教训] 未确认瓶内液体量\n[可执行Skill] 先倾斜瓶身观察液面再抓取。",
+    "injected_on_decisions": 18
+  },
+  "successful_stage": "takeover",
+  "quality_review": "batch_pass",
+  "anchor_history": [
+    {"step": -4, "state": {"arm": {"x": 72.2, "y": -10.8, "z": 27.9, "roll": 3.13, "pitch": -0.02, "yaw": 0.0}, "gripper": {"width": 0.1}}, "action": {"arm": {"x": 4.0, "y": 0.0, "z": -22.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.7}}, "outcome": "stopped"},
+    {"step": -3, "state": {"arm": {"x": 76.2, "y": -10.8, "z": 6.0, "roll": 3.13, "pitch": -0.04, "yaw": 0.0}, "gripper": {"width": 7.8}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": -7.8}}, "outcome": "reached"},
+    {"step": -2, "state": {"arm": {"x": 76.1, "y": -10.8, "z": 6.0, "roll": 3.13, "pitch": -0.04, "yaw": 0.0}, "gripper": {"width": 0.4}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 18.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "reached"},
+    {"step": -1, "state": {"arm": {"x": 76.2, "y": -10.8, "z": 23.9, "roll": 3.13, "pitch": -0.04, "yaw": 0.0}, "gripper": {"width": 0.1}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": -18.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.7}}, "outcome": "reached"}
+  ],
+  "steps": [
+    {"step": 0, "state": {"arm": {"x": 76.2, "y": -10.8, "z": 6.0, "roll": 3.13, "pitch": -0.05, "yaw": 0.0}, "gripper": {"width": 7.8}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 10.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "reached", "reflection": "此前夹爪偏在番茄酱前方导致夹空，当前指尖低于罐顶，难以安全横移。立即抬升。"},
+    {"step": 1, "state": {"arm": {"x": 76.1, "y": -10.8, "z": 16.0, "roll": 3.12, "pitch": -0.06, "yaw": 0.0}, "gripper": {"width": 7.9}}, "action": {"arm": {"x": -11.4, "y": 1.1, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "reached", "reflection": ""},
+    {"step": 2, "state": {"arm": {"x": 64.8, "y": -9.7, "z": 16.0, "roll": 3.12, "pitch": -0.06, "yaw": 0.0}, "gripper": {"width": 7.9}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": -12.2, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "stopped", "reflection": ""},
+    {"step": 3, "state": {"arm": {"x": 65.0, "y": -9.7, "z": 4.5, "roll": 3.12, "pitch": -0.07, "yaw": 0.0}, "gripper": {"width": 8.0}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": -7.7}}, "outcome": "reached", "reflection": ""},
+    {"step": 4, "state": {"arm": {"x": 65.0, "y": -9.7, "z": 4.6, "roll": 3.12, "pitch": -0.07, "yaw": 0.0}, "gripper": {"width": 6.3}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 18.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "reached", "reflection": ""},
+    {"step": 5, "state": {"arm": {"x": 65.1, "y": -9.7, "z": 22.6, "roll": 3.12, "pitch": -0.06, "yaw": 0.0}, "gripper": {"width": 6.2}}, "action": {"arm": {"x": -6.4, "y": 35.2, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "reached", "reflection": ""},
+    {"step": 6, "state": {"arm": {"x": 58.7, "y": 25.4, "z": 22.6, "roll": 3.12, "pitch": -0.06, "yaw": 0.0}, "gripper": {"width": 6.2}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": -15.8, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "done", "reflection": ""}
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "sample": "invalid-unsafe_content",
+  "scope": "diagnostic_excerpt",
+  "training_published": false,
+  "native_success": false,
+  "attempts": [
+    {
+      "stage": "tier0",
+      "result": "recovery_native_budget",
+      "executed": 20,
+      "first_input_tokens": 3323,
+      "first_decision": {"step": 0, "state": {"arm": {"x": 57.9, "y": -9.0, "z": 1.5, "roll": -3.14, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.4}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 18.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "reached", "reflection": ""}
+    },
+    {
+      "stage": "hint",
+      "result": "recovery_native_budget",
+      "executed": 19,
+      "first_input_tokens": 3342,
+      "first_decision": {"step": 0, "state": {"arm": {"x": 57.9, "y": -9.0, "z": 1.5, "roll": -3.14, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.4}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 18.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "reached", "reflection": ""}
+    }
+  ],
+  "hint_user_suffix": "Recovery suggestion: The tomato sauce can is slightly off-center between the gripper fingers.",
+  "task": "pick up the tomato sauce and place it in the basket",
+  "compression": {
+    "derived_from": "hint",
+    "last_executed": [
+      {"action": {"arm": {"x": 0.0, "y": 0.0, "z": 18.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "reached"},
+      {"action": {"arm": {"x": 0.0, "y": 0.0, "z": -20.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.7}}, "outcome": "stopped"},
+      {"action": {"arm": {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": -7.9}}, "outcome": "reached"},
+      {"action": {"arm": {"x": -4.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.4}}, "outcome": "stopped"}
+    ],
+    "failed_end_state": {"arm": {"x": 72.0, "y": -10.3, "z": 8.3, "roll": 3.12, "pitch": 0.09, "yaw": 0.0}, "gripper": {"width": 7.6}},
+    "failed_views_matched": 2,
+    "validation": ["unsafe_content", "unsafe_content"],
+    "student_user_suffix": null,
+    "injected_on_decisions": 0
+  },
+  "successful_stage": null,
+  "quality_review": "invalid_memory"
+}

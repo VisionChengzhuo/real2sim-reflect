@@ -1,0 +1,45 @@
+{
+  "sample": "hint-rim",
+  "scope": "diagnostic_excerpt",
+  "training_published": false,
+  "native_success": true,
+  "attempts": [
+    {
+      "stage": "tier0",
+      "result": "recovery_native_budget",
+      "executed": 25,
+      "first_input_tokens": 3388,
+      "first_decision": {"step": 0, "state": {"arm": {"x": 47.9, "y": 37.3, "z": 13.4, "roll": 3.13, "pitch": -0.08, "yaw": 0.0}, "gripper": {"width": 0.2}}, "action": {"arm": {"x": 3.0, "y": 0.0, "z": -10.5, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.7}}, "outcome": "reached", "reflection": ""}
+    },
+    {
+      "stage": "hint",
+      "result": "terminal",
+      "executed": 5,
+      "first_input_tokens": 3411
+    }
+  ],
+  "hint_user_suffix": "Recovery suggestion: The black bowl immediately left of the ramekin belongs in the center of the striped plate.",
+  "task": "pick up the black bowl next to the ramekin and place it on the plate",
+  "successful_stage": "hint",
+  "anchor_history": [
+    {"step": -4, "state": {"arm": {"x": 44.9, "y": 37.3, "z": 2.9, "roll": 3.13, "pitch": -0.09, "yaw": 0.0}, "gripper": {"width": 1.3}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 10.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "reached"},
+    {"step": -3, "state": {"arm": {"x": 44.9, "y": 37.3, "z": 12.9, "roll": 3.13, "pitch": -0.08, "yaw": 0.0}, "gripper": {"width": 0.2}}, "action": {"arm": {"x": 3.0, "y": 0.0, "z": -9.5, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.7}}, "outcome": "reached"},
+    {"step": -2, "state": {"arm": {"x": 47.9, "y": 37.3, "z": 3.4, "roll": 3.13, "pitch": -0.09, "yaw": 0.0}, "gripper": {"width": 7.6}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": -7.6}}, "outcome": "reached"},
+    {"step": -1, "state": {"arm": {"x": 47.9, "y": 37.3, "z": 3.4, "roll": 3.13, "pitch": -0.09, "yaw": 0.0}, "gripper": {"width": 0.8}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 10.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "reached"}
+  ],
+  "steps": [
+    {"step": 0, "state": {"arm": {"x": 47.9, "y": 37.3, "z": 13.4, "roll": 3.13, "pitch": -0.08, "yaw": 0.0}, "gripper": {"width": 0.2}}, "action": {"arm": {"x": 2.0, "y": 0.0, "z": -10.5, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.7}}, "outcome": "reached", "reflection": ""},
+    {"step": 1, "state": {"arm": {"x": 49.9, "y": 37.3, "z": 2.9, "roll": 3.13, "pitch": -0.09, "yaw": 0.0}, "gripper": {"width": 7.6}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": -7.6}}, "outcome": "reached", "reflection": ""},
+    {"step": 2, "state": {"arm": {"x": 49.9, "y": 37.4, "z": 2.9, "roll": 3.13, "pitch": -0.09, "yaw": 0.0}, "gripper": {"width": 1.0}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 10.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "reached", "reflection": ""},
+    {"step": 3, "state": {"arm": {"x": 49.9, "y": 37.4, "z": 12.8, "roll": 3.13, "pitch": -0.09, "yaw": 0.0}, "gripper": {"width": 0.5}}, "action": {"arm": {"x": 20.0, "y": -14.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "stopped", "reflection": ""},
+    {"step": 4, "state": {"arm": {"x": 70.1, "y": 23.4, "z": 12.9, "roll": 3.12, "pitch": -0.07, "yaw": 0.0}, "gripper": {"width": 0.5}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": -8.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "done", "reflection": ""}
+  ],
+  "quality_review": "native_only",
+  "offline_review": {
+    "step": 0,
+    "reflection": "夹爪相对黑碗稍偏后导致夹空，空提后夹爪已闭合且明显高于碗沿，无法重新夹取。立即前移、下放、张开夹爪。",
+    "action_unchanged": true,
+    "quality_review": "individual_pass",
+    "training_published": false
+  }
+}

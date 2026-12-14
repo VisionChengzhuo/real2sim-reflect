@@ -1,0 +1,28 @@
+{
+  "sample": "repair-push",
+  "training_published": false,
+  "scope": "offline_frozen_action",
+  "task": "push the plate to the front of the stove",
+  "successful_stage": "takeover",
+  "native_success": true,
+  "quality_review": "batch_pass",
+  "edits": [
+    {
+      "step": 0,
+      "original": "夹爪相对盘明显偏后、偏左，导致此前未夹住盘。立即前移、右移。",
+      "revised": "先前的动作未推动盘子，夹爪相对盘沿的推触点仍偏后偏左，难以将盘子推到炉前。立即前移、右移。"
+    }
+  ],
+  "actions_unchanged": true,
+  "anchor_history": [
+    {"step": -4, "state": {"arm": {"x": 67.1, "y": 3.3, "z": 10.9, "roll": -3.14, "pitch": -0.03, "yaw": 0.0}, "gripper": {"width": 0.2}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": -9.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.6}}, "outcome": "reached"},
+    {"step": -3, "state": {"arm": {"x": 67.1, "y": 3.3, "z": 1.9, "roll": -3.14, "pitch": -0.03, "yaw": 0.0}, "gripper": {"width": 7.6}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": -1.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": -7.6}}, "outcome": "reached"},
+    {"step": -2, "state": {"arm": {"x": 67.1, "y": 3.3, "z": 0.9, "roll": -3.14, "pitch": -0.03, "yaw": 0.0}, "gripper": {"width": 0.4}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 10.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "reached"},
+    {"step": -1, "state": {"arm": {"x": 67.2, "y": 3.3, "z": 10.9, "roll": -3.14, "pitch": -0.03, "yaw": 0.0}, "gripper": {"width": 0.2}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": -9.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.6}}, "outcome": "reached"}
+  ],
+  "steps": [
+    {"step": 0, "state": {"arm": {"x": 67.2, "y": 3.3, "z": 1.9, "roll": -3.14, "pitch": -0.03, "yaw": 0.0}, "gripper": {"width": 7.6}}, "action": {"arm": {"x": 7.5, "y": -5.8, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "stopped", "reflection": "先前的动作未推动盘子，夹爪相对盘沿的推触点仍偏后偏左，难以将盘子推到炉前。立即前移、右移。"},
+    {"step": 1, "state": {"arm": {"x": 75.0, "y": -2.6, "z": 1.9, "roll": -3.14, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.9}}, "action": {"arm": {"x": -0.3, "y": 0.0, "z": -2.9, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "stopped", "reflection": ""},
+    {"step": 2, "state": {"arm": {"x": 75.0, "y": -2.6, "z": 0.1, "roll": -3.14, "pitch": 0.01, "yaw": 0.0}, "gripper": {"width": 8.0}}, "action": {"arm": {"x": -13.7, "y": 23.6, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "done", "reflection": ""}
+  ]
+}

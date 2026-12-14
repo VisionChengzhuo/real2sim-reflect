@@ -1,0 +1,28 @@
+{
+  "sample": "repair-retreat",
+  "training_published": false,
+  "scope": "offline_frozen_action",
+  "task": "pick up the black bowl on the ramekin and place it on the plate",
+  "successful_stage": "takeover",
+  "native_success": true,
+  "quality_review": "batch_pass",
+  "edits": [{"step": 1, "original": "", "revised": "指尖在黑碗碗底与下方烤碗之间受阻，夹爪俯仰偏负，难以对准黑碗进行夹持。立即抬升、正向俯仰。"}],
+  "actions_unchanged": true,
+  "anchor_history": [
+    {"step": -4, "state": {"arm": {"x": 46.4, "y": 18.0, "z": 14.6, "roll": 3.09, "pitch": -0.17, "yaw": -0.01}, "gripper": {"width": 0.1}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": -10.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.8}}, "outcome": "stopped"},
+    {"step": -3, "state": {"arm": {"x": 46.2, "y": 18.0, "z": 4.5, "roll": 3.08, "pitch": -0.24, "yaw": -0.01}, "gripper": {"width": 7.8}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": -7.8}}, "outcome": "stopped"},
+    {"step": -2, "state": {"arm": {"x": 46.2, "y": 18.0, "z": 4.4, "roll": 3.08, "pitch": -0.26, "yaw": -0.01}, "gripper": {"width": 0.4}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 10.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "stopped"},
+    {"step": -1, "state": {"arm": {"x": 46.5, "y": 18.0, "z": 14.7, "roll": 3.1, "pitch": -0.22, "yaw": -0.01}, "gripper": {"width": 0.1}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": -10.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.8}}, "outcome": "stopped"}
+  ],
+  "steps": [
+    {"step": 0, "state": {"arm": {"x": 46.4, "y": 17.9, "z": 4.6, "roll": 3.1, "pitch": -0.31, "yaw": -0.01}, "gripper": {"width": 7.8}}, "action": {"arm": {"x": 6.1, "y": 0.8, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "stopped", "reflection": "夹爪全开，相对黑碗明显偏后、偏右，导致此前闭合时未夹住碗沿。立即前移、左移。"},
+    {"step": 1, "state": {"arm": {"x": 51.3, "y": 18.6, "z": 3.7, "roll": -3.14, "pitch": -0.4, "yaw": -0.02}, "gripper": {"width": 7.9}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 8.0, "roll": 0.0, "pitch": 0.4, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "reached", "reflection": "指尖在黑碗碗底与下方烤碗之间受阻，夹爪俯仰偏负，难以对准黑碗进行夹持。立即抬升、正向俯仰。"},
+    {"step": 2, "state": {"arm": {"x": 51.3, "y": 18.6, "z": 11.7, "roll": 3.14, "pitch": 0.01, "yaw": -0.01}, "gripper": {"width": 8.0}}, "action": {"arm": {"x": 2.6, "y": -1.8, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "reached", "reflection": ""},
+    {"step": 3, "state": {"arm": {"x": 53.8, "y": 16.8, "z": 11.7, "roll": 3.14, "pitch": 0.02, "yaw": -0.01}, "gripper": {"width": 8.0}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": -10.5, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "reached", "reflection": ""},
+    {"step": 4, "state": {"arm": {"x": 53.8, "y": 16.8, "z": 1.3, "roll": 3.14, "pitch": 0.01, "yaw": -0.01}, "gripper": {"width": 8.0}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": -7.8}}, "outcome": "reached", "reflection": ""},
+    {"step": 5, "state": {"arm": {"x": 53.8, "y": 16.8, "z": 1.3, "roll": 3.14, "pitch": 0.01, "yaw": -0.02}, "gripper": {"width": 1.0}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 10.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "reached", "reflection": ""},
+    {"step": 6, "state": {"arm": {"x": 53.8, "y": 16.8, "z": 11.2, "roll": 3.14, "pitch": 0.02, "yaw": -0.01}, "gripper": {"width": 0.4}}, "action": {"arm": {"x": 18.3, "y": -1.8, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "stopped", "reflection": ""},
+    {"step": 7, "state": {"arm": {"x": 72.4, "y": 15.1, "z": 11.3, "roll": 3.13, "pitch": 0.05, "yaw": -0.02}, "gripper": {"width": 0.4}}, "action": {"arm": {"x": -0.3, "y": -0.2, "z": -6.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "reached", "reflection": ""},
+    {"step": 8, "state": {"arm": {"x": 72.1, "y": 14.9, "z": 5.3, "roll": 3.13, "pitch": 0.04, "yaw": -0.02}, "gripper": {"width": 0.4}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.8}}, "outcome": "done", "reflection": ""}
+  ]
+}

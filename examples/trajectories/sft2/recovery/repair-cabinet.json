@@ -1,0 +1,29 @@
+{
+  "sample": "repair-cabinet",
+  "training_published": false,
+  "scope": "offline_frozen_action",
+  "task": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+  "successful_stage": "takeover",
+  "native_success": true,
+  "quality_review": "held",
+  "edits": [{"step": 2, "original": "", "revised": "夹爪下探时抵住柜顶的旁碗，停在抽屉内的目标黑碗上方，无法继续下探。立即抬升。"}],
+  "actions_unchanged": true,
+  "anchor_history": [
+    {"step": -4, "state": {"arm": {"x": 65.3, "y": -20.6, "z": 37.6, "roll": -3.12, "pitch": 0.02, "yaw": 0.0}, "gripper": {"width": 0.1}}, "action": {"arm": {"x": 3.0, "y": 0.0, "z": -15.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.7}}, "outcome": "stopped"},
+    {"step": -3, "state": {"arm": {"x": 68.3, "y": -20.7, "z": 23.1, "roll": -3.13, "pitch": 0.0, "yaw": -0.01}, "gripper": {"width": 7.8}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": -8.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "stopped"},
+    {"step": -2, "state": {"arm": {"x": 68.4, "y": -20.8, "z": 22.6, "roll": -3.13, "pitch": 0.01, "yaw": -0.01}, "gripper": {"width": 7.8}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": -7.8}}, "outcome": "stopped"},
+    {"step": -1, "state": {"arm": {"x": 68.5, "y": -21.0, "z": 23.3, "roll": -3.13, "pitch": 0.01, "yaw": -0.01}, "gripper": {"width": 0.5}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 18.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "stopped"}
+  ],
+  "steps": [
+    {"step": 0, "state": {"arm": {"x": 68.7, "y": -21.1, "z": 41.4, "roll": -3.12, "pitch": 0.04, "yaw": -0.01}, "gripper": {"width": 0.1}}, "action": {"arm": {"x": 5.5, "y": 11.5, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.8}}, "outcome": "stopped", "reflection": "此前两指未跨住黑碗碗沿导致夹空，现夹爪已闭合，仍在外露碗沿的后方偏右。立即前移、左移、张开夹爪。"},
+    {"step": 1, "state": {"arm": {"x": 74.0, "y": -9.5, "z": 41.3, "roll": -3.12, "pitch": 0.01, "yaw": -0.01}, "gripper": {"width": 7.7}}, "action": {"arm": {"x": 0.2, "y": 0.0, "z": -22.9, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "stopped", "reflection": ""},
+    {"step": 2, "state": {"arm": {"x": 75.8, "y": -9.6, "z": 23.4, "roll": -3.11, "pitch": 0.1, "yaw": -0.01}, "gripper": {"width": 7.9}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 10.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "stopped", "reflection": "夹爪下探时抵住柜顶的旁碗，停在抽屉内的目标黑碗上方，无法继续下探。立即抬升。"},
+    {"step": 3, "state": {"arm": {"x": 75.6, "y": -9.6, "z": 33.3, "roll": -3.12, "pitch": 0.06, "yaw": -0.01}, "gripper": {"width": 8.0}}, "action": {"arm": {"x": 3.3, "y": -4.7, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 1.6}, "gripper": {"width": 0.0}}, "outcome": "stopped", "reflection": ""},
+    {"step": 4, "state": {"arm": {"x": 78.2, "y": -14.3, "z": 32.8, "roll": 3.09, "pitch": 0.08, "yaw": 1.59}, "gripper": {"width": 8.0}}, "action": {"arm": {"x": 0.7, "y": 0.5, "z": -14.4, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "stopped", "reflection": ""},
+    {"step": 5, "state": {"arm": {"x": 79.2, "y": -13.8, "z": 18.5, "roll": -3.13, "pitch": 0.07, "yaw": 1.59}, "gripper": {"width": 8.0}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": -7.8}}, "outcome": "reached", "reflection": ""},
+    {"step": 6, "state": {"arm": {"x": 79.1, "y": -13.8, "z": 18.5, "roll": -3.14, "pitch": 0.07, "yaw": 1.59}, "gripper": {"width": 0.9}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 12.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "stopped", "reflection": ""},
+    {"step": 7, "state": {"arm": {"x": 78.8, "y": -13.8, "z": 30.4, "roll": 3.07, "pitch": 0.09, "yaw": 1.59}, "gripper": {"width": 0.3}}, "action": {"arm": {"x": -2.1, "y": 35.5, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "reached", "reflection": ""},
+    {"step": 8, "state": {"arm": {"x": 76.6, "y": 21.7, "z": 30.4, "roll": 3.06, "pitch": 0.09, "yaw": 1.59}, "gripper": {"width": 0.3}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": -23.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "stopped", "reflection": ""},
+    {"step": 9, "state": {"arm": {"x": 76.9, "y": 21.8, "z": 7.7, "roll": 3.07, "pitch": 0.09, "yaw": 1.59}, "gripper": {"width": 0.3}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.8}}, "outcome": "done", "reflection": ""}
+  ]
+}

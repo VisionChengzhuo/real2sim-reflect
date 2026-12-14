@@ -1,0 +1,40 @@
+{
+  "sample": "invalid-truncated",
+  "scope": "diagnostic_excerpt",
+  "training_published": false,
+  "native_success": false,
+  "attempts": [
+    {
+      "stage": "tier0",
+      "result": "recovery_native_budget",
+      "executed": 18,
+      "first_input_tokens": 3384,
+      "first_decision": {"step": 0, "state": {"arm": {"x": 64.0, "y": 4.8, "z": 26.3, "roll": 3.13, "pitch": -0.04, "yaw": -0.01}, "gripper": {"width": 0.1}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": -20.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.8}}, "outcome": "stopped", "reflection": ""}
+    },
+    {
+      "stage": "hint",
+      "result": "recovery_native_budget",
+      "executed": 19,
+      "first_input_tokens": 3410,
+      "first_decision": {"step": 0, "state": {"arm": {"x": 64.0, "y": 4.8, "z": 26.3, "roll": 3.13, "pitch": -0.04, "yaw": -0.01}, "gripper": {"width": 0.1}}, "action": {"arm": {"x": 0.0, "y": 0.0, "z": -20.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.8}}, "outcome": "stopped", "reflection": ""}
+    }
+  ],
+  "hint_user_suffix": "Recovery suggestion: The silver-topped tomato sauce can is left of the gripper’s centerline in the wrist view.",
+  "task": "pick up the tomato sauce and place it in the basket",
+  "compression": {
+    "derived_from": "hint",
+    "last_executed": [
+      {"action": {"arm": {"x": 0.0, "y": 0.0, "z": 20.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "reached"},
+      {"action": {"arm": {"x": 4.0, "y": 0.0, "z": -22.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.8}}, "outcome": "reached"},
+      {"action": {"arm": {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": -7.8}}, "outcome": "reached"},
+      {"action": {"arm": {"x": 0.0, "y": 0.0, "z": 18.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}, "outcome": "budget"}
+    ],
+    "failed_end_state": {"arm": {"x": 65.5, "y": -10.3, "z": 18.2, "roll": 3.14, "pitch": -0.08, "yaw": 0.01}, "gripper": {"width": 0.2}},
+    "failed_views_matched": 2,
+    "validation": ["truncated", "truncated"],
+    "student_user_suffix": null,
+    "injected_on_decisions": 0
+  },
+  "successful_stage": null,
+  "quality_review": "invalid_memory"
+}
