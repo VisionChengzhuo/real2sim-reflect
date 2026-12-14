@@ -114,6 +114,8 @@ PYTHONPATH="$PWD/src:$PEAR_ROOT" python -m real2sim_reflect.report \
 
 ## 示例与代码同步
 
+[二轮成功与失败样例索引](examples/trajectories/sft2/review/more/README.md)汇总 T1 至 T4 共 128 个现场的结果，按失败类型对照 8 条成功示范、16 条拒收和 1 条暂缓轨迹，另列执行中止及反思不足的尝试。
+
 [二轮通过与拒收对照](examples/trajectories/sft2/review/README.md)列出 T4 各阶段入选数，可逐步对照失败反思和纠正动作。
 
 [SFT1 和 SFT2 轨迹示例](examples/trajectories/README.md)提供脱敏后的真实数据摘录。[第二轮飞轮](docs/flywheel.md)说明采集和监督行投影入口。

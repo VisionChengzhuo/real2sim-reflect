@@ -1,0 +1,38 @@
+{
+  "sample": "transport-zero",
+  "cohort": "T4",
+  "kind": "anchor",
+  "training_published": false,
+  "status": "astra_transport_failure",
+  "success": false,
+  "native_steps": 210,
+  "native_limit": 498,
+  "reflection_indices": [],
+  "sparse_reflection_ok": false,
+  "steps": [
+    {
+      "step": -4,
+      "state": {"arm": {"x": 68.1, "y": -21.2, "z": 22.5, "roll": -3.13, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.2}},
+      "action": {"arm": {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": -7.2}},
+      "outcome": "reached"
+    },
+    {
+      "step": -3,
+      "state": {"arm": {"x": 68.1, "y": -21.2, "z": 22.6, "roll": -3.13, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.4}},
+      "action": {"arm": {"x": 0.0, "y": 0.0, "z": 18.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}},
+      "outcome": "stopped"
+    },
+    {
+      "step": -2,
+      "state": {"arm": {"x": 68.2, "y": -21.2, "z": 40.6, "roll": -3.12, "pitch": 0.03, "yaw": 0.0}, "gripper": {"width": 0.1}},
+      "action": {"arm": {"x": 3.0, "y": 0.0, "z": -17.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.8}},
+      "outcome": "stopped"
+    },
+    {
+      "step": -1,
+      "state": {"arm": {"x": 70.9, "y": -21.1, "z": 23.4, "roll": -3.14, "pitch": -0.01, "yaw": 0.0}, "gripper": {"width": 7.8}},
+      "action": {"arm": {"x": 0.0, "y": 0.0, "z": -5.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}},
+      "outcome": "stopped"
+    }
+  ]
+}

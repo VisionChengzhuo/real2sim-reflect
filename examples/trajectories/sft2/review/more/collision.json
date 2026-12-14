@@ -1,0 +1,146 @@
+{
+  "sample": "collision",
+  "cohort": "T4",
+  "kind": "anchor",
+  "task": "put the wine bottle on the rack",
+  "terminal_success": true,
+  "quality_review": "reject",
+  "training_published": false,
+  "steps": [
+    {
+      "step": -4,
+      "state": {"arm": {"x": 40.8, "y": -4.7, "z": 3.6, "roll": -3.11, "pitch": -0.21, "yaw": 0.04}, "gripper": {"width": 0.4}},
+      "action": {"arm": {"x": 0.0, "y": 0.0, "z": 23.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}},
+      "outcome": "reached"
+    },
+    {
+      "step": -3,
+      "state": {"arm": {"x": 40.8, "y": -4.7, "z": 26.5, "roll": -3.11, "pitch": -0.2, "yaw": 0.04}, "gripper": {"width": 0.1}},
+      "action": {"arm": {"x": 0.0, "y": 0.0, "z": -23.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.8}},
+      "outcome": "stopped"
+    },
+    {
+      "step": -2,
+      "state": {"arm": {"x": 40.7, "y": -4.7, "z": 3.6, "roll": -3.13, "pitch": -0.17, "yaw": 0.04}, "gripper": {"width": 7.9}},
+      "action": {"arm": {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": -7.9}},
+      "outcome": "stopped"
+    },
+    {
+      "step": -1,
+      "state": {"arm": {"x": 40.7, "y": -4.4, "z": 3.7, "roll": -3.06, "pitch": -0.23, "yaw": 0.04}, "gripper": {"width": 0.4}},
+      "action": {"arm": {"x": 0.0, "y": 0.0, "z": 22.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}},
+      "outcome": "reached"
+    },
+    {
+      "step": 0,
+      "state": {"arm": {"x": 40.6, "y": -4.4, "z": 25.7, "roll": -3.06, "pitch": -0.22, "yaw": 0.04}, "gripper": {"width": 0.1}},
+      "reflection": "此前夹爪在酒瓶后侧略偏左，导致未夹住瓶身；空提后夹爪已闭合，相对酒瓶仍明显偏后、略偏左且偏高较多。立即前移、右移、下放、张开夹爪。",
+      "action": {"arm": {"x": 5.7, "y": -2.0, "z": -17.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.8}},
+      "outcome": "stopped"
+    },
+    {
+      "step": 1,
+      "state": {"arm": {"x": 46.5, "y": -5.1, "z": 10.6, "roll": 3.07, "pitch": -0.63, "yaw": 0.06}, "gripper": {"width": 8.0}},
+      "reflection": "",
+      "action": {"arm": {"x": -0.1, "y": -1.3, "z": 4.0, "roll": 0.1, "pitch": 0.6, "yaw": 0.0}, "gripper": {"width": 0.0}},
+      "outcome": "stopped"
+    },
+    {
+      "step": 2,
+      "state": {"arm": {"x": 28.1, "y": -4.6, "z": 7.2, "roll": 3.14, "pitch": -0.1, "yaw": 0.06}, "gripper": {"width": 8.0}},
+      "reflection": "",
+      "action": {"arm": {"x": 16.7, "y": -1.2, "z": 2.0, "roll": 0.0, "pitch": 0.1, "yaw": -0.4}, "gripper": {"width": 0.0}},
+      "outcome": "reached"
+    },
+    {
+      "step": 3,
+      "state": {"arm": {"x": 44.8, "y": -5.8, "z": 9.2, "roll": 3.14, "pitch": 0.01, "yaw": -0.34}, "gripper": {"width": 8.0}},
+      "reflection": "",
+      "action": {"arm": {"x": 0.1, "y": 0.0, "z": -8.2, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}},
+      "outcome": "stopped"
+    },
+    {
+      "step": 4,
+      "state": {"arm": {"x": 45.3, "y": -5.8, "z": 8.1, "roll": 3.13, "pitch": 0.0, "yaw": -0.39}, "gripper": {"width": 8.0}},
+      "reflection": "",
+      "action": {"arm": {"x": -3.0, "y": 1.2, "z": 3.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}},
+      "outcome": "reached"
+    },
+    {
+      "step": 5,
+      "state": {"arm": {"x": 42.4, "y": -4.6, "z": 11.0, "roll": 3.13, "pitch": -0.01, "yaw": -0.39}, "gripper": {"width": 8.0}},
+      "reflection": "",
+      "action": {"arm": {"x": 2.4, "y": -1.2, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}},
+      "outcome": "reached"
+    },
+    {
+      "step": 6,
+      "state": {"arm": {"x": 44.7, "y": -5.8, "z": 11.0, "roll": 3.13, "pitch": 0.0, "yaw": -0.39}, "gripper": {"width": 8.0}},
+      "reflection": "",
+      "action": {"arm": {"x": 0.1, "y": 0.0, "z": -10.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}},
+      "outcome": "stopped"
+    },
+    {
+      "step": 7,
+      "state": {"arm": {"x": 45.2, "y": -5.9, "z": 8.0, "roll": 3.12, "pitch": -0.01, "yaw": -0.43}, "gripper": {"width": 8.0}},
+      "reflection": "",
+      "action": {"arm": {"x": -2.8, "y": 1.2, "z": 4.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.4}, "gripper": {"width": 0.0}},
+      "outcome": "reached"
+    },
+    {
+      "step": 8,
+      "state": {"arm": {"x": 42.4, "y": -4.6, "z": 12.0, "roll": 3.12, "pitch": -0.01, "yaw": -0.03}, "gripper": {"width": 8.0}},
+      "reflection": "",
+      "action": {"arm": {"x": 2.4, "y": -1.1, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}},
+      "outcome": "reached"
+    },
+    {
+      "step": 9,
+      "state": {"arm": {"x": 44.8, "y": -5.7, "z": 12.0, "roll": 3.13, "pitch": -0.01, "yaw": -0.03}, "gripper": {"width": 8.0}},
+      "reflection": "",
+      "action": {"arm": {"x": 0.0, "y": 0.0, "z": -11.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}},
+      "outcome": "stopped"
+    },
+    {
+      "step": 10,
+      "state": {"arm": {"x": 45.2, "y": -5.7, "z": 8.0, "roll": 3.12, "pitch": -0.02, "yaw": -0.08}, "gripper": {"width": 8.0}},
+      "reflection": "",
+      "action": {"arm": {"x": -4.5, "y": 2.0, "z": 4.0, "roll": 0.0, "pitch": 0.0, "yaw": -0.3}, "gripper": {"width": 0.0}},
+      "outcome": "reached"
+    },
+    {
+      "step": 11,
+      "state": {"arm": {"x": 40.8, "y": -3.7, "z": 12.0, "roll": 3.11, "pitch": -0.03, "yaw": -0.37}, "gripper": {"width": 8.0}},
+      "reflection": "",
+      "action": {"arm": {"x": 0.0, "y": 0.0, "z": -10.8, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}},
+      "outcome": "reached"
+    },
+    {
+      "step": 12,
+      "state": {"arm": {"x": 40.7, "y": -3.7, "z": 1.2, "roll": 3.11, "pitch": -0.04, "yaw": -0.37}, "gripper": {"width": 8.0}},
+      "reflection": "",
+      "action": {"arm": {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": -7.8}},
+      "outcome": "reached"
+    },
+    {
+      "step": 13,
+      "state": {"arm": {"x": 40.7, "y": -3.8, "z": 1.3, "roll": 3.11, "pitch": -0.04, "yaw": -0.37}, "gripper": {"width": 4.5}},
+      "reflection": "",
+      "action": {"arm": {"x": 0.0, "y": 0.0, "z": 26.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}},
+      "outcome": "reached"
+    },
+    {
+      "step": 14,
+      "state": {"arm": {"x": 40.7, "y": -3.8, "z": 27.2, "roll": 3.11, "pitch": -0.03, "yaw": -0.37}, "gripper": {"width": 4.5}},
+      "reflection": "",
+      "action": {"arm": {"x": -0.4, "y": -9.7, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": -1.2}, "gripper": {"width": 0.0}},
+      "outcome": "reached"
+    },
+    {
+      "step": 15,
+      "state": {"arm": {"x": 40.3, "y": -13.5, "z": 27.2, "roll": 3.11, "pitch": -0.03, "yaw": -1.57}, "gripper": {"width": 4.5}},
+      "reflection": "",
+      "action": {"arm": {"x": 0.0, "y": -4.5, "z": -4.6, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}
+    }
+  ]
+}

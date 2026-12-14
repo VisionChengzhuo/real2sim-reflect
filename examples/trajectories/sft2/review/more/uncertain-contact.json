@@ -1,0 +1,89 @@
+{
+  "sample": "uncertain-contact",
+  "cohort": "T4",
+  "kind": "anchor",
+  "training_published": false,
+  "status": "uncertain_rim_contact",
+  "success": false,
+  "native_steps": 389,
+  "native_limit": 575,
+  "reflection_indices": [
+    0
+  ],
+  "sparse_reflection_ok": true,
+  "steps": [
+    {
+      "step": -4,
+      "state": {"arm": {"x": 67.0, "y": -17.6, "z": 22.6, "roll": -3.12, "pitch": 0.03, "yaw": 0.0}, "gripper": {"width": 0.4}},
+      "action": {"arm": {"x": 0.0, "y": 0.0, "z": -10.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.4}},
+      "outcome": "stopped"
+    },
+    {
+      "step": -3,
+      "state": {"arm": {"x": 67.0, "y": -17.7, "z": 22.6, "roll": -3.12, "pitch": 0.04, "yaw": 0.0}, "gripper": {"width": 7.4}},
+      "action": {"arm": {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": -7.4}},
+      "outcome": "reached"
+    },
+    {
+      "step": -2,
+      "state": {"arm": {"x": 67.0, "y": -17.7, "z": 22.6, "roll": -3.12, "pitch": 0.04, "yaw": 0.0}, "gripper": {"width": 0.4}},
+      "action": {"arm": {"x": 0.0, "y": 0.0, "z": -10.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.4}},
+      "outcome": "stopped"
+    },
+    {
+      "step": -1,
+      "state": {"arm": {"x": 67.1, "y": -17.8, "z": 22.7, "roll": -3.12, "pitch": 0.04, "yaw": 0.0}, "gripper": {"width": 7.3}},
+      "action": {"arm": {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": -7.3}},
+      "outcome": "reached"
+    },
+    {
+      "step": 0,
+      "state": {"arm": {"x": 67.1, "y": -17.8, "z": 22.7, "roll": -3.12, "pitch": 0.04, "yaw": 0.0}, "gripper": {"width": 0.4}},
+      "action": {"arm": {"x": -10.9, "y": 13.7, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.4}},
+      "outcome": "reached",
+      "reflection": "此前下放受阻，闭合时碗沿不在两指之间，导致未抓住黑碗；当前夹爪已闭合，仍在黑碗前方偏右。立即后移、左移、张开夹爪。"
+    },
+    {
+      "step": 1,
+      "state": {"arm": {"x": 56.2, "y": -4.1, "z": 22.7, "roll": -3.12, "pitch": 0.04, "yaw": 0.0}, "gripper": {"width": 7.8}},
+      "action": {"arm": {"x": 0.1, "y": 9.0, "z": -14.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}},
+      "outcome": "reached",
+      "reflection": null
+    },
+    {
+      "step": 2,
+      "state": {"arm": {"x": 56.2, "y": 4.9, "z": 8.8, "roll": -3.12, "pitch": 0.04, "yaw": 0.0}, "gripper": {"width": 7.9}},
+      "action": {"arm": {"x": 0.0, "y": 0.0, "z": -6.8, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}},
+      "outcome": "reached",
+      "reflection": null
+    },
+    {
+      "step": 3,
+      "state": {"arm": {"x": 56.2, "y": 4.9, "z": 2.1, "roll": -3.12, "pitch": 0.03, "yaw": 0.0}, "gripper": {"width": 7.9}},
+      "action": {"arm": {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": -7.4}},
+      "outcome": "reached",
+      "reflection": null
+    },
+    {
+      "step": 4,
+      "state": {"arm": {"x": 56.2, "y": 4.9, "z": 2.1, "roll": -3.12, "pitch": 0.03, "yaw": 0.0}, "gripper": {"width": 0.8}},
+      "action": {"arm": {"x": 0.0, "y": 0.0, "z": 27.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}},
+      "outcome": "reached",
+      "reflection": null
+    },
+    {
+      "step": 5,
+      "state": {"arm": {"x": 56.2, "y": 4.9, "z": 29.0, "roll": -3.12, "pitch": 0.04, "yaw": 0.0}, "gripper": {"width": 0.6}},
+      "action": {"arm": {"x": 12.0, "y": -25.6, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}},
+      "outcome": "reached",
+      "reflection": null
+    },
+    {
+      "step": 6,
+      "state": {"arm": {"x": 68.3, "y": -20.6, "z": 29.0, "roll": -3.12, "pitch": 0.03, "yaw": 0.0}, "gripper": {"width": 0.5}},
+      "action": {"arm": {"x": -0.1, "y": -0.4, "z": -6.9, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}},
+      "outcome": "stopped",
+      "reflection": null
+    }
+  ]
+}

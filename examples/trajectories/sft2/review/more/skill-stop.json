@@ -1,0 +1,8 @@
+{
+  "sample": "skill-stop",
+  "cohort": "T1",
+  "kind": "anchor",
+  "status": "student_skill_invalid",
+  "requests": 43,
+  "training_published": false
+}

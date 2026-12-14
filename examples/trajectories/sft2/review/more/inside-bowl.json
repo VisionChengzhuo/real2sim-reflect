@@ -1,0 +1,83 @@
+{
+  "sample": "inside-bowl",
+  "cohort": "T1",
+  "kind": "anchor",
+  "task": "pick up the black bowl next to the plate and place it on the plate",
+  "terminal_success": true,
+  "quality_review": "reject",
+  "training_published": false,
+  "steps": [
+    {
+      "step": -4,
+      "state": {"arm": {"x": 65.5, "y": 15.2, "z": 13.9, "roll": 3.14, "pitch": -0.05, "yaw": 0.0}, "gripper": {"width": 0.2}},
+      "action": {"arm": {"x": 1.0, "y": 0.0, "z": -10.5, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.6}},
+      "outcome": "reached"
+    },
+    {
+      "step": -3,
+      "state": {"arm": {"x": 66.5, "y": 15.2, "z": 3.5, "roll": 3.14, "pitch": -0.05, "yaw": 0.0}, "gripper": {"width": 7.6}},
+      "action": {"arm": {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": -7.6}},
+      "outcome": "reached"
+    },
+    {
+      "step": -2,
+      "state": {"arm": {"x": 66.5, "y": 15.2, "z": 3.5, "roll": 3.14, "pitch": -0.05, "yaw": 0.0}, "gripper": {"width": 0.4}},
+      "action": {"arm": {"x": 0.0, "y": 0.0, "z": 10.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}},
+      "outcome": "reached"
+    },
+    {
+      "step": -1,
+      "state": {"arm": {"x": 66.5, "y": 15.2, "z": 13.4, "roll": 3.14, "pitch": -0.05, "yaw": 0.0}, "gripper": {"width": 0.2}},
+      "action": {"arm": {"x": 1.0, "y": 0.0, "z": -10.5, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.6}},
+      "outcome": "reached"
+    },
+    {
+      "step": 0,
+      "state": {"arm": {"x": 67.5, "y": 15.2, "z": 2.9, "roll": 3.14, "pitch": -0.05, "yaw": 0.0}, "gripper": {"width": 7.6}},
+      "reflection": "夹爪相对黑碗明显偏前且明显偏右，导致此前闭合时未抓住黑碗，当前夹爪全开。立即后移、左移。",
+      "action": {"arm": {"x": -3.3, "y": 15.4, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}},
+      "outcome": "reached"
+    },
+    {
+      "step": 1,
+      "state": {"arm": {"x": 64.3, "y": 30.5, "z": 3.0, "roll": 3.13, "pitch": -0.05, "yaw": 0.0}, "gripper": {"width": 7.7}},
+      "reflection": "",
+      "action": {"arm": {"x": -0.8, "y": 11.0, "z": 8.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}},
+      "outcome": "stopped"
+    },
+    {
+      "step": 2,
+      "state": {"arm": {"x": 63.6, "y": 41.6, "z": 11.0, "roll": 3.11, "pitch": -0.02, "yaw": 0.0}, "gripper": {"width": 7.9}},
+      "reflection": "",
+      "action": {"arm": {"x": -0.5, "y": 1.5, "z": -10.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}},
+      "outcome": "stopped"
+    },
+    {
+      "step": 3,
+      "state": {"arm": {"x": 63.9, "y": 43.6, "z": 3.2, "roll": 3.08, "pitch": 0.02, "yaw": 0.0}, "gripper": {"width": 7.7}},
+      "reflection": "",
+      "action": {"arm": {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": -7.6}},
+      "outcome": "stopped"
+    },
+    {
+      "step": 4,
+      "state": {"arm": {"x": 64.2, "y": 44.0, "z": 3.6, "roll": 3.04, "pitch": 0.07, "yaw": 0.0}, "gripper": {"width": 0.4}},
+      "reflection": "夹爪相对黑碗略偏前、略偏左，已闭合却未夹住黑碗，导致无法提起。立即后移、右移、张开夹爪。",
+      "action": {"arm": {"x": -1.1, "y": -2.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.6}},
+      "outcome": "stopped"
+    },
+    {
+      "step": 5,
+      "state": {"arm": {"x": 63.2, "y": 42.1, "z": 3.6, "roll": 3.02, "pitch": 0.1, "yaw": -0.01}, "gripper": {"width": 6.6}},
+      "reflection": "",
+      "action": {"arm": {"x": -0.2, "y": -4.5, "z": 6.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.6}},
+      "outcome": "stopped"
+    },
+    {
+      "step": 6,
+      "state": {"arm": {"x": 62.7, "y": 37.5, "z": 9.5, "roll": 3.05, "pitch": 0.07, "yaw": 0.0}, "gripper": {"width": 6.7}},
+      "reflection": "",
+      "action": {"arm": {"x": 9.8, "y": -18.9, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "sample": "one-finger",
+  "cohort": "T1",
+  "kind": "anchor",
+  "task": "open the middle drawer of the cabinet",
+  "terminal_success": true,
+  "quality_review": "hold",
+  "training_published": false,
+  "steps": [
+    {
+      "step": -4,
+      "state": {"arm": {"x": 56.2, "y": -14.1, "z": 12.2, "roll": 1.54, "pitch": -0.04, "yaw": 0.0}, "gripper": {"width": 0.4}},
+      "action": {"arm": {"x": 0.0, "y": 18.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}},
+      "outcome": "reached"
+    },
+    {
+      "step": -3,
+      "state": {"arm": {"x": 56.2, "y": 3.9, "z": 12.2, "roll": 1.54, "pitch": -0.04, "yaw": -0.01}, "gripper": {"width": 0.2}},
+      "action": {"arm": {"x": 0.0, "y": -18.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.7}},
+      "outcome": "reached"
+    },
+    {
+      "step": -2,
+      "state": {"arm": {"x": 56.2, "y": -14.1, "z": 12.2, "roll": 1.54, "pitch": -0.04, "yaw": -0.01}, "gripper": {"width": 7.8}},
+      "action": {"arm": {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": -7.8}},
+      "outcome": "reached"
+    },
+    {
+      "step": -1,
+      "state": {"arm": {"x": 56.2, "y": -14.1, "z": 12.2, "roll": 1.54, "pitch": -0.04, "yaw": -0.01}, "gripper": {"width": 0.4}},
+      "action": {"arm": {"x": 0.0, "y": 18.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}},
+      "outcome": "reached"
+    },
+    {
+      "step": 0,
+      "state": {"arm": {"x": 56.2, "y": 3.9, "z": 12.2, "roll": 1.53, "pitch": -0.04, "yaw": -0.01}, "gripper": {"width": 0.2}},
+      "reflection": "夹爪相对中层抽屉把手明显偏后、偏左且略偏高，已闭合却未夹住把手，导致回拉时未能打开抽屉。立即前移、右移、下放、张开夹爪。",
+      "action": {"arm": {"x": 11.9, "y": -28.9, "z": -1.2, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.8}},
+      "outcome": "stopped"
+    },
+    {
+      "step": 1,
+      "state": {"arm": {"x": 68.1, "y": -15.3, "z": 10.4, "roll": 1.55, "pitch": -0.04, "yaw": -0.01}, "gripper": {"width": 7.2}},
+      "reflection": "",
+      "action": {"arm": {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": -7.8}},
+      "outcome": "reached"
+    },
+    {
+      "step": 2,
+      "state": {"arm": {"x": 68.1, "y": -15.2, "z": 10.2, "roll": 1.55, "pitch": -0.04, "yaw": -0.01}, "gripper": {"width": 4.1}},
+      "reflection": "",
+      "action": {"arm": {"x": 0.0, "y": 18.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}}
+    }
+  ]
+}
