@@ -1,5 +1,7 @@
 # SFT2 二轮轨迹示例
 
+[同一句 Skill 遇到相反的纠偏方向](skill-transfer/README.md)对照 32 个起点的四组学生实测、教师原始纠偏和两种上下文压缩方法。
+
 [从教师接管到可复查的 Skill](teacher-skills/README.md)展示如何确认关键动作、折叠重复尝试、检查终局，再把经验写给下一次重试。
 
 [学生真实重试的 20 份摘录与反例](recovery/README.md)保留当时的注入内容与成功路径。

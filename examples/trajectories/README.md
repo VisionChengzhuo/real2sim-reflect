@@ -1,5 +1,7 @@
 # 脱敏轨迹示例
 
+[同一句 Skill 遇到相反的纠偏方向](sft2/skill-transfer/README.md)对照 32 个起点的四组学生实测、教师原始纠偏和两种上下文压缩方法。
+
 [教师接管后的十二份 Skill](sft2/teacher-skills/README.md)重点对照短反思、纠偏方向和上下文折叠。另有[学生原始重试与反例](sft2/recovery/README.md)，按成功路径检查实际注入的内容。
 
 - [SFT1](sft1/README.md)包含 E78 NoVQA 正式训练输入中的两条完整动作序列。
