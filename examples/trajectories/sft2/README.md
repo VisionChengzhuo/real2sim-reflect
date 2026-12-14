@@ -1,5 +1,7 @@
 # SFT2 二轮轨迹示例
 
+[四条冻结动作补标与 Skill](recovered-skills/README.md)从奶酪盒第二次滑脱讲起。可以对比原回复、补标和动作，逐步回放上下文为何折叠或保留。
+
 [同一句 Skill 遇到相反的纠偏方向](skill-transfer/README.md)对照 32 个起点的四组学生实测、教师原始纠偏和两种上下文压缩方法。
 
 [从教师接管到可复查的 Skill](teacher-skills/README.md)展示如何确认关键动作、折叠重复尝试、检查终局，再把经验写给下一次重试。

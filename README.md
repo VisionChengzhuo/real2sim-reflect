@@ -114,6 +114,8 @@ PYTHONPATH="$PWD/src:$PEAR_ROOT" python -m real2sim_reflect.report \
 
 ## 示例与代码同步
 
+[原动作补标与 Skill 回放](examples/trajectories/sft2/recovered-skills/README.md)对照学生旧记忆、教师纠偏与事后提炼的 Skill，展示哪两步可以省去，以及腕视变化何时会阻止压缩。
+
 [同一句 Skill 遇到相反的纠偏方向](examples/trajectories/sft2/skill-transfer/README.md)对照 32 个起点的四组学生实测、教师原始纠偏和两种上下文压缩方法。
 
 [教师接管后，学生下次该记住什么](examples/trajectories/sft2/teacher-skills/README.md)用十二条真实轨迹演示关键步短反思、双视角重复检查、上下文压缩和 Skill 改写。

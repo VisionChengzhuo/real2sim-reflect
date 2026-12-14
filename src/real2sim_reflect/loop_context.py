@@ -5,6 +5,7 @@ two zero-based observation indices. None, a veto or a missing view keeps the
 block. Index i+1 is the observation *after* action i. No later index is read.
 """
 
+import math
 from copy import deepcopy
 from dataclasses import dataclass
 
@@ -13,6 +14,14 @@ from PIL import Image, ImageChops, ImageStat
 from .io import check
 from .protocol import state
 from .teacher_skill import RETRYABLE, CycleDetector, _row, _same_start, _same_transition
+
+
+def translation_shortfall(row, after):
+    """Reproduce the recorded translation shortfall signal. A stop alone is insufficient."""
+    delta = row["action"]["arm"]
+    progress = sum((after["arm"][k] - row["state"]["arm"][k]) * delta[k] for k in "xyz")
+    length = math.sqrt(sum(delta[k] ** 2 for k in "xyz"))
+    return row["outcome"] == "stopped" and length >= 4 and progress < 0.45 * length**2
 
 
 def thumbnail(image):

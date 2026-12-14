@@ -5,7 +5,7 @@ from pathlib import Path
 
 from .flywheel import load_tokenizer
 from .io import check, read
-from .loop_context import RollingContext
+from .loop_context import RollingContext, translation_shortfall
 from .protocol import public
 from .teacher_skill import Lesson, check_takeover, count_tokens, fingerprint
 
@@ -23,11 +23,14 @@ def _observe(rows, record, end):
             scores[i, j] = pair[2]
         return scores[i, j]
 
+    policy = record.get("protection")
+    check(policy in (None, "shortfall-v1"), "unknown stall guard")
     context = RollingContext(compare)
     for i, row in enumerate(rows[:end]):
         seen = i + 1
         obs = rows[seen]["state"] if seen < len(rows) else record["terminal"]
-        context.push(row, obs)
+        critical = policy == "shortfall-v1" and translation_shortfall(row, obs)
+        context.push(row, obs, critical=critical)
     return context, comparisons
 
 
@@ -42,6 +45,8 @@ def replay_attempt(attempt, record):
     rows = attempt["steps"]
     context, comparisons = _observe(rows, record, len(rows))
     summary = context.finish(attempt["status"])
+    if record.get("protection") == "shortfall-v1":
+        check(sorted(context.protected) == record["protected"], "critical step mismatch")
     check(next(comparisons, None) is None, "unused camera evidence")
     for key in ("executed", "events", "retained", "omitted"):
         check(summary[key] == record[key], "compression changed")

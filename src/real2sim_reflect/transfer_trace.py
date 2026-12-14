@@ -5,14 +5,13 @@ No image classifier, rollout, teacher call, approval or training export is perfo
 """
 
 import argparse
-import math
 from difflib import unified_diff
 from pathlib import Path
 
 from .active_context import compact_request
 from .flywheel import load_tokenizer
 from .io import check, read
-from .loop_context import RollingContext
+from .loop_context import RollingContext, translation_shortfall
 from .protocol import canonical, packet, public, state
 from .repeat_text import compact_references, expand_references
 from .teacher_skill import Lesson, alignment, count_tokens
@@ -38,14 +37,6 @@ def select_lesson(rules, visible):
     return matches[0]
 
 
-def _blocked(row, after):
-    """Reproduce the recorded translation shortfall signal. A stop alone is insufficient."""
-    delta = row["action"]["arm"]
-    progress = sum((after["arm"][k] - row["state"]["arm"][k]) * delta[k] for k in "xyz")
-    length = math.sqrt(sum(delta[k] ** 2 for k in "xyz"))
-    return row["outcome"] == "stopped" and length >= 4 and progress < 0.45 * length**2
-
-
 def _restore(window):
     """Replay six already executed rows. Never synthesize scores for a missing view."""
     end = window["after"]
@@ -64,7 +55,7 @@ def _restore(window):
     for i, row in enumerate(rows):
         check(row["outcome"] in ("reached", "stopped"), "continuation after terminal")
         after = rows[i + 1]["state"] if i < 5 else window["current"]
-        ctx.push(row, after, critical=_blocked(row, after))
+        ctx.push(row, after, critical=translation_shortfall(row, after))
     return ctx, offset
 
 
