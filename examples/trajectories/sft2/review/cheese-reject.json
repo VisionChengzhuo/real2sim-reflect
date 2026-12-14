@@ -1,0 +1,181 @@
+{
+  "sample": "cheese-reject",
+  "cohort": "T4",
+  "kind": "perturbed",
+  "task": "put the cream cheese in the bowl",
+  "terminal_success": true,
+  "quality_review": "reject",
+  "training_published": false,
+  "steps": [
+    {
+      "step": -4,
+      "state": {"arm": {"x": 70.9, "y": -1.5, "z": 10.7, "roll": -3.14, "pitch": -0.04, "yaw": 0.01}, "gripper": {"width": 7.6}},
+      "action": {"arm": {"x": -1.0, "y": 0.0, "z": -6.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}},
+      "outcome": "stopped"
+    },
+    {
+      "step": -3,
+      "state": {"arm": {"x": 70.8, "y": -1.5, "z": 9.9, "roll": -3.14, "pitch": -0.05, "yaw": 0.01}, "gripper": {"width": 7.7}},
+      "action": {"arm": {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": -7.7}},
+      "outcome": "stopped"
+    },
+    {
+      "step": -2,
+      "state": {"arm": {"x": 71.3, "y": -1.6, "z": 10.6, "roll": 3.14, "pitch": -0.05, "yaw": 0.01}, "gripper": {"width": 0.3}},
+      "action": {"arm": {"x": 0.0, "y": 0.0, "z": 10.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}},
+      "outcome": "reached"
+    },
+    {
+      "step": -1,
+      "state": {"arm": {"x": 71.3, "y": -1.6, "z": 20.5, "roll": 3.14, "pitch": -0.05, "yaw": 0.01}, "gripper": {"width": 0.2}},
+      "action": {"arm": {"x": 0.0, "y": 0.0, "z": -10.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.6}},
+      "outcome": "reached"
+    },
+    {
+      "step": 0,
+      "state": {"arm": {"x": 71.3, "y": -1.6, "z": 10.5, "roll": 3.14, "pitch": -0.05, "yaw": 0.01}, "gripper": {"width": 7.6}},
+      "reflection": "奶油奶酪受扰后移位，夹爪全开，相对奶油奶酪明显偏后、偏左且偏高，未对准抓取点，导致抓取未成。立即前移、右移。",
+      "action": {"arm": {"x": 4.3, "y": -9.6, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}},
+      "outcome": "stopped"
+    },
+    {
+      "step": 1,
+      "state": {"arm": {"x": 75.9, "y": -6.2, "z": 10.7, "roll": -3.14, "pitch": -0.05, "yaw": 0.02}, "gripper": {"width": 8.0}},
+      "reflection": "",
+      "action": {"arm": {"x": 0.0, "y": 0.0, "z": 8.0, "roll": 0.0, "pitch": 0.0, "yaw": 1.1}, "gripper": {"width": 0.0}},
+      "outcome": "reached"
+    },
+    {
+      "step": 2,
+      "state": {"arm": {"x": 76.0, "y": -6.2, "z": 18.7, "roll": -3.13, "pitch": -0.05, "yaw": 1.12}, "gripper": {"width": 8.0}},
+      "reflection": "",
+      "action": {"arm": {"x": -0.1, "y": -5.0, "z": -10.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}},
+      "outcome": "stopped"
+    },
+    {
+      "step": 3,
+      "state": {"arm": {"x": 76.3, "y": -10.6, "z": 9.3, "roll": -3.12, "pitch": -0.04, "yaw": 1.12}, "gripper": {"width": 8.0}},
+      "reflection": "",
+      "action": {"arm": {"x": -0.8, "y": 1.1, "z": 3.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.5}, "gripper": {"width": 0.0}},
+      "outcome": "reached"
+    },
+    {
+      "step": 4,
+      "state": {"arm": {"x": 75.5, "y": -9.4, "z": 12.3, "roll": -3.13, "pitch": -0.04, "yaw": 1.62}, "gripper": {"width": 8.0}},
+      "reflection": "",
+      "action": {"arm": {"x": 0.4, "y": -1.7, "z": -5.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}},
+      "outcome": "stopped"
+    },
+    {
+      "step": 5,
+      "state": {"arm": {"x": 76.3, "y": -9.9, "z": 7.9, "roll": -3.1, "pitch": -0.06, "yaw": 1.62}, "gripper": {"width": 8.0}},
+      "reflection": "",
+      "action": {"arm": {"x": 0.4, "y": 1.0, "z": 3.0, "roll": 0.0, "pitch": 0.4, "yaw": -0.3}, "gripper": {"width": 0.0}},
+      "outcome": "reached"
+    },
+    {
+      "step": 6,
+      "state": {"arm": {"x": 76.7, "y": -8.8, "z": 10.9, "roll": -3.09, "pitch": 0.34, "yaw": 1.32}, "gripper": {"width": 8.0}},
+      "reflection": "",
+      "action": {"arm": {"x": -0.8, "y": -2.4, "z": -4.1, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}},
+      "outcome": "stopped"
+    },
+    {
+      "step": 7,
+      "state": {"arm": {"x": 76.1, "y": -11.2, "z": 6.9, "roll": -3.06, "pitch": 0.35, "yaw": 1.32}, "gripper": {"width": 8.0}},
+      "reflection": "",
+      "action": {"arm": {"x": -0.2, "y": 0.0, "z": -6.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}},
+      "outcome": "reached"
+    },
+    {
+      "step": 8,
+      "state": {"arm": {"x": 75.8, "y": -11.2, "z": 1.0, "roll": -3.07, "pitch": 0.35, "yaw": 1.32}, "gripper": {"width": 8.0}},
+      "reflection": "",
+      "action": {"arm": {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": -7.7}},
+      "outcome": "reached"
+    },
+    {
+      "step": 9,
+      "state": {"arm": {"x": 75.9, "y": -11.2, "z": 0.9, "roll": -3.06, "pitch": 0.35, "yaw": 1.32}, "gripper": {"width": 4.8}},
+      "reflection": "",
+      "action": {"arm": {"x": 0.0, "y": 0.0, "z": 12.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}},
+      "outcome": "stopped"
+    },
+    {
+      "step": 10,
+      "state": {"arm": {"x": 76.1, "y": -11.2, "z": 12.9, "roll": -3.01, "pitch": 0.36, "yaw": 1.32}, "gripper": {"width": 0.2}},
+      "reflection": "奶油奶酪已滑脱，夹爪已闭合，相对抓取点略偏前、略偏右且明显偏高，无法重新夹住奶酪。立即后移、左移、下放、张开夹爪。",
+      "action": {"arm": {"x": -1.3, "y": 0.7, "z": -6.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.7}},
+      "outcome": "stopped"
+    },
+    {
+      "step": 11,
+      "state": {"arm": {"x": 75.0, "y": -10.5, "z": 6.9, "roll": -2.97, "pitch": 0.37, "yaw": 1.33}, "gripper": {"width": 7.6}},
+      "reflection": "",
+      "action": {"arm": {"x": -0.2, "y": 0.0, "z": -5.8, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}},
+      "outcome": "stopped"
+    },
+    {
+      "step": 12,
+      "state": {"arm": {"x": 74.7, "y": -10.5, "z": 1.1, "roll": -2.99, "pitch": 0.37, "yaw": 1.33}, "gripper": {"width": 7.8}},
+      "reflection": "",
+      "action": {"arm": {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": -7.7}},
+      "outcome": "reached"
+    },
+    {
+      "step": 13,
+      "state": {"arm": {"x": 74.7, "y": -10.5, "z": 1.1, "roll": -2.99, "pitch": 0.36, "yaw": 1.33}, "gripper": {"width": 4.2}},
+      "reflection": "",
+      "action": {"arm": {"x": 0.0, "y": 0.0, "z": 10.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}},
+      "outcome": "stopped"
+    },
+    {
+      "step": 14,
+      "state": {"arm": {"x": 74.8, "y": -10.5, "z": 11.1, "roll": -2.96, "pitch": 0.37, "yaw": 1.33}, "gripper": {"width": 0.2}},
+      "reflection": "奶油奶酪已从夹爪中滑脱，夹爪已闭合且相对奶油奶酪明显偏高，无法重新夹住。立即下放、张开夹爪。",
+      "action": {"arm": {"x": 0.0, "y": 0.0, "z": -4.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.7}},
+      "outcome": "stopped"
+    },
+    {
+      "step": 15,
+      "state": {"arm": {"x": 74.4, "y": -10.5, "z": 7.1, "roll": -3.03, "pitch": 0.35, "yaw": 1.32}, "gripper": {"width": 7.6}},
+      "reflection": "",
+      "action": {"arm": {"x": -0.3, "y": 0.6, "z": -5.8, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}},
+      "outcome": "reached"
+    },
+    {
+      "step": 16,
+      "state": {"arm": {"x": 74.1, "y": -9.9, "z": 1.4, "roll": -3.05, "pitch": 0.35, "yaw": 1.32}, "gripper": {"width": 7.8}},
+      "reflection": "",
+      "action": {"arm": {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": -7.7}},
+      "outcome": "reached"
+    },
+    {
+      "step": 17,
+      "state": {"arm": {"x": 74.1, "y": -9.9, "z": 1.4, "roll": -3.04, "pitch": 0.35, "yaw": 1.32}, "gripper": {"width": 4.4}},
+      "reflection": "",
+      "action": {"arm": {"x": 0.0, "y": 0.0, "z": 9.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}},
+      "outcome": "stopped"
+    },
+    {
+      "step": 18,
+      "state": {"arm": {"x": 74.7, "y": -9.8, "z": 10.8, "roll": -3.01, "pitch": 0.36, "yaw": 1.33}, "gripper": {"width": 4.2}},
+      "reflection": "",
+      "action": {"arm": {"x": -4.4, "y": 12.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}},
+      "outcome": "stopped"
+    },
+    {
+      "step": 19,
+      "state": {"arm": {"x": 72.6, "y": 2.6, "z": 11.4, "roll": -2.94, "pitch": 0.39, "yaw": 1.33}, "gripper": {"width": 4.2}},
+      "reflection": "",
+      "action": {"arm": {"x": -2.2, "y": -0.5, "z": -5.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 0.0}},
+      "outcome": "stopped"
+    },
+    {
+      "step": 20,
+      "state": {"arm": {"x": 71.3, "y": 2.3, "z": 6.8, "roll": -2.89, "pitch": 0.41, "yaw": 1.34}, "gripper": {"width": 4.2}},
+      "reflection": "",
+      "action": {"arm": {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.7}}
+    }
+  ]
+}

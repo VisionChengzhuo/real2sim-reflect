@@ -1,0 +1,24 @@
+{
+  "sample": "count-reject",
+  "cohort": "T4",
+  "kind": "perturbed",
+  "training_published": false,
+  "attempts": [
+    {
+      "status": "terminal",
+      "success": true,
+      "reflection_indices": [
+        0
+      ],
+      "sparse_reflection_ok": false
+    },
+    {
+      "status": "terminal",
+      "success": true,
+      "reflection_indices": [
+        0
+      ],
+      "sparse_reflection_ok": false
+    }
+  ]
+}

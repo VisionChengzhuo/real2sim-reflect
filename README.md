@@ -114,6 +114,8 @@ PYTHONPATH="$PWD/src:$PEAR_ROOT" python -m real2sim_reflect.report \
 
 ## 示例与代码同步
 
+[二轮通过与拒收对照](examples/trajectories/sft2/review/README.md)列出 T4 各阶段入选数，可逐步对照失败反思和纠正动作。
+
 [SFT1 和 SFT2 轨迹示例](examples/trajectories/README.md)提供脱敏后的真实数据摘录。[第二轮飞轮](docs/flywheel.md)说明采集和监督行投影入口。
 
 跟随验证结果按[公开同步流程](docs/public-sync.md)更新代码和示例。完整权重、图像、题单、原始轨迹、评测回执、日志、机器清单与凭据留在运行环境。
