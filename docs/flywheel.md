@@ -1,5 +1,7 @@
 # 第二轮数据飞轮
 
+最新 Phase-1 全波次数据总账、27B 加速消融与 Phase-2 扩产进展见[二阶段数据飞轮与 27B 加速并线进展（2026-12-15）](stage2-round2-progress-20261215.md)，精选脱敏高质量样例见[2026-12-15 Phase-1 精选样例](../examples/trajectories/sft2/round2-progress-20261215/README.md)。
+
 [同一句 Skill 遇到相反的纠偏方向](../examples/trajectories/sft2/skill-transfer/README.md)对照 32 个起点的四组学生实测、教师原始纠偏和两种上下文压缩方法。
 
 [教师接管后的十二份 Skill](../examples/trajectories/sft2/teacher-skills/README.md)对照学生失败、接管时的短反思和终局之后提炼的经验。要核对旧版重试时学生实际读到了什么，参见[学生重试记录与反例](../examples/trajectories/sft2/recovery/README.md)。下文的 288 步预算和正文长度校验属于第一波实现。

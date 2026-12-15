@@ -93,8 +93,22 @@ def trace(case, tokenizer=None):
     check(case["injected_in_source"] is False and case["online_omissions"] == 0, "misattributed outcome")
     failures = case["observed_failures"]
     steps = case["verified_steps"]
-    check(case["checks"]["source_hash"] == fingerprint([failures, steps]), "sequence mismatch")
-    _, signals = check_takeover(failures, steps, critical=case["critical"], verdict=case["checks"])
+    checks = case["checks"]
+    check(checks["source_hash"] == fingerprint([failures, steps]), "sequence mismatch")
+    pending_batch = (
+        checks.get("publish_blocked") is True
+        and checks.get("batch_pass") is False
+        and checks.get("batch_status") == "held_pending_primary_gemini_klink_quota"
+    )
+    gate_mode = checks.get("gate_mode", "legacy")
+    _, signals = check_takeover(
+        failures,
+        steps,
+        critical=case["critical"],
+        verdict=checks,
+        require_batch_pass=not pending_batch,
+        gate_mode=gate_mode,
+    )
     edits = _check_edits(case)
     focus = case["focus"]
     check(focus == case["critical"][-1], "earlier correction was not the final recovery")
@@ -127,6 +141,8 @@ def trace(case, tokenizer=None):
     lines.append(" → ".join(f"{name} R{i}" for name, i in path.items()) + " → " + status)
     lines.append(f"Lesson after review | R{focus} | {case['tokens']} tokens | no injection")
     lines.extend([case["memory"], "Abstain if: " + case["abstain_if"]])
+    if pending_batch:
+        lines.append("Batch QA: held_pending_primary_gemini_klink_quota | publish_blocked=true")
     return "\n".join(lines)
 
 

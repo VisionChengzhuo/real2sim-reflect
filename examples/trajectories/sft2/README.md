@@ -1,5 +1,7 @@
 # SFT2 二轮轨迹示例
 
+[2026-12-15 Phase-1 高质量短返时成功样例](round2-progress-20261215/README.md)精选 4 条通过严标次级 QA `individual_pass`、主动松爪脱离且零旁物位移的脱敏样例（含 §6.4 救回短返时扰动轨与离线双视角折叠复算，均标 `未入训 / publish_blocked=true`）。
+
 [四条冻结动作补标与 Skill](recovered-skills/README.md)从奶酪盒第二次滑脱讲起。可以对比原回复、补标和动作，逐步回放上下文为何折叠或保留。
 
 [同一句 Skill 遇到相反的纠偏方向](skill-transfer/README.md)对照 32 个起点的四组学生实测、教师原始纠偏和两种上下文压缩方法。

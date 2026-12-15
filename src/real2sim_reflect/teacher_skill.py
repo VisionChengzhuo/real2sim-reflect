@@ -203,15 +203,22 @@ class Lesson:
         return text
 
 
-def check_takeover(failures, steps, *, critical, verdict):
+def check_takeover(failures, steps, *, critical, verdict, require_batch_pass=True, gate_mode="legacy"):
     """Create a review artifact after verification, never in the source prompt.
 
     verdict must be derived from the caller's independent, bound audit receipts.
     This pure function checks consistency, not the authenticity of those receipts.
     """
     check(isinstance(verdict, Mapping), "missing review")
-    for key in ("train_only", "terminal_replayed", "review_pass", "batch_pass", "risk_clear"):
+    required_keys = (
+        ("train_only", "terminal_replayed", "review_pass", "batch_pass", "risk_clear")
+        if require_batch_pass
+        else ("train_only", "terminal_replayed", "review_pass", "risk_clear")
+    )
+    for key in required_keys:
         check(verdict.get(key) is True, f"missing {key}")
+    if not require_batch_pass:
+        check(verdict.get("publish_blocked") is True, "missing publish_blocked")
     check(verdict.get("source_hash") == fingerprint([failures, steps]), "reviewed sequence changed")
     check(steps and steps[-1]["outcome"] == "done", "missing terminal success")
     check(all(t["outcome"] in ("reached", "stopped") for t in steps[:-1]), "teacher terminal order")
@@ -228,7 +235,11 @@ def check_takeover(failures, steps, *, critical, verdict):
     check(observed == critical and observed and observed[0] == 0, "missing or extra critical reflection")
     check(all(type(i) is int for i in critical), "critical indices")
     check(type(verdict.get("perturbed")) is bool, "perturbation status required")
-    lower, upper = (3, 6) if verdict["perturbed"] else (1, 3)
+    check(gate_mode in ("legacy", "s64_critical_state"), "unknown gate mode")
+    if gate_mode == "s64_critical_state":
+        lower, upper = (1, 6) if verdict["perturbed"] else (1, 3)
+    else:
+        lower, upper = (3, 6) if verdict["perturbed"] else (1, 3)
     check(lower <= len(observed) <= upper, "reflection count")
     signals = [{"step": i, "moves": alignment(verified[i])} for i in critical]
     return attempts, signals

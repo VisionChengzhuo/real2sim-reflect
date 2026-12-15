@@ -45,6 +45,8 @@ def reject_privileged(row):
 
 APERTURE_LABEL = re.compile(r"(?:开度|开口宽度|张开幅度)(?:为|是|呈|处于|[:=])?(?=已闭合|全开|半开)")
 APERTURE_STATE = re.compile(r"已闭合|全开|半开")
+APERTURE_STATE_TWO = re.compile(r"已闭合|全开")
+APERTURE_LABEL_TWO = re.compile(r"(?:开度|开口宽度|张开幅度)(?:为|是|呈|处于|[:=])?(?=已闭合|全开)")
 APERTURE_ALIAS = re.compile(
     r"开度|开口宽度|张开幅度|开合(?:程度|幅度|量)|张开|张着|开着|开口|闭着|合拢|"
     r"微开|稍开|略开|开了(?:一|些)|闭合(?!指令|动作|时|后)|"
@@ -58,17 +60,22 @@ APERTURE_MODIFIED = re.compile(
 )
 
 
-def reject_gripper_aperture(diagnosis):
+def reject_gripper_aperture(diagnosis, *, allow_half_open=True):
     # Canonical labels can be embedded in normal Chinese sentences. Strip only
     # those labels, then reject any remaining description of aperture.
     normalized = unicodedata.normalize("NFKC", diagnosis)
     compact = re.sub(r"\s+", "", normalized)
+    if not allow_half_open and "半开" in compact:
+        raise ValueError("gripper aperture must use only 已闭合、全开")
+    label_re = APERTURE_LABEL if allow_half_open else APERTURE_LABEL_TWO
+    state_re = APERTURE_STATE if allow_half_open else APERTURE_STATE_TWO
     if (
         APERTURE_ENGLISH.search(normalized)
         or APERTURE_MODIFIED.search(compact)
-        or APERTURE_ALIAS.search(APERTURE_STATE.sub("", APERTURE_LABEL.sub("", compact)))
+        or APERTURE_ALIAS.search(state_re.sub("", label_re.sub("", compact)))
     ):
-        raise ValueError("gripper aperture must use only 已闭合、全开、半开")
+        allowed = "已闭合、全开、半开" if allow_half_open else "已闭合、全开"
+        raise ValueError(f"gripper aperture must use only {allowed}")
 
 
 SENTENCE = re.compile(r"([^。！？]+)。立即([^。！？]+)。")
@@ -90,7 +97,7 @@ DIRECTION_CAUSES = {
 }
 
 
-def reflection_parts(reflection):
+def reflection_parts(reflection, *, allow_half_open=True):
     reject_template(reflection)
     if DISTANCE.search(unicodedata.normalize("NFKC", reflection)):
         raise ValueError("reflection contains an exact distance in cm or mm")
@@ -98,7 +105,7 @@ def reflection_parts(reflection):
     if match is None:
         raise ValueError("expected diagnosis and immediate action as two short sentences")
     diagnosis, instruction = match.groups()
-    reject_gripper_aperture(diagnosis)
+    reject_gripper_aperture(diagnosis, allow_half_open=allow_half_open)
     for direction in instruction.split("、"):
         cause = DIRECTION_CAUSES.get(direction)
         if cause is None:

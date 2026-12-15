@@ -20,16 +20,92 @@ MOTION = {
     ("width", 1): ("open", "re-open", "reopen"),
     ("width", -1): ("close", "squeeze"),
 }
+ZH_MOTION = {
+    ("x", 1): ("前移",),
+    ("x", -1): ("后移",),
+    ("y", 1): ("左移",),
+    ("y", -1): ("右移",),
+    ("z", 1): ("抬升",),
+    ("z", -1): ("下放",),
+    ("roll", 1): ("正向滚转",),
+    ("roll", -1): ("负向滚转",),
+    ("pitch", 1): ("正向俯仰",),
+    ("pitch", -1): ("负向俯仰",),
+    ("yaw", 1): ("正向偏航",),
+    ("yaw", -1): ("负向偏航",),
+    ("width", 1): ("张开夹爪",),
+    ("width", -1): ("闭合夹爪",),
+}
+_TRANSLATION_DEADZONE = 0.5
+_ROTATION_DEADZONE = 0.15
+
+
+def _actual_axes(action, *, include_rotation=False):
+    motion = {k: action["arm"][k] for k in ("x", "y", "z")}
+    motion["width"] = action["gripper"]["width"]
+    actual = {(k, 1 if v > 0 else -1) for k, v in motion.items() if abs(v) > _TRANSLATION_DEADZONE}
+    if include_rotation:
+        for k in ("roll", "pitch", "yaw"):
+            v = action["arm"][k]
+            if abs(v) > _ROTATION_DEADZONE:
+                actual.add((k, 1 if v > 0 else -1))
+    return actual
 
 
 def directions(text, action):
-    """Require both coverage and precision outside a half-centimeter translation dead zone."""
+    """Require both coverage and precision outside translation (0.5) and rotation (0.15) dead zones.
+
+    Supports both English reflections and Chinese '。立即...。' corrective clauses.
+    """
+    _, sep, zh_clause = text.partition("。立即")
+    if sep and zh_clause.endswith("。"):
+        terms = set(zh_clause[:-1].split("、"))
+        stated = {axis for axis, labels in ZH_MOTION.items() if terms.intersection(labels)}
+        return bool(stated) and stated == _actual_axes(action, include_rotation=True)
+    zh_stated = {axis for axis, labels in ZH_MOTION.items() if any(label in text for label in labels)}
+    if zh_stated:
+        return zh_stated == _actual_axes(action, include_rotation=True)
     words = set(re.findall(r"(?<![a-z-])(?:re-open|[a-z]+)(?![a-z-])", text.lower()))
     stated = {axis for axis, terms in MOTION.items() if words.intersection(terms)}
-    motion = {k: action["arm"][k] for k in ("x", "y", "z")}
-    motion["width"] = action["gripper"]["width"]
-    actual = {(k, 1 if v > 0 else -1) for k, v in motion.items() if abs(v) > 0.5}
-    return bool(stated) and stated == actual
+    return bool(stated) and stated == _actual_axes(action, include_rotation=False)
+
+
+def assess_critical_states(
+    suffix,
+    *,
+    perturbed=False,
+    terminal_success=True,
+    active_release=None,
+    collateral_disturbed=None,
+):
+    """Dual-column audit comparing legacy reflection-count gating vs. §6.4 critical-state gating.
+
+    Separately reports terminal success, active gripper release, and collateral disturbance
+    instead of collapsing them into a single boolean.
+    """
+    check(bool(suffix), "empty suffix")
+    n = len(suffix)
+    nonempty = [i for i, step in enumerate(suffix) if step.get("reflection")]
+    aligned = sum(int(directions(suffix[i]["reflection"], suffix[i]["action"])) for i in nonempty)
+    step0_targeted = 0 in nonempty and directions(suffix[0]["reflection"], suffix[0]["action"])
+    lower, upper = (3, 6) if perturbed else (1, 3)
+    legacy_count_ok = lower <= len(nonempty) <= upper
+    legacy_density_ok = 15 * n <= 100 * len(nonempty) <= 30 * n
+    s64_ok = bool(nonempty) and step0_targeted and aligned == len(nonempty) and len(nonempty) <= upper
+    return {
+        "turns": n,
+        "perturbed": bool(perturbed),
+        "reflection_indices": nonempty,
+        "reflection_count": len(nonempty),
+        "aligned_count": aligned,
+        "col_a_legacy_count_pass": legacy_count_ok,
+        "col_a_legacy_density_pass": legacy_density_ok,
+        "col_b_s64_critical_state_pass": s64_ok,
+        "rescued_by_s64": s64_ok and not legacy_count_ok,
+        "terminal_success": bool(terminal_success),
+        "active_gripper_release": active_release,
+        "collateral_disturbed": collateral_disturbed,
+    }
 
 
 def check_views(step):
