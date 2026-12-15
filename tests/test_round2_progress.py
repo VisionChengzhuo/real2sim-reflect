@@ -178,10 +178,10 @@ def test_paired_gate_enforces_non_degradation_and_parity(tmp_path):
 
 def test_round2_progress_examples_and_readme():
     files = sorted(ROOT.glob("*.json"))
-    assert len(files) == 4
+    assert len(files) == 7
     guide = (ROOT / "README.md").read_text(encoding="utf-8")
     summary = {}
-    failed = omitted = kept = nonempty = 0
+    failed = omitted = kept = nonempty = folded_cases = 0
     for path in files:
         case = read(path)
         assert case["sample"] == path.stem
@@ -192,14 +192,19 @@ def test_round2_progress_examples_and_readme():
         rendered = trace(case)
         assert case["memory"] in rendered
         assert "publish_blocked=true" in rendered
-        # Verify active_context offline folding works on the first recorded event of each case.
+        # Verify active_context offline folding works on every case with recorded events.
         first_event = next(
-            (tier, comp["events"][0]["after"])
-            for tier, comp in case["compression"].items()
-            if comp["events"]
+            (
+                (tier, comp["events"][0]["after"])
+                for tier, comp in case["compression"].items()
+                if comp["events"]
+            ),
+            None,
         )
-        pv = preview(case, *first_event)
-        assert pv["removed"]
+        if first_event is not None:
+            pv = preview(case, *first_event)
+            assert pv["removed"]
+            folded_cases += 1
         # Fail closed if someone falsely flips batch_pass or publish_blocked.
         tampered = deepcopy(case)
         tampered["checks"]["publish_blocked"] = False
@@ -215,14 +220,18 @@ def test_round2_progress_examples_and_readme():
         omitted += om
         kept += te
         nonempty += len(case["critical"])
+    assert folded_cases == 5
     assert summary == {
+        "between-dishes-slip": (75, 19, 8, "open_clear"),
         "bowl-rim-release": (73, 4, 7, "open_clear"),
         "cabinet-bowl-release": (57, 19, 8, "open_clear"),
         "cheese-perturbed-short": (77, 12, 7, "open_clear"),
+        "dressing-slip-basket": (52, 0, 7, "residual_contact"),
         "ramekin-bowl-perturbed": (77, 16, 7, "open_clear"),
+        "wine-cabinet-release": (31, 0, 10, "open_clear"),
     }
-    assert f"四例共 {failed} 步学生失败历史，离线折叠 {omitted} 步" in guide
-    assert f"{kept} 步教师动作完整保留，{nonempty} 条首步短反思" in guide
+    assert f"七例共 {failed} 步学生失败历史，离线折叠 {omitted} 步" in guide
+    assert f"{kept} 步教师动作完整保留，{nonempty} 条关键步短反思" in guide
     for part in guide.split("](")[1:]:
         dest = part.split(")", 1)[0].split("#", 1)[0]
         assert (ROOT / dest).is_file()

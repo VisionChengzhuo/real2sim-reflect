@@ -114,7 +114,7 @@ PYTHONPATH="$PWD/src:$PEAR_ROOT" python -m real2sim_reflect.report \
 
 ## 示例与代码同步
 
-[二阶段数据飞轮与 27B 加速并线进展（2026-12-15）](docs/stage2-round2-progress-20261215.md)汇总 Phase-1 五组零重叠波次总账（112/113 确定性通过、1,085 监督行、20 条严标次级 QA `individual_pass`、全量 `publish_blocked=true`）、SM80 全 5 组 348 例 27B 加速消融与唯一严格无损栈 `G0+G1+G2`，配套[四条精选脱敏样例](examples/trajectories/sft2/round2-progress-20261215/README.md)。
+[二阶段数据飞轮与 27B 加速并线全量进展（2026-12-15）](docs/stage2-round2-progress-20261215.md)汇总 Phase-1 + Phase-2 全训练库 `1,495/1,495 (100%)` 九波次总账（258/259 确定性通过、2,502 监督行、72 条严标次级 QA `individual_pass`、合规扰动 `10.7×` 增产、全量 `publish_blocked=true`）与 SM80 唯一全 4 面板零掉分服务端突破 `SGLang-CG-BF16 (1.84×, 83/220) + G1 + G2`，配套[七条精选脱敏样例](examples/trajectories/sft2/round2-progress-20261215/README.md)。
 
 [原动作补标与 Skill 回放](examples/trajectories/sft2/recovered-skills/README.md)对照学生旧记忆、教师纠偏与事后提炼的 Skill，展示哪两步可以省去，以及腕视变化何时会阻止压缩。
 
